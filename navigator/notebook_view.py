@@ -135,8 +135,10 @@ def live_lab(assistant, config):
     st.html('''<style>
     .stMainBlockContainer{max-width:1280px;padding:1rem 1rem 2rem!important;}
     [data-testid="stHeader"]{display:none;}
-    .st-key-live-layout > [data-testid="stHorizontalBlock"]{gap:1.4rem;}
+    .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]{gap:1.4rem;}
+    .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child{position:sticky;top:1rem;align-self:flex-start;}
     .st-key-live-shopper{background:#fff;border-radius:20px;}
+    .st-key-live-shopper > [data-testid="stLayoutWrapper"]:has(> .st-key-shopper-header){position:sticky;top:0;z-index:20;background:#fff;min-height:68px;}
     .st-key-live-shopper .st-key-shopper-header{position:sticky!important;top:0;left:auto;right:auto;
         width:100%;padding:.5rem 0!important;min-height:68px;z-index:10;}
     .st-key-live-shopper .shopper-brand small{font-size:.68rem;}
@@ -151,8 +153,8 @@ def live_lab(assistant, config):
     .st-key-live-understand td,.st-key-live-evaluate td{overflow-wrap:anywhere;}
     .st-key-live-understand pre,.st-key-live-evaluate pre{font-size:.77rem;}
     @media(max-width:800px){
-      .st-key-live-layout > [data-testid="stHorizontalBlock"]{flex-direction:column;}
-      .st-key-live-layout > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{width:100%!important;flex:1 1 100%!important;min-width:0;}
+      .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]{flex-direction:column;}
+      .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{position:static;width:100%!important;flex:1 1 100%!important;min-width:0;}
       .stMainBlockContainer{padding:.5rem!important;}
     }
     </style>''')

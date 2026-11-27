@@ -103,6 +103,13 @@ cold startup/model initialization). The explicit judge completed in 11.91 second
 with context relevance 0.67, groundedness 1.00 and answer relevance 0.67. This is a
 single integration check, not a benchmark or human quality endorsement. Desktop
 and 390px mobile layouts were inspected; panels stack without horizontal overflow.
+The embedded portfolio packing check (`9e429d9d`) returned five categories and
+passed catalog, variant, filter and reference checks; its 4.93-second pipeline
+time has the same startup exclusions. No additional judge run was requested.
+
+The full diagrams in [architecture.svg](architecture.svg) and
+[architecture-mobile.svg](architecture-mobile.svg) include the live notebook
+branches. Regenerate them with `python scripts/architecture_svg.py`.
 
 Regression coverage includes catalog tampering, false IDs, invalid variants,
 empty results, companions, failures vs no matches, response fingerprints, repeat
