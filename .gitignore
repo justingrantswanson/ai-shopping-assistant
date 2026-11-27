@@ -10,3 +10,7 @@ __pycache__/
 .streamlit/secrets.toml
 *.log
 .DS_Store
+
+# Per-visitor exports are local, not source/evaluation benchmarks.
+request.json
+evaluation.json

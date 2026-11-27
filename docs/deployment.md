@@ -71,3 +71,8 @@ It also displays a separate architecture diagram, selected actual notebook code/
 Streamlit views: `?view=assistant`, `?view=build`, `?view=evaluation`, `?view=evaluate-notebook`, `?view=architecture`, and developer `?view=diagnostics`.
 
 This source/documentation release adds no new package, model or runtime stage. See [conversation behavior](conversation-experience.md), [relevance contract](relevance-filtering.md) and [release provenance](public-source-release.md).
+
+
+## Live notebook views
+
+See [live-notebooks.md](live-notebooks.md) for the shared-session Understand/Evaluate views, sourced methodology, evaluation opt-in, notebook reproducibility, dependencies and limitations. Saved benchmark results remain distinct from visitor requests.

@@ -54,3 +54,8 @@ Save test output, full reports, review files and executed notebooks in GitHub. D
 ## Sleeve follow-up
 
 Example 12 now expects long-sleeve shirts because the current sample catalog explicitly records that specification. Earlier no-match traces remain historical. `scripts/check_sleeve_catalog.py --with-llm` checks the exact example, broad long-sleeve garments, an unrecorded 34-inch sleeve requirement, and size-M/under-$80 shirts. It writes a separate `results/portfolio/sleeve-regression.json` with new run IDs and dataset hashes. It does not rerun the paid TruLens comparison or turn automated results into human approval.
+
+
+## Live notebook views
+
+See [live-notebooks.md](live-notebooks.md) for the shared-session Understand/Evaluate views, sourced methodology, evaluation opt-in, notebook reproducibility, dependencies and limitations. Saved benchmark results remain distinct from visitor requests.

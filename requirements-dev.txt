@@ -1,5 +1,4 @@
 -r requirements.txt
-trulens-providers-openai==2.16.0
 pytest==9.2.0
 nbformat==5.11.1
 nbclient==0.11.0

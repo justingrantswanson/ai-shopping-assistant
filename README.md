@@ -76,3 +76,8 @@ The assistant is publicly hosted on Streamlit Community Cloud. This repository i
 The hosted UI was checked after deployment, but no additional paid response benchmark was run as part of source publication. This prototype has no application-level daily quota, durable spend cap or bot protection. Operator API usage is billable; do not treat prepaid credit or budget alerts as an application-enforced limit.
 
 Future research can add independent relevance labels, more questions/repetitions, real sources and hosted performance measurements. Hybrid retrieval, reranking, auto-merging, business-performance ranking and persistent personalization are not implemented.
+
+
+## Live inspection and evaluation
+
+The `?view=live-notebooks` view pairs the shopper with Understand and Evaluate in one session. Request inspection and catalog checks run without additional model calls; TruLens judging is explicit and bounded. [Exact runtime flow, course sources, dependencies and limitations](docs/live-notebooks.md).

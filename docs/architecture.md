@@ -66,3 +66,8 @@ Human review identified missing sleeve information in existing fictional designs
 The flow is unchanged: product description → BGE index → retrieved SQLite facts → existing relevance check → grounded answer. The changed data hash creates a new index; restart the Streamlit engine to load it. No schema, model, package, service, extra API call, product addition or relevance-rule relaxation is needed. Exact sleeve measurements and waterproof/temperature ratings remain unsupported. Earlier v2/v3 no-match observations used the older catalog; current sleeve regression expectations now require supported products.
 
 The sleeve follow-up also exposed a monetary-amount validation failure in generated prose. The answer prompt now explicitly uses “within your budget” instead of repeating numeric budgets/prices. The existing validator and authoritative card prices remain unchanged; no automatic retry or extra call was added.
+
+
+## Live notebook views
+
+See [live-notebooks.md](live-notebooks.md) for the shared-session Understand/Evaluate views, sourced methodology, evaluation opt-in, notebook reproducibility, dependencies and limitations. Saved benchmark results remain distinct from visitor requests.

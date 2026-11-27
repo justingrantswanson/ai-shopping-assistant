@@ -20,7 +20,7 @@ ROOT = CONFIG.root
 try:
     for key in ("OPENAI_API_KEY", "OPENAI_MODEL", "OPENAI_JUDGE_MODEL", "OPENAI_REASONING_EFFORT", "ENABLE_OPENAI",
                 "OPENAI_INPUT_USD_PER_MILLION", "OPENAI_OUTPUT_USD_PER_MILLION",
-                "JUDGE_INPUT_USD_PER_MILLION", "JUDGE_OUTPUT_USD_PER_MILLION"):
+                "JUDGE_INPUT_USD_PER_MILLION", "JUDGE_OUTPUT_USD_PER_MILLION", "ENABLE_LIVE_EVALUATION"):
         if key in st.secrets:
             os.environ[key] = str(st.secrets[key])
 except FileNotFoundError:
@@ -45,7 +45,7 @@ def linked_document(text, source_path):
             relative = (source_path.parent / file_part).resolve().relative_to(ROOT.resolve())
         except ValueError:
             return match.group(0)
-        url = 'https://github.com/justingrantswanson/knowledge-navigator/blob/main/' + relative.as_posix()
+        url = 'https://github.com/justingrantswanson/ai-shopping-assistant/blob/main/' + relative.as_posix()
         return '](' + url + (separator + anchor if separator else '') + ')'
     return re.sub(r'\]\(([^)]+)\)', replace, text)
 
@@ -590,6 +590,8 @@ def architecture():
 
 views = {"assistant":assistant, "build":lambda:show_notebook("01_build.ipynb"), "evaluation":evaluation,
          "evaluate-notebook":lambda:show_notebook("02_evaluate.ipynb"), "architecture":architecture, "diagnostics":diagnostics}
+from navigator.notebook_view import live_lab
+views['live-notebooks'] = lambda: live_lab(assistant, CONFIG)
 requested = st.query_params.get("view", "")
 if requested in views:
     views[requested]()

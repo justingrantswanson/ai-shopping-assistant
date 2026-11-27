@@ -55,3 +55,8 @@ The Pocket draft places the live assistant, a separate detailed architecture ass
 ## Publication boundary
 
 The assistant is already public. The original development repository stays private; a reviewed snapshot is published separately. The Pocket draft must not be accepted, merged or published until Justin approves its presentation. See [release provenance](public-source-release.md) and [the companion article](building-a-shopping-assistant-in-a-day.md).
+
+
+## Live notebook views
+
+See [live-notebooks.md](live-notebooks.md) for the shared-session Understand/Evaluate views, sourced methodology, evaluation opt-in, notebook reproducibility, dependencies and limitations. Saved benchmark results remain distinct from visitor requests.
