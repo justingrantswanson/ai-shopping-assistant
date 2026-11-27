@@ -55,7 +55,8 @@ def notebook_views(config):
                        ' · Products: ' + (', '.join(result['product_ids']) or 'None'))
             st.table([{'Stage': k.replace('_', ' '), 'Time (ms)': v}
                       for k, v in result['stage_ms'].items()] or [{'Stage': 'No timed stages', 'Time (ms)': 0}])
-            st.write(f"Total: {(result['total_ms'] or 0)/1000:.2f}s · Input tokens: {result['tokens'].get('input_tokens', 0)} · Output tokens: {result['tokens'].get('output_tokens', 0)}")
+            st.write(f"Pipeline: {(result['total_ms'] or 0)/1000:.2f}s · Input tokens: {result['tokens'].get('input_tokens', 0)} · Output tokens: {result['tokens'].get('output_tokens', 0)}")
+            st.caption('Pipeline timing excludes app startup, model/index initialization and browser rendering. A cold start can take longer.')
             st.caption('Model: ' + str(result['model']) + ' · Application calls: ' + json.dumps(result['application_calls']))
             st.download_button('Download this request record', json.dumps(record, indent=2),
                                file_name='request.json', mime='application/json')
@@ -88,6 +89,8 @@ def notebook_views(config):
                      key='evaluate-response', type='primary'):
             with st.spinner('Evaluating the completed response…'):
                 result = evaluate_once(record, config, st.session_state, enabled=allowed)
+            if result.get('run_id'):
+                st.rerun()
         if not allowed:
             st.caption('Model evaluation is disabled or the private API configuration is unavailable.')
         if result and result.get('message'):
@@ -101,7 +104,18 @@ def notebook_views(config):
             if reason:
                 if isinstance(reason, dict):
                     reason = reason.get('reasons') or reason.get('reason') or json.dumps(reason)
-                st.write(str(reason))
+                if isinstance(reason, list):
+                    for item in reason:
+                        if isinstance(item, dict):
+                            st.write(item.get('criteria', 'Evaluated claim'))
+                            evidence = item.get('supporting_evidence', '')
+                            if 'Supporting Evidence:' in evidence:
+                                evidence = evidence.split('Supporting Evidence:', 1)[1].strip()
+                            st.caption('Evidence: ' + evidence)
+                        else:
+                            st.write(str(item))
+                else:
+                    st.write(str(reason))
         if result and result.get('judge_model_id'):
             st.caption('Judge: ' + result['judge_model_id'] + ' · Status: ' + status +
                        ' · Evaluation time: ' + str(round(result.get('judge_latency_ms', 0)/1000, 2)) + 's')

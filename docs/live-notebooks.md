@@ -97,6 +97,13 @@ against a saved test request with paid evaluation disabled. A full Jupyter kerne
 launch was blocked by the verification environment's socket restrictions; this
 cell check does not claim a hosted Jupyter execution.
 
+Hosted smoke verification on the same date confirmed both views received run
+`089976dd` for a knitwear-care request. Pipeline time was 6.07 seconds (excluding
+cold startup/model initialization). The explicit judge completed in 11.91 seconds
+with context relevance 0.67, groundedness 1.00 and answer relevance 0.67. This is a
+single integration check, not a benchmark or human quality endorsement. Desktop
+and 390px mobile layouts were inspected; panels stack without horizontal overflow.
+
 Regression coverage includes catalog tampering, false IDs, invalid variants,
 empty results, companions, failures vs no matches, response fingerprints, repeat
 clicks, per-session isolation, opt-in gating and evaluation allowances. Streamlit
