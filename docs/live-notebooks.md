@@ -4,6 +4,9 @@ The portfolio embeds one Streamlit session at `?embed=true&view=live-notebooks`.
 On desktop, a compact shopper sits beside **Understand** and **Evaluate**; on narrow
 screens the shopper precedes both views. No separate Jupyter server, database,
 browser API key, cross-origin message bridge or Microsoft service is introduced.
+The shopper sits inside a decorative CSS phone frame to distinguish the customer
+interface from the notebook panels. It remains the same browser application;
+the frame adds no native-app runtime or system dependency.
 
 ## Source of the method
 

@@ -137,7 +137,18 @@ def live_lab(assistant, config):
     [data-testid="stHeader"]{display:none;}
     .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]{gap:1.4rem;}
     .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child{position:sticky;top:1rem;align-self:flex-start;}
-    .st-key-live-shopper{background:#fff;border-radius:20px;}
+    /* Decorative device shell around the shopper only; notebook panels stay outside. */
+    [data-testid="stLayoutWrapper"]:has(> .st-key-live-shopper){
+        position:relative;box-sizing:border-box;width:100%;max-width:420px;margin:0 auto;
+        border:7px solid #252a34;border-radius:42px;padding:24px 5px 15px;background:#fff;
+        box-shadow:0 0 0 1px #596170,0 12px 28px rgba(28,36,52,.12);}
+    [data-testid="stLayoutWrapper"]:has(> .st-key-live-shopper)::before{
+        content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+        width:62px;height:6px;border-radius:99px;background:#252a34;pointer-events:none;}
+    [data-testid="stLayoutWrapper"]:has(> .st-key-live-shopper)::after{
+        content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);
+        width:88px;height:4px;border-radius:99px;background:#252a34;pointer-events:none;}
+    .st-key-live-shopper{background:#fff;border:0!important;border-radius:27px;}
     .st-key-live-shopper > [data-testid="stLayoutWrapper"]:has(> .st-key-shopper-header){position:sticky;top:0;z-index:20;background:#fff;min-height:68px;}
     .st-key-live-shopper .st-key-shopper-header{position:sticky!important;top:0;left:auto;right:auto;
         width:100%;padding:.5rem 0!important;min-height:68px;z-index:10;}
@@ -155,6 +166,7 @@ def live_lab(assistant, config):
     @media(max-width:800px){
       .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]{flex-direction:column;}
       .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{position:static;width:100%!important;flex:1 1 100%!important;min-width:0;}
+      [data-testid="stLayoutWrapper"]:has(> .st-key-live-shopper){border-width:6px;border-radius:36px;padding:22px 3px 14px;box-shadow:0 0 0 1px #596170,0 6px 14px rgba(28,36,52,.08);}
       .stMainBlockContainer{padding:.5rem!important;}
     }
     </style>''')
