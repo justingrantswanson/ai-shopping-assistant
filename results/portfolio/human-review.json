@@ -1,0 +1,103 @@
+{
+  "reviewed_at": "2026-11-27",
+  "reviewer": "Justin Swanson",
+  "scope": "Overall acceptance of the 13 examples presented in chat; granular rubric and candidate relevance not individually reviewed.",
+  "user_statement": "1 - yes . 2 - yes . 3 - yes. 4 - 11 - yes. 12 - check if there are long sleeve garments in the catalog, if so update records to find long sleeve products. 13 - yes.",
+  "reviewed_source": "results/portfolio/acceptance.json",
+  "source_commit": "b2dc5cb51b0c865b9580680c8174493689392cf2",
+  "decisions": [
+    {
+      "example": 1,
+      "case_id": "packing-starter",
+      "run_id": "7ccc94e3-2d0f-40c3-b4b2-c473c63ece40",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 2,
+      "case_id": "packing-chip",
+      "run_id": "f38bbff8-1378-4d79-9a49-a27727f5f26b",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 3,
+      "case_id": "typed-checklist",
+      "run_id": "634e59c5-1265-4017-888e-99a5e2c64207",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 4,
+      "case_id": "shorts-only",
+      "run_id": "5a81e112-3ebd-455b-ad24-b72ec8bbf2ff",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 5,
+      "case_id": "packing-budget-size",
+      "run_id": "878f9e0c-8571-4710-a3d3-5cdcd0d3ff96",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 6,
+      "case_id": "content-only",
+      "run_id": "12a2d3ef-64da-450e-b06f-ec79be17dd23",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 7,
+      "case_id": "care",
+      "run_id": "6a06d05a-05a8-4a75-8e06-9a49640ac24f",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 8,
+      "case_id": "linen-size-budget",
+      "run_id": "03e58f35-0747-4faa-a5fc-a35b65ed682c",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 9,
+      "case_id": "cold-weather-shirt",
+      "run_id": "0af9198e-fa1e-499a-a997-7327aa8bc1a2",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 10,
+      "case_id": "dress-correction",
+      "run_id": "de1e7b84-06f8-41ca-bfa5-1df7a6739d00",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 11,
+      "case_id": "exact-only-dress",
+      "run_id": "8ccc65fb-e0ca-4ebe-837d-0df9ab6e1af7",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    },
+    {
+      "example": 12,
+      "case_id": "required-long-sleeves",
+      "run_id": "57db566c-e49d-4406-bb52-e1bc24ebb6de",
+      "overall_review": "change_requested",
+      "notes": "Check for existing long-sleeve garments and update searchable records if present. Updated output still needs human review."
+    },
+    {
+      "example": 13,
+      "case_id": "out-of-scope",
+      "run_id": "8cbb0521-85ee-4123-81b1-e1d3b322428a",
+      "overall_review": "pass",
+      "notes": "Approved this example in chat. Detailed rubric fields intentionally left blank."
+    }
+  ],
+  "candidate_relevance_review": "pending",
+  "updated_case_12_review": "pending"
+}

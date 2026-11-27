@@ -1,0 +1,11 @@
+question_id,query,mode,expected_route
+R01,How should I wash my wool sweater?,all,guides
+R02,Find linen shirts under $80 in size M,all,products
+R03,What should I pack for a weekend away?,all,both
+R04,Show jackets under $5,all,products
+R05,Find a waterproof jacket with a certified 20000 mm waterproof rating,all,products
+R06,Who won yesterday's football game?,all,out_of_scope
+R07,Can you help with that?,all,clarify
+R08,Explain the advice in the guide titled A compact weekend travel wardrobe.,all,guides
+R09,Find running shoes under $80,products,products
+R10,How should I wash my wool sweater?,products,guides

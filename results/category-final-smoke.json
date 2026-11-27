@@ -1,0 +1,2947 @@
+{
+  "description": "Functional smoke checks, not independently labelled relevance accuracy.",
+  "timing_note": "One observation per case/setting; same model/current code, warm indexes, initialization excluded. API timing varies; not a production benchmark.",
+  "records": [
+    {
+      "schema_version": 3,
+      "run_id": "7b142428-d917-4884-a031-fe9bc0c11774",
+      "created_at": "2026-11-27T10:02:31.506699+00:00",
+      "query": "help me find a shirt for cold weather",
+      "resolved_request": "Find a shirt for cold weather.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find a shirt for cold weather.",
+      "product_query": "Find a shirt for cold weather.",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "replace",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": "shirts",
+        "companion_categories": []
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [
+        {
+          "product_id": "P020",
+          "name": "Studio Sample Everyday Shirt 10",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P020-L",
+              "size": "L",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P020-M",
+              "size": "M",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P020-XS",
+              "size": "XS",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P020-XL",
+              "size": "XL",
+              "price_cents": 9700,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6707740292999469
+        },
+        {
+          "product_id": "P015",
+          "name": "Studio Sample Everyday Shirt 05",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P015-L",
+              "size": "L",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P015-M",
+              "size": "M",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P015-S",
+              "size": "S",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P015-XS",
+              "size": "XS",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P015-XL",
+              "size": "XL",
+              "price_cents": 7200,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6563853911083183
+        },
+        {
+          "product_id": "P018",
+          "name": "Studio Sample Everyday Shirt 08",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "merino wool",
+          "color": "olive",
+          "tags": "shirts merino wool olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P018-M",
+              "size": "M",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P018-S",
+              "size": "S",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P018-XS",
+              "size": "XS",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P018-XL",
+              "size": "XL",
+              "price_cents": 8700,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.6561998647448699
+        }
+      ],
+      "answer": {
+        "answer": "The returned shirts are layering options rather than verified cold-weather performance pieces; their descriptions don\u2019t specify warmth or temperature suitability. The Merino Wool Relaxed Shirt offers a wool option, while the Cotton Relaxed Shirt is described for layering as well.",
+        "citation_ids": [],
+        "product_ids": [
+          "P018",
+          "P020",
+          "P015"
+        ],
+        "insufficient_evidence": true,
+        "follow_up_ids": [
+          "category-shirts",
+          "budget"
+        ]
+      },
+      "answer_status": "insufficient_evidence",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 2102.21,
+        "product_retrieval": 50.64,
+        "relevance": 1444.81,
+        "generation": 1351.7
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 900,
+          "output_tokens": 123
+        },
+        "relevance": {
+          "input_tokens": 1882,
+          "output_tokens": 131
+        },
+        "generation": {
+          "input_tokens": 1606,
+          "output_tokens": 93
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P020",
+          "name": "Studio Sample Everyday Shirt 10",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P020-L",
+              "size": "L",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P020-M",
+              "size": "M",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P020-XS",
+              "size": "XS",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P020-XL",
+              "size": "XL",
+              "price_cents": 9700,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6707740292999469
+        },
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P011-S",
+              "size": "S",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P011-XS",
+              "size": "XS",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P011-XL",
+              "size": "XL",
+              "price_cents": 5200,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6639414764178676
+        },
+        {
+          "product_id": "P019",
+          "name": "Studio Sample Everyday Shirt 09",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P019-L",
+              "size": "L",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P019-S",
+              "size": "S",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P019-XS",
+              "size": "XS",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P019-XL",
+              "size": "XL",
+              "price_cents": 9200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6585914625913022
+        },
+        {
+          "product_id": "P015",
+          "name": "Studio Sample Everyday Shirt 05",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P015-L",
+              "size": "L",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P015-M",
+              "size": "M",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P015-S",
+              "size": "S",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P015-XS",
+              "size": "XS",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P015-XL",
+              "size": "XL",
+              "price_cents": 7200,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6563853911083183
+        },
+        {
+          "product_id": "P018",
+          "name": "Studio Sample Everyday Shirt 08",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "merino wool",
+          "color": "olive",
+          "tags": "shirts merino wool olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P018-M",
+              "size": "M",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P018-S",
+              "size": "S",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P018-XS",
+              "size": "XS",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P018-XL",
+              "size": "XL",
+              "price_cents": 8700,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.6561998647448699
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P020",
+            "keep": true,
+            "reason": "Cotton button-front shirt is explicitly described as suitable for layering."
+          },
+          {
+            "candidate_id": "product:P011",
+            "keep": false,
+            "reason": "Linen is not supported for the cold-weather request."
+          },
+          {
+            "candidate_id": "product:P019",
+            "keep": false,
+            "reason": "No recorded material or construction fact supports cold-weather use."
+          },
+          {
+            "candidate_id": "product:P015",
+            "keep": true,
+            "reason": "Cotton button-front shirt is explicitly described as suitable for layering."
+          },
+          {
+            "candidate_id": "product:P018",
+            "keep": true,
+            "reason": "Merino wool and the layering description support a cold-weather layering option."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 3
+      },
+      "follow_ups": [
+        {
+          "id": "category-shirts",
+          "label": "Explore shirts",
+          "query": "Show shirts. Shopping context: Find a shirt for cold weather.",
+          "filter_patch": {
+            "category": "shirts"
+          }
+        },
+        {
+          "id": "budget",
+          "label": "Options up to $68",
+          "query": "Show options up to $68 per item. Shopping context: Find a shirt for cold weather.",
+          "filter_patch": {
+            "max_price": 68.0
+          }
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "category-shirts",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": {
+        "category": "shirts"
+      },
+      "latency_ms": 4951.18,
+      "usage": {
+        "input_tokens": 4388,
+        "output_tokens": 347
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "cold-low"
+    },
+    {
+      "schema_version": 3,
+      "run_id": "03fddcc3-01fb-4eed-a89c-b27626176417",
+      "created_at": "2026-11-27T10:02:35.544314+00:00",
+      "query": "How should I care for knitwear?",
+      "resolved_request": "How should I care for knitwear?",
+      "route": "guides",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "How should I care for knitwear?",
+      "product_query": "How should I care for knitwear?",
+      "intent_strategy": "server_starter",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00015",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions. The sample catalog's material field is not a substitute for a care label.\n\nSeparate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.7137887965854351,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00029",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Store and care for knitwear according to its own instructions. The assistant should not invent claims about shrinkage, durability or skin sensitivity from the description alone.",
+          "score": 0.7111924317061195,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Check each knitwear garment\u2019s own care label before washing or drying, since fiber names alone don\u2019t account for dyes, trims, linings, or construction. Treat washing, drying, ironing, and professional cleaning as separate decisions, and follow the garment-specific instructions; don\u2019t assume care or performance details from a general description.",
+        "citation_ids": [
+          "A06",
+          "A10"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A06",
+          "guide-A10"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 46.26,
+        "relevance": 2473.9,
+        "generation": 1516.98
+      },
+      "stage_usage": {
+        "relevance": {
+          "input_tokens": 1274,
+          "output_tokens": 222
+        },
+        "generation": {
+          "input_tokens": 977,
+          "output_tokens": 109
+        }
+      },
+      "stage_calls": {
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00010",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "Layers can then adapt the outfit for the commute or a less formal afternoon. A knit cardigan or overshirt changes the silhouette without requiring a complete outfit change. Keep the garment descriptions in view so that recommendations do not imply features absent from the catalog.\n\nCheck ease of movement at a desk and whether the pieces work when the outer layer is removed. Choose care routines you can realistically maintain between wears.",
+          "score": 0.7544862037652244,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00002",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Check each garment's care label before choosing it for a trip. A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have. Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example. Test the combinations at home before packing rather than assuming every item coordinates.",
+          "score": 0.7301791918728847,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00015",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions. The sample catalog's material field is not a substitute for a care label.\n\nSeparate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.7137887965854351,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00029",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Store and care for knitwear according to its own instructions. The assistant should not invent claims about shrinkage, durability or skin sensitivity from the description alone.",
+          "score": 0.7111924317061195,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00027",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "# A small knitwear rotation\n\nA sample knitwear rotation can include one simple crewneck and one cardigan. The crewneck works as a single visible layer, while the cardigan can be opened or removed as the setting changes. Choose silhouettes that work over your usual base layers. The number of pieces is a demonstration choice rather than a wardrobe requirement.\n\nCheck sleeve length, shoulder position and comfort over the intended shirt or tee.",
+          "score": 0.7011430226122,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "guide:content_basic:00010",
+            "keep": false,
+            "reason": "Outfit advice does not explain how to care for knitwear."
+          },
+          {
+            "candidate_id": "guide:content_basic:00002",
+            "keep": false,
+            "reason": "Travel wardrobe advice mentions labels but does not address knitwear care."
+          },
+          {
+            "candidate_id": "guide:content_basic:00015",
+            "keep": true,
+            "reason": "Explains checking garment-specific labels and separating washing, drying, ironing, and cleaning decisions."
+          },
+          {
+            "candidate_id": "guide:content_basic:00029",
+            "keep": true,
+            "reason": "Directly advises caring for and storing knitwear according to its own instructions."
+          },
+          {
+            "candidate_id": "guide:content_basic:00027",
+            "keep": false,
+            "reason": "Discusses knitwear styling and fit, not care."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 2
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A06",
+          "label": "Read: Reading a garment care label",
+          "query": "Explain the advice in the guide titled Reading a garment care label.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A10",
+          "label": "Read: A small knitwear rotation",
+          "query": "Explain the advice in the guide titled A small knitwear rotation.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A06",
+        "guide-A10"
+      ],
+      "source_action": null,
+      "previous_filters": {
+        "category": "shirts"
+      },
+      "latency_ms": 4037.49,
+      "usage": {
+        "input_tokens": 2251,
+        "output_tokens": 331
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "care-low"
+    },
+    {
+      "schema_version": 3,
+      "run_id": "71117654-470b-41f4-96a7-63f9d5db6b2e",
+      "created_at": "2026-11-27T10:02:39.293066+00:00",
+      "query": "help me find a shirt for cold weather",
+      "resolved_request": "Help me find a shirt for cold weather.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Help me find a shirt for cold weather.",
+      "product_query": "Help me find a shirt for cold weather.",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "replace",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": "shirts",
+        "companion_categories": []
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [
+        {
+          "product_id": "P018",
+          "name": "Studio Sample Everyday Shirt 08",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "merino wool",
+          "color": "olive",
+          "tags": "shirts merino wool olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P018-M",
+              "size": "M",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P018-S",
+              "size": "S",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P018-XS",
+              "size": "XS",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P018-XL",
+              "size": "XL",
+              "price_cents": 8700,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.6588496008078738
+        }
+      ],
+      "answer": {
+        "answer": "The Merino Wool Relaxed Shirt is a merino-wool button-front option described for layering, but the listing doesn\u2019t specify warmth or cold-weather performance. It may work as a layer with warmer pieces, though its suitability for cold conditions can\u2019t be verified from the available details.",
+        "citation_ids": [],
+        "product_ids": [
+          "P018"
+        ],
+        "insufficient_evidence": true,
+        "follow_up_ids": [
+          "category-shirts",
+          "budget"
+        ]
+      },
+      "answer_status": "insufficient_evidence",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 1063.05,
+        "product_retrieval": 45.23,
+        "relevance": 1376.0,
+        "generation": 1263.95
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 900,
+          "output_tokens": 84
+        },
+        "relevance": {
+          "input_tokens": 1849,
+          "output_tokens": 138
+        },
+        "generation": {
+          "input_tokens": 1076,
+          "output_tokens": 95
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P019",
+          "name": "Studio Sample Everyday Shirt 09",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P019-L",
+              "size": "L",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P019-S",
+              "size": "S",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P019-XS",
+              "size": "XS",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P019-XL",
+              "size": "XL",
+              "price_cents": 9200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6634156640133716
+        },
+        {
+          "product_id": "P020",
+          "name": "Studio Sample Everyday Shirt 10",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P020-L",
+              "size": "L",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P020-M",
+              "size": "M",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P020-XS",
+              "size": "XS",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P020-XL",
+              "size": "XL",
+              "price_cents": 9700,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.662118990536265
+        },
+        {
+          "product_id": "P018",
+          "name": "Studio Sample Everyday Shirt 08",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "merino wool",
+          "color": "olive",
+          "tags": "shirts merino wool olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P018-M",
+              "size": "M",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P018-S",
+              "size": "S",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P018-XS",
+              "size": "XS",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P018-XL",
+              "size": "XL",
+              "price_cents": 8700,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.6588496008078738
+        },
+        {
+          "product_id": "P014",
+          "name": "Studio Sample Everyday Shirt 04",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P014-L",
+              "size": "L",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P014-M",
+              "size": "M",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P014-S",
+              "size": "S",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P014-XL",
+              "size": "XL",
+              "price_cents": 6700,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6578793841618299
+        },
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P011-S",
+              "size": "S",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P011-XS",
+              "size": "XS",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P011-XL",
+              "size": "XL",
+              "price_cents": 5200,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6562017428844785
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P019",
+            "keep": false,
+            "reason": "Layering is mentioned, but recycled polyester alone does not support cold-weather usefulness."
+          },
+          {
+            "candidate_id": "product:P020",
+            "keep": false,
+            "reason": "Cotton shirt has no recorded cold-weather or layering support."
+          },
+          {
+            "candidate_id": "product:P018",
+            "keep": true,
+            "reason": "Merino wool shirt described for layering supports a useful cold-weather option."
+          },
+          {
+            "candidate_id": "product:P014",
+            "keep": false,
+            "reason": "Layering is mentioned, but recycled polyester alone does not support cold-weather usefulness."
+          },
+          {
+            "candidate_id": "product:P011",
+            "keep": false,
+            "reason": "Linen is not supported for the cold-weather goal."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 1
+      },
+      "follow_ups": [
+        {
+          "id": "category-shirts",
+          "label": "Explore shirts",
+          "query": "Show shirts. Shopping context: Help me find a shirt for cold weather.",
+          "filter_patch": {
+            "category": "shirts"
+          }
+        },
+        {
+          "id": "budget",
+          "label": "Options up to $83",
+          "query": "Show options up to $83 per item. Shopping context: Help me find a shirt for cold weather.",
+          "filter_patch": {
+            "max_price": 83.0
+          }
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "category-shirts",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": {
+        "category": "shirts"
+      },
+      "latency_ms": 3748.65,
+      "usage": {
+        "input_tokens": 3825,
+        "output_tokens": 317
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "cold-none"
+    },
+    {
+      "schema_version": 3,
+      "run_id": "c2a57521-d8fd-4295-9ad1-d865807a5ee1",
+      "created_at": "2026-11-27T10:02:43.420198+00:00",
+      "query": "help me find a dress to wear",
+      "resolved_request": "Help me find a dress to wear.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Help me find a dress to wear.",
+      "product_query": "Clothing to wear with dresses: jackets, knitwear. Help me find a dress to wear.",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "replace",
+      "missing_catalog_category": "dresses",
+      "fulfillment": {
+        "product_kind": "companions",
+        "requested_category": "dresses",
+        "companion_categories": [
+          "jackets",
+          "knitwear"
+        ]
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "dresses",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [
+        {
+          "product_id": "P041",
+          "name": "Studio Sample Layering Knit 01",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P041-L",
+              "size": "L",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P041-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P041-XS",
+              "size": "XS",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P041-XL",
+              "size": "XL",
+              "price_cents": 8200,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6794309957269632
+        },
+        {
+          "product_id": "P046",
+          "name": "Studio Sample Layering Knit 06",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P046-M",
+              "size": "M",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P046-S",
+              "size": "S",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P046-XS",
+              "size": "XS",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P046-XL",
+              "size": "XL",
+              "price_cents": 10700,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.673437791908283
+        },
+        {
+          "product_id": "P048",
+          "name": "Studio Sample Layering Knit 08",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "linen",
+          "color": "olive",
+          "tags": "knitwear linen olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P048-L",
+              "size": "L",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P048-M",
+              "size": "M",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P048-XS",
+              "size": "XS",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P048-XL",
+              "size": "XL",
+              "price_cents": 11700,
+              "currency": "USD",
+              "stock": 9
+            }
+          ],
+          "score": 0.6723638244409741
+        },
+        {
+          "product_id": "P043",
+          "name": "Studio Sample Layering Knit 03",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "linen",
+          "color": "olive",
+          "tags": "knitwear linen olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P043-L",
+              "size": "L",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P043-M",
+              "size": "M",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P043-S",
+              "size": "S",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P043-XS",
+              "size": "XS",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P043-XL",
+              "size": "XL",
+              "price_cents": 9200,
+              "currency": "USD",
+              "stock": 4
+            }
+          ],
+          "score": 0.6696600469015931
+        },
+        {
+          "product_id": "P049",
+          "name": "Studio Sample Layering Knit 09",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "cotton blend",
+          "color": "black",
+          "tags": "knitwear cotton blend black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P049-L",
+              "size": "L",
+              "price_cents": 11800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P049-M",
+              "size": "M",
+              "price_cents": 11800,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P049-S",
+              "size": "S",
+              "price_cents": 11800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P049-XL",
+              "size": "XL",
+              "price_cents": 12200,
+              "currency": "USD",
+              "stock": 10
+            }
+          ],
+          "score": 0.6650854518642743
+        }
+      ],
+      "answer": {
+        "answer": "The returned items are crewneck knitwear intended as middle layers, rather than dresses. You could wear one over a dress for an extra layer, but the results don\u2019t include a dress itself.",
+        "citation_ids": [],
+        "product_ids": [
+          "P041",
+          "P046",
+          "P048",
+          "P043",
+          "P049"
+        ],
+        "insufficient_evidence": true,
+        "follow_up_ids": [
+          "category-knitwear",
+          "budget"
+        ]
+      },
+      "answer_status": "insufficient_evidence",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 1350.93,
+        "product_retrieval": 62.05,
+        "relevance": 1574.34,
+        "generation": 1139.3
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 985,
+          "output_tokens": 89
+        },
+        "relevance": {
+          "input_tokens": 1927,
+          "output_tokens": 155
+        },
+        "generation": {
+          "input_tokens": 2236,
+          "output_tokens": 90
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P041",
+          "name": "Studio Sample Layering Knit 01",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P041-L",
+              "size": "L",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P041-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P041-XS",
+              "size": "XS",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P041-XL",
+              "size": "XL",
+              "price_cents": 8200,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6794309957269632
+        },
+        {
+          "product_id": "P046",
+          "name": "Studio Sample Layering Knit 06",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P046-M",
+              "size": "M",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P046-S",
+              "size": "S",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P046-XS",
+              "size": "XS",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P046-XL",
+              "size": "XL",
+              "price_cents": 10700,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.673437791908283
+        },
+        {
+          "product_id": "P048",
+          "name": "Studio Sample Layering Knit 08",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "linen",
+          "color": "olive",
+          "tags": "knitwear linen olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P048-L",
+              "size": "L",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P048-M",
+              "size": "M",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P048-XS",
+              "size": "XS",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P048-XL",
+              "size": "XL",
+              "price_cents": 11700,
+              "currency": "USD",
+              "stock": 9
+            }
+          ],
+          "score": 0.6723638244409741
+        },
+        {
+          "product_id": "P043",
+          "name": "Studio Sample Layering Knit 03",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "linen",
+          "color": "olive",
+          "tags": "knitwear linen olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P043-L",
+              "size": "L",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P043-M",
+              "size": "M",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P043-S",
+              "size": "S",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P043-XS",
+              "size": "XS",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P043-XL",
+              "size": "XL",
+              "price_cents": 9200,
+              "currency": "USD",
+              "stock": 4
+            }
+          ],
+          "score": 0.6696600469015931
+        },
+        {
+          "product_id": "P049",
+          "name": "Studio Sample Layering Knit 09",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "cotton blend",
+          "color": "black",
+          "tags": "knitwear cotton blend black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P049-L",
+              "size": "L",
+              "price_cents": 11800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P049-M",
+              "size": "M",
+              "price_cents": 11800,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P049-S",
+              "size": "S",
+              "price_cents": 11800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P049-XL",
+              "size": "XL",
+              "price_cents": 12200,
+              "currency": "USD",
+              "stock": 10
+            }
+          ],
+          "score": 0.6650854518642743
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P041",
+            "keep": true,
+            "reason": "Knitwear is explicitly designed as a middle layer, suitable to wear with a dress."
+          },
+          {
+            "candidate_id": "product:P046",
+            "keep": true,
+            "reason": "Knitwear is explicitly designed as a middle layer, suitable to wear with a dress."
+          },
+          {
+            "candidate_id": "product:P048",
+            "keep": true,
+            "reason": "Middle-layer knitwear can accompany a dress; no occasion or weather requirement conflicts."
+          },
+          {
+            "candidate_id": "product:P043",
+            "keep": true,
+            "reason": "Middle-layer knitwear can accompany a dress; no occasion or weather requirement conflicts."
+          },
+          {
+            "candidate_id": "product:P049",
+            "keep": true,
+            "reason": "Knitwear is explicitly designed as a middle layer, suitable to wear with a dress."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "category-knitwear",
+          "label": "Explore knitwear",
+          "query": "Show knitwear. Shopping context: Help me find a dress to wear.",
+          "filter_patch": {
+            "category": "knitwear"
+          }
+        },
+        {
+          "id": "budget",
+          "label": "Options up to $78",
+          "query": "Show options up to $78 per item. Shopping context: Help me find a dress to wear.",
+          "filter_patch": {
+            "max_price": 78.0
+          }
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "category-knitwear",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "latency_ms": 4127.03,
+      "usage": {
+        "input_tokens": 5148,
+        "output_tokens": 334
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "shirt-to-dress"
+    },
+    {
+      "schema_version": 3,
+      "run_id": "d6ead355-cbea-450c-8ae7-f34b25a85ddc",
+      "created_at": "2026-11-27T10:02:47.529221+00:00",
+      "query": "i was asking for a dress not a shirt",
+      "resolved_request": "Find a dress for cold weather.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find a dress for cold weather.",
+      "product_query": "Clothing to wear with dresses: jackets, knitwear. Find a dress for cold weather.",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "replace",
+      "missing_catalog_category": "dresses",
+      "fulfillment": {
+        "product_kind": "companions",
+        "requested_category": "dresses",
+        "companion_categories": [
+          "jackets",
+          "knitwear"
+        ]
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "dresses",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [
+        {
+          "product_id": "P041",
+          "name": "Studio Sample Layering Knit 01",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P041-L",
+              "size": "L",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P041-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P041-XS",
+              "size": "XS",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P041-XL",
+              "size": "XL",
+              "price_cents": 8200,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6600457804994835
+        },
+        {
+          "product_id": "P046",
+          "name": "Studio Sample Layering Knit 06",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P046-M",
+              "size": "M",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P046-S",
+              "size": "S",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P046-XS",
+              "size": "XS",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P046-XL",
+              "size": "XL",
+              "price_cents": 10700,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6531101783378238
+        }
+      ],
+      "answer": {
+        "answer": "No dress is included in these results. The returned Recycled Polyester Soft Knit pieces are crewneck knitwear described as middle layers, so they could be worn over a dress as a layering option, but their cold-weather performance isn\u2019t specified.",
+        "citation_ids": [],
+        "product_ids": [
+          "P041",
+          "P046"
+        ],
+        "insufficient_evidence": true,
+        "follow_up_ids": [
+          "category-knitwear",
+          "budget"
+        ]
+      },
+      "answer_status": "insufficient_evidence",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 1171.95,
+        "product_retrieval": 57.71,
+        "relevance": 1385.39,
+        "generation": 1493.46
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 987,
+          "output_tokens": 86
+        },
+        "relevance": {
+          "input_tokens": 1921,
+          "output_tokens": 141
+        },
+        "generation": {
+          "input_tokens": 1435,
+          "output_tokens": 90
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P051",
+          "name": "Studio Sample Light Jacket 01",
+          "category": "jackets",
+          "description": "Light outer layer with two front pockets; no weather rating provided.",
+          "material": "cotton",
+          "color": "navy",
+          "tags": "jackets cotton navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P051-L",
+              "size": "L",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P051-M",
+              "size": "M",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P051-S",
+              "size": "S",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P051-XS",
+              "size": "XS",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P051-XL",
+              "size": "XL",
+              "price_cents": 9800,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6606531863964772
+        },
+        {
+          "product_id": "P041",
+          "name": "Studio Sample Layering Knit 01",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P041-L",
+              "size": "L",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P041-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P041-XS",
+              "size": "XS",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P041-XL",
+              "size": "XL",
+              "price_cents": 8200,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6600457804994835
+        },
+        {
+          "product_id": "P048",
+          "name": "Studio Sample Layering Knit 08",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "linen",
+          "color": "olive",
+          "tags": "knitwear linen olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P048-L",
+              "size": "L",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P048-M",
+              "size": "M",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P048-XS",
+              "size": "XS",
+              "price_cents": 11300,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P048-XL",
+              "size": "XL",
+              "price_cents": 11700,
+              "currency": "USD",
+              "stock": 9
+            }
+          ],
+          "score": 0.6532325090181575
+        },
+        {
+          "product_id": "P046",
+          "name": "Studio Sample Layering Knit 06",
+          "category": "knitwear",
+          "description": "Crewneck knitwear designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P046-M",
+              "size": "M",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P046-S",
+              "size": "S",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P046-XS",
+              "size": "XS",
+              "price_cents": 10300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P046-XL",
+              "size": "XL",
+              "price_cents": 10700,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6531101783378238
+        },
+        {
+          "product_id": "P060",
+          "name": "Studio Sample Light Jacket 10",
+          "category": "jackets",
+          "description": "Light outer layer with two front pockets; no weather rating provided.",
+          "material": "recycled polyester",
+          "color": "sand",
+          "tags": "jackets recycled polyester sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P060-M",
+              "size": "M",
+              "price_cents": 13900,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P060-S",
+              "size": "S",
+              "price_cents": 13900,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P060-XS",
+              "size": "XS",
+              "price_cents": 13900,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P060-XL",
+              "size": "XL",
+              "price_cents": 14300,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6524836848845861
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P051",
+            "keep": false,
+            "reason": "Light cotton jacket lacks recorded construction supporting cold-weather wear."
+          },
+          {
+            "candidate_id": "product:P041",
+            "keep": true,
+            "reason": "Crewneck knitwear is designed as a middle layer, a useful companion for cold-weather dressing."
+          },
+          {
+            "candidate_id": "product:P048",
+            "keep": false,
+            "reason": "Linen knitwear has no recorded cold-weather suitability."
+          },
+          {
+            "candidate_id": "product:P046",
+            "keep": true,
+            "reason": "Crewneck knitwear is designed as a middle layer, a useful companion for cold-weather dressing."
+          },
+          {
+            "candidate_id": "product:P060",
+            "keep": false,
+            "reason": "Light jacket has no recorded insulation or other cold-weather construction."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 2
+      },
+      "follow_ups": [
+        {
+          "id": "category-knitwear",
+          "label": "Explore knitwear",
+          "query": "Show knitwear. Shopping context: Find a dress for cold weather.",
+          "filter_patch": {
+            "category": "knitwear"
+          }
+        },
+        {
+          "id": "budget",
+          "label": "Options up to $78",
+          "query": "Show options up to $78 per item. Shopping context: Find a dress for cold weather.",
+          "filter_patch": {
+            "max_price": 78.0
+          }
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "category-knitwear",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": {
+        "category": "shirts"
+      },
+      "latency_ms": 4108.9,
+      "usage": {
+        "input_tokens": 4343,
+        "output_tokens": 317
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "correction"
+    },
+    {
+      "schema_version": 3,
+      "run_id": "a6e8ecd4-69b2-4088-908d-353858644611",
+      "created_at": "2026-11-27T10:02:48.651142+00:00",
+      "query": "Only dresses, no alternatives please",
+      "resolved_request": "Only dresses, no alternatives please",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Only dresses, no alternatives please",
+      "product_query": "Only dresses, no alternatives please",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "replace",
+      "missing_catalog_category": "dresses",
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": "dresses",
+        "companion_categories": []
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": "dresses",
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "dresses",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [],
+      "answer": null,
+      "answer_status": "no_matches",
+      "status": "no_matches",
+      "response_message": "I don't have dresses in this catalog. You can choose another category in Refine your search.",
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 1120.95,
+        "product_retrieval": 0.46
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 898,
+          "output_tokens": 79
+        }
+      },
+      "stage_calls": {
+        "interpret": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "no_candidates",
+        "decisions": [],
+        "candidate_count": 0,
+        "approved_count": 0
+      },
+      "follow_ups": [],
+      "suggestion_source": "none",
+      "candidate_action_ids": [],
+      "source_action": null,
+      "previous_filters": {
+        "category": "shirts"
+      },
+      "latency_ms": 1121.65,
+      "usage": {
+        "input_tokens": 898,
+        "output_tokens": 79
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "no-alternatives"
+    },
+    {
+      "schema_version": 3,
+      "run_id": "ce8a9da9-e1e3-4332-9859-bf7e415f0718",
+      "created_at": "2026-11-27T10:02:50.009849+00:00",
+      "query": "Find a dress under $5 in size M",
+      "resolved_request": "Find a dress under $5 in size M",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find a dress under $5 in size M",
+      "product_query": "Clothing to wear with dresses: jackets, knitwear. Find a dress under $5 in size M",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "replace",
+      "missing_catalog_category": "dresses",
+      "fulfillment": {
+        "product_kind": "companions",
+        "requested_category": "dresses",
+        "companion_categories": [
+          "jackets",
+          "knitwear"
+        ]
+      },
+      "product_search_filters": {
+        "max_price": 4.99,
+        "size": "M",
+        "category": null,
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": 4.99,
+        "size": "M",
+        "category": "dresses",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [],
+      "answer": null,
+      "answer_status": "no_matches",
+      "status": "no_matches",
+      "response_message": "I don't have dresses in this catalog. You can choose another category in Refine your search.",
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 1357.36,
+        "product_retrieval": 0.89
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 901,
+          "output_tokens": 97
+        }
+      },
+      "stage_calls": {
+        "interpret": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "no_candidates",
+        "decisions": [],
+        "candidate_count": 0,
+        "approved_count": 0
+      },
+      "follow_ups": [],
+      "suggestion_source": "none",
+      "candidate_action_ids": [],
+      "source_action": null,
+      "previous_filters": {
+        "category": "shirts"
+      },
+      "latency_ms": 1358.61,
+      "usage": {
+        "input_tokens": 901,
+        "output_tokens": 97
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "companion-budget"
+    },
+    {
+      "schema_version": 3,
+      "run_id": "2b03e6f4-be20-49c3-937c-1d6f4d08cb55",
+      "created_at": "2026-11-27T10:02:53.113734+00:00",
+      "query": "Find a long-sleeve shirt. Long sleeves are required.",
+      "resolved_request": "Find a long-sleeve shirt. Long sleeves are required.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find a long-sleeve shirt. Long sleeves are required.",
+      "product_query": "Find a long-sleeve shirt. Long sleeves are required.",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "replace",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": "shirts",
+        "companion_categories": []
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [],
+      "answer": null,
+      "answer_status": "no_matches",
+      "status": "no_matches",
+      "response_message": "I couldn't find pieces that fit this request with shirts, available sizes. Try a different request or adjust your filters.",
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 1477.32,
+        "product_retrieval": 57.57,
+        "relevance": 1568.59
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 904,
+          "output_tokens": 96
+        },
+        "relevance": {
+          "input_tokens": 1886,
+          "output_tokens": 146
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P019",
+          "name": "Studio Sample Everyday Shirt 09",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P019-L",
+              "size": "L",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P019-S",
+              "size": "S",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P019-XS",
+              "size": "XS",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P019-XL",
+              "size": "XL",
+              "price_cents": 9200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6520739199095573
+        },
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P011-S",
+              "size": "S",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P011-XS",
+              "size": "XS",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P011-XL",
+              "size": "XL",
+              "price_cents": 5200,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6516224744655285
+        },
+        {
+          "product_id": "P020",
+          "name": "Studio Sample Everyday Shirt 10",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P020-L",
+              "size": "L",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P020-M",
+              "size": "M",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P020-XS",
+              "size": "XS",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P020-XL",
+              "size": "XL",
+              "price_cents": 9700,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6480519315183734
+        },
+        {
+          "product_id": "P014",
+          "name": "Studio Sample Everyday Shirt 04",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P014-L",
+              "size": "L",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P014-M",
+              "size": "M",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P014-S",
+              "size": "S",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P014-XL",
+              "size": "XL",
+              "price_cents": 6700,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6462648053227809
+        },
+        {
+          "product_id": "P016",
+          "name": "Studio Sample Everyday Shirt 06",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P016-L",
+              "size": "L",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P016-M",
+              "size": "M",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P016-S",
+              "size": "S",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P016-XS",
+              "size": "XS",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P016-XL",
+              "size": "XL",
+              "price_cents": 7700,
+              "currency": "USD",
+              "stock": 4
+            }
+          ],
+          "score": 0.6409119257443807
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P019",
+            "keep": false,
+            "reason": "Shirt length is unspecified; button-front and layering details do not establish long sleeves."
+          },
+          {
+            "candidate_id": "product:P011",
+            "keep": false,
+            "reason": "Shirt length is unspecified; linen does not establish the required long sleeves."
+          },
+          {
+            "candidate_id": "product:P020",
+            "keep": false,
+            "reason": "Shirt length is unspecified; no recorded fact confirms long sleeves."
+          },
+          {
+            "candidate_id": "product:P014",
+            "keep": false,
+            "reason": "Shirt length is unspecified; button-front and layering details do not establish long sleeves."
+          },
+          {
+            "candidate_id": "product:P016",
+            "keep": false,
+            "reason": "Shirt length is unspecified; linen does not establish the required long sleeves."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 0
+      },
+      "follow_ups": [],
+      "suggestion_source": "none",
+      "candidate_action_ids": [],
+      "source_action": null,
+      "previous_filters": {
+        "category": "shirts"
+      },
+      "latency_ms": 3103.8,
+      "usage": {
+        "input_tokens": 2790,
+        "output_tokens": 242
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "explicit-sleeves"
+    },
+    {
+      "schema_version": 3,
+      "run_id": "e4e46f91-93e0-40a0-964c-500f1994bf1f",
+      "created_at": "2026-11-27T10:02:56.650244+00:00",
+      "query": "How should I care for knitwear?",
+      "resolved_request": "How should I care for knitwear?",
+      "route": "guides",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "How should I care for knitwear?",
+      "product_query": "How should I care for knitwear?",
+      "intent_strategy": "server_starter",
+      "method": "basic",
+      "mode": "all",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00015",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions. The sample catalog's material field is not a substitute for a care label.\n\nSeparate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.7137887965854351,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00029",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Store and care for knitwear according to its own instructions. The assistant should not invent claims about shrinkage, durability or skin sensitivity from the description alone.",
+          "score": 0.7111924317061195,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Check each knitwear garment\u2019s own care label before washing or drying it; the material name alone may not account for dyes, trims, linings, or construction. Treat washing, drying, ironing, and professional cleaning as separate decisions, and follow garment-specific instructions rather than guessing care effects from a description.",
+        "citation_ids": [
+          "A06",
+          "A10"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A06",
+          "guide-A10"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 45.49,
+        "relevance": 1705.6,
+        "generation": 1784.94
+      },
+      "stage_usage": {
+        "relevance": {
+          "input_tokens": 1274,
+          "output_tokens": 155
+        },
+        "generation": {
+          "input_tokens": 977,
+          "output_tokens": 105
+        }
+      },
+      "stage_calls": {
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00010",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "Layers can then adapt the outfit for the commute or a less formal afternoon. A knit cardigan or overshirt changes the silhouette without requiring a complete outfit change. Keep the garment descriptions in view so that recommendations do not imply features absent from the catalog.\n\nCheck ease of movement at a desk and whether the pieces work when the outer layer is removed. Choose care routines you can realistically maintain between wears.",
+          "score": 0.7544862037652244,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00002",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Check each garment's care label before choosing it for a trip. A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have. Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example. Test the combinations at home before packing rather than assuming every item coordinates.",
+          "score": 0.7301791918728847,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00015",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions. The sample catalog's material field is not a substitute for a care label.\n\nSeparate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.7137887965854351,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00029",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Store and care for knitwear according to its own instructions. The assistant should not invent claims about shrinkage, durability or skin sensitivity from the description alone.",
+          "score": 0.7111924317061195,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00027",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "# A small knitwear rotation\n\nA sample knitwear rotation can include one simple crewneck and one cardigan. The crewneck works as a single visible layer, while the cardigan can be opened or removed as the setting changes. Choose silhouettes that work over your usual base layers. The number of pieces is a demonstration choice rather than a wardrobe requirement.\n\nCheck sleeve length, shoulder position and comfort over the intended shirt or tee.",
+          "score": 0.7011430226122,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "guide:content_basic:00010",
+            "keep": false,
+            "reason": "Office outfit advice does not explain knitwear care."
+          },
+          {
+            "candidate_id": "guide:content_basic:00002",
+            "keep": false,
+            "reason": "Travel wardrobe advice only generally mentions checking garment care labels."
+          },
+          {
+            "candidate_id": "guide:content_basic:00015",
+            "keep": true,
+            "reason": "Directly explains checking garment-specific care labels and separating wash, dry, iron, and cleaning decisions."
+          },
+          {
+            "candidate_id": "guide:content_basic:00029",
+            "keep": true,
+            "reason": "Directly advises caring for and storing knitwear according to its instructions."
+          },
+          {
+            "candidate_id": "guide:content_basic:00027",
+            "keep": false,
+            "reason": "Describes knitwear styling and fit, not care."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 2
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A06",
+          "label": "Read: Reading a garment care label",
+          "query": "Explain the advice in the guide titled Reading a garment care label.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A10",
+          "label": "Read: A small knitwear rotation",
+          "query": "Explain the advice in the guide titled A small knitwear rotation.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A06",
+        "guide-A10"
+      ],
+      "source_action": null,
+      "previous_filters": {
+        "category": "shirts"
+      },
+      "latency_ms": 3536.39,
+      "usage": {
+        "input_tokens": 2251,
+        "output_tokens": 260
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "care-none"
+    }
+  ],
+  "checks": {
+    "cold_shirt_still_returns_supported_option": true,
+    "dress_replaces_shirt": true,
+    "dress_companions_are_labelled": true,
+    "correction_does_not_restore_shirts": true,
+    "only_dresses_does_not_offer_companions": true,
+    "budget_not_relaxed": true,
+    "unrecorded_sleeves_rejected": true,
+    "care_has_answer_and_no_product_search": true
+  }
+}

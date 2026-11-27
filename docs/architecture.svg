@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1230" viewBox="0 0 1120 1230"><rect width="1120" height="1230" fill="#faf9f6"/><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#52705a"/></marker></defs><style>text{font-family:Arial,sans-serif;fill:#253429}.title{font-size:26px;font-weight:bold}.label{font-size:16px;font-weight:bold}.body{font-size:14px}</style>
+<text x="35" y="42" class="title">Personal Shopper · intent and relevance</text>
+<text x="35" y="70" class="body">Implemented flow v4 · relevance-v3 · read each column downward; request decisions are recorded.</text>
+<text x="35" y="110" class="label">PREPARE</text>
+<text x="395" y="110" class="label">REQUEST &amp; RESPOND</text>
+<text x="755" y="110" class="label">EVALUATE OFFLINE</text>
+<rect x="35" y="130" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="50" y="157" class="label">1. Sources and catalog</text>
+<text x="50" y="183" class="body">20 original wardrobe guides</text>
+<text x="50" y="203" class="body">60 fictional products / 300 variants</text>
+<text x="50" y="223" class="body">Static category illustrations</text>
+<path d="M200,248 L200,280" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="35" y="280" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="50" y="307" class="label">2. LlamaIndex + BGE</text>
+<text x="50" y="333" class="body">Basic chunks OR sentence windows</text>
+<text x="50" y="353" class="body">Separate product-description vectors</text>
+<text x="50" y="373" class="body">Pretrained inference; no training</text>
+<path d="M200,398 L200,430" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="35" y="430" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="50" y="457" class="label">3. Persisted stores</text>
+<text x="50" y="483" class="body">Content and product vector indexes</text>
+<text x="50" y="503" class="body">SQLite: authoritative variant facts</text>
+<text x="50" y="523" class="body">No index rebuild for this change</text>
+<rect x="395" y="130" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="410" y="157" class="label">4. Streamlit request + context</text>
+<text x="410" y="183" class="body">Typed request, starter or chip</text>
+<text x="410" y="203" class="body">Current Explore setting + filters</text>
+<text x="410" y="223" class="body">Temporary conversation context</text>
+<path d="M560,248 L560,280" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="395" y="280" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="410" y="307" class="label">5. Resolve intent + route</text>
+<text x="410" y="333" class="body">Starter/checklist OR OpenAI intent</text>
+<text x="410" y="353" class="body">Category update + companion plan</text>
+<text x="410" y="373" class="body">Intersect route with Explore setting</text>
+<path d="M560,398 L560,430" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="395" y="430" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="410" y="457" class="label">6. Retrieve eligible candidates</text>
+<text x="410" y="483" class="body">SQLite: direct or companion eligibility</text>
+<text x="410" y="503" class="body">BGE pool ≤60 → category coverage ≤5</text>
+<text x="410" y="523" class="body">Specific category: top 5; guides ≤5</text>
+<path d="M560,548 L560,580" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="395" y="580" width="330" height="118" rx="8" fill="#edf3ed" stroke="#c6d1c5"/>
+<text x="410" y="607" class="label">7. OpenAI relevance → Python check</text>
+<text x="410" y="633" class="body">One batch: candidate ID, keep, reason</text>
+<text x="410" y="653" class="body">Exact unique ID coverage required</text>
+<text x="410" y="673" class="body">Keep original records and order</text>
+<path d="M560,698 L560,730" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="395" y="730" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="410" y="757" class="label">8. OpenAI answer + next steps</text>
+<text x="410" y="783" class="body">Approved evidence only</text>
+<text x="410" y="803" class="body">No matches: skip generation</text>
+<text x="410" y="823" class="body">Check failure: withhold and retry</text>
+<path d="M560,848 L560,880" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="395" y="880" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="410" y="907" class="label">9. Validate + Streamlit presentation</text>
+<text x="410" y="933" class="body">Label companion trays; cited guides</text>
+<text x="410" y="953" class="body">Validated next-step chips</text>
+<text x="410" y="973" class="body">Search chips → 4; read chips → dialog</text>
+<rect x="755" y="130" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="770" y="157" class="label">10. Retrieval baseline</text>
+<text x="770" y="183" class="body">Basic vs sentence-window</text>
+<text x="770" y="203" class="body">Intent and relevance filter disabled</text>
+<text x="770" y="223" class="body">6 questions × 2 methods; saved answers</text>
+<path d="M920,248 L920,280" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="755" y="280" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="770" y="307" class="label">11. Shopper checks + review packet</text>
+<text x="770" y="333" class="body">13 requests; 6 new + 7 reused</text>
+<text x="770" y="353" class="body">Raw / approved evidence and decisions</text>
+<text x="770" y="373" class="body">Request + candidate review CSVs</text>
+<path d="M920,398 L920,430" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="755" y="430" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="770" y="457" class="label">12. Inspect behavior and overhead</text>
+<text x="770" y="483" class="body">pytest + BGE integration checks</text>
+<text x="770" y="503" class="body">Latency and token usage recorded</text>
+<text x="770" y="523" class="body">Human relevance labels still pending</text>
+<path d="M920,548 L920,580" stroke="#52705a" fill="none" marker-end="url(#arrow)"/>
+<rect x="755" y="580" width="330" height="118" rx="8" fill="white" stroke="#c6d1c5"/>
+<text x="770" y="607" class="label">13. TruLens + manual review</text>
+<text x="770" y="633" class="body">12 answers; 3 metrics per answer</text>
+<text x="770" y="653" class="body">Saved scores, reasons and limitations</text>
+<text x="770" y="673" class="body">Jupyter + GitHub → Streamlit display</text>
+<path d="M365,489 L395,489" stroke="#52705a" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<path d="M725,789 L755,339" stroke="#52705a" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="35" y="1065" class="label">UNCHANGED STACK</text>
+<text x="35" y="1092" class="body">Python · Streamlit · LlamaIndex · BGE · SQLite · OpenAI Responses API · TruLens · pytest</text>
+<text x="35" y="1122" class="body">Calls: general search ≤3 · exact starters/checklist action ≤2 · read-guide dialogs 0. Errors ≠ no matches.</text>
+<text x="35" y="1150" class="body">Broad product pool: best per category, then fill to 5. Relevance may reject any; no display quota.</text>
+<text x="35" y="1178" class="body">Removal counts are not quality scores. Human-labelled candidate review is required before claiming improvement.</text>
+</svg>

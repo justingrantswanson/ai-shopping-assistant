@@ -1,0 +1,1912 @@
+{
+  "created_at": "2026-11-27T19:25:52.308126+00:00",
+  "code_commit": "a273468255b1b2d474eb29022130489e3ee29907",
+  "scope": "Four targeted live functional cases after authored fictional catalog enrichment; not human relevance scores or a latency benchmark.",
+  "previous_case_12_run_id": "57db566c-e49d-4406-bb52-e1bc24ebb6de",
+  "human_review": "Updated case 12 remains pending human review.",
+  "records": [
+    {
+      "schema_version": 4,
+      "run_id": "d80cc3b9-e36e-41fe-959f-781c7ba72176",
+      "created_at": "2026-11-27T19:25:58.542758+00:00",
+      "query": "Find a shirt with confirmed long sleeves. Long sleeves are required.",
+      "resolved_request": "Find a shirt with confirmed long sleeves. Long sleeves are required.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find a shirt with confirmed long sleeves. Long sleeves are required.",
+      "product_query": "Find a shirt with confirmed long sleeves. Long sleeves are required.",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "products",
+      "category_action": "replace",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": "shirts",
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "similarity_top_k",
+        "pool_limit": 5,
+        "selected_categories": [
+          "shirts"
+        ]
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P011-S",
+              "size": "S",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P011-XS",
+              "size": "XS",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P011-XL",
+              "size": "XL",
+              "price_cents": 5200,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6894386307770799,
+          "similarity_rank": 1
+        },
+        {
+          "product_id": "P019",
+          "name": "Studio Sample Everyday Shirt 09",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P019-L",
+              "size": "L",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P019-S",
+              "size": "S",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P019-XS",
+              "size": "XS",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P019-XL",
+              "size": "XL",
+              "price_cents": 9200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6889964949776857,
+          "similarity_rank": 2
+        },
+        {
+          "product_id": "P014",
+          "name": "Studio Sample Everyday Shirt 04",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P014-L",
+              "size": "L",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P014-M",
+              "size": "M",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P014-S",
+              "size": "S",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P014-XL",
+              "size": "XL",
+              "price_cents": 6700,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.684841159018397,
+          "similarity_rank": 3
+        },
+        {
+          "product_id": "P020",
+          "name": "Studio Sample Everyday Shirt 10",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P020-L",
+              "size": "L",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P020-M",
+              "size": "M",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P020-XS",
+              "size": "XS",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P020-XL",
+              "size": "XL",
+              "price_cents": 9700,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.684111769961463,
+          "similarity_rank": 4
+        },
+        {
+          "product_id": "P016",
+          "name": "Studio Sample Everyday Shirt 06",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P016-L",
+              "size": "L",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P016-M",
+              "size": "M",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P016-S",
+              "size": "S",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P016-XS",
+              "size": "XS",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P016-XL",
+              "size": "XL",
+              "price_cents": 7700,
+              "currency": "USD",
+              "stock": 4
+            }
+          ],
+          "score": 0.6810965003048145,
+          "similarity_rank": 5
+        }
+      ],
+      "answer": {
+        "answer": "The returned shirts explicitly confirm long sleeves. Options include the navy Linen Relaxed Shirt, black Recycled Polyester Relaxed Shirts, and sand Cotton Relaxed Shirt; the descriptions also identify them as suitable for casual dinners, office outfits, and layering.",
+        "citation_ids": [],
+        "product_ids": [
+          "P011",
+          "P019",
+          "P014",
+          "P020",
+          "P016"
+        ],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "budget"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 2855.79,
+        "product_retrieval": 43.44,
+        "relevance": 1533.8,
+        "generation": 1796.68
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 960,
+          "output_tokens": 96
+        },
+        "relevance": {
+          "input_tokens": 1901,
+          "output_tokens": 124
+        },
+        "generation": {
+          "input_tokens": 2304,
+          "output_tokens": 96
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P011-S",
+              "size": "S",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P011-XS",
+              "size": "XS",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P011-XL",
+              "size": "XL",
+              "price_cents": 5200,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6894386307770799,
+          "similarity_rank": 1
+        },
+        {
+          "product_id": "P019",
+          "name": "Studio Sample Everyday Shirt 09",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P019-L",
+              "size": "L",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P019-S",
+              "size": "S",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P019-XS",
+              "size": "XS",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P019-XL",
+              "size": "XL",
+              "price_cents": 9200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6889964949776857,
+          "similarity_rank": 2
+        },
+        {
+          "product_id": "P014",
+          "name": "Studio Sample Everyday Shirt 04",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P014-L",
+              "size": "L",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P014-M",
+              "size": "M",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P014-S",
+              "size": "S",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P014-XL",
+              "size": "XL",
+              "price_cents": 6700,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.684841159018397,
+          "similarity_rank": 3
+        },
+        {
+          "product_id": "P020",
+          "name": "Studio Sample Everyday Shirt 10",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P020-L",
+              "size": "L",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P020-M",
+              "size": "M",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P020-XS",
+              "size": "XS",
+              "price_cents": 9300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P020-XL",
+              "size": "XL",
+              "price_cents": 9700,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.684111769961463,
+          "similarity_rank": 4
+        },
+        {
+          "product_id": "P016",
+          "name": "Studio Sample Everyday Shirt 06",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P016-L",
+              "size": "L",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P016-M",
+              "size": "M",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P016-S",
+              "size": "S",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P016-XS",
+              "size": "XS",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P016-XL",
+              "size": "XL",
+              "price_cents": 7700,
+              "currency": "USD",
+              "stock": 4
+            }
+          ],
+          "score": 0.6810965003048145,
+          "similarity_rank": 5
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P011",
+            "keep": true,
+            "reason": "Description explicitly confirms long sleeves; shirt is in stock."
+          },
+          {
+            "candidate_id": "product:P019",
+            "keep": true,
+            "reason": "Description explicitly confirms long sleeves; shirt is in stock."
+          },
+          {
+            "candidate_id": "product:P014",
+            "keep": true,
+            "reason": "Description explicitly confirms long sleeves; shirt is in stock."
+          },
+          {
+            "candidate_id": "product:P020",
+            "keep": true,
+            "reason": "Description explicitly confirms long sleeves; shirt is in stock."
+          },
+          {
+            "candidate_id": "product:P016",
+            "keep": true,
+            "reason": "Description explicitly confirms long sleeves; shirt is in stock."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "budget",
+          "label": "Options up to $48",
+          "query": "Show options up to $48 per item. Shopping context: Find a shirt with confirmed long sleeves. Long sleeves are required.",
+          "filter_patch": {
+            "max_price": 48.0
+          }
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "category-shirts",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 6231.0,
+      "usage": {
+        "input_tokens": 5165,
+        "output_tokens": 316
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "9a4116f35406cbad",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "required-long-sleeves",
+      "acceptance_checks": {
+        "route": true,
+        "outcome": true,
+        "expected_constraints": true,
+        "no_service_failure": true,
+        "citation_ids": true,
+        "product_ids": true,
+        "product_presence": true,
+        "category": true,
+        "recorded_attribute": true
+      }
+    },
+    {
+      "schema_version": 4,
+      "run_id": "6df05c7e-11fa-478d-ad11-c1b4f387f744",
+      "created_at": "2026-11-27T19:26:02.651381+00:00",
+      "query": "Show me garments with long sleeves. Long sleeves are required.",
+      "resolved_request": "Show me garments with long sleeves. Long sleeves are required.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Show me garments with long sleeves. Long sleeves are required.",
+      "product_query": "Show me garments with long sleeves. Long sleeves are required.",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "products",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "category_coverage_v1",
+        "pool_limit": 60,
+        "selected_categories": [
+          "knitwear",
+          "jackets",
+          "shirts",
+          "tops",
+          "shorts"
+        ]
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [
+        {
+          "product_id": "P041",
+          "name": "Studio Sample Layering Knit 01",
+          "category": "knitwear",
+          "description": "Crewneck knitwear with long sleeves, designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P041-L",
+              "size": "L",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P041-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P041-XS",
+              "size": "XS",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P041-XL",
+              "size": "XL",
+              "price_cents": 8200,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.7096416785586742,
+          "similarity_rank": 1
+        },
+        {
+          "product_id": "P051",
+          "name": "Studio Sample Light Jacket 01",
+          "category": "jackets",
+          "description": "Light outer layer with long sleeves and two front pockets; no weather rating provided.",
+          "material": "cotton",
+          "color": "navy",
+          "tags": "jackets cotton navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P051-L",
+              "size": "L",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P051-M",
+              "size": "M",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P051-S",
+              "size": "S",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P051-XS",
+              "size": "XS",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P051-XL",
+              "size": "XL",
+              "price_cents": 9800,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6899069065748175,
+          "similarity_rank": 10
+        },
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P011-S",
+              "size": "S",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P011-XS",
+              "size": "XS",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P011-XL",
+              "size": "XL",
+              "price_cents": 5200,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6661504289518346,
+          "similarity_rank": 18
+        }
+      ],
+      "answer": {
+        "answer": "All three returned garments explicitly have long sleeves: the Recycled Polyester Soft Knit, Cotton Light Layer Jacket, and Linen Relaxed Shirt. The jacket is described as a light outer layer, but no weather rating is provided.",
+        "citation_ids": [],
+        "product_ids": [
+          "P041",
+          "P051",
+          "P011"
+        ],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "category-knitwear",
+          "category-jackets",
+          "budget"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 1237.0,
+        "product_retrieval": 47.83,
+        "relevance": 1619.41,
+        "generation": 1203.34
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 959,
+          "output_tokens": 94
+        },
+        "relevance": {
+          "input_tokens": 1981,
+          "output_tokens": 107
+        },
+        "generation": {
+          "input_tokens": 1846,
+          "output_tokens": 93
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P041",
+          "name": "Studio Sample Layering Knit 01",
+          "category": "knitwear",
+          "description": "Crewneck knitwear with long sleeves, designed as a middle layer in a sample capsule.",
+          "material": "recycled polyester",
+          "color": "navy",
+          "tags": "knitwear recycled polyester navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P041-L",
+              "size": "L",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P041-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P041-XS",
+              "size": "XS",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P041-XL",
+              "size": "XL",
+              "price_cents": 8200,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.7096416785586742,
+          "similarity_rank": 1
+        },
+        {
+          "product_id": "P051",
+          "name": "Studio Sample Light Jacket 01",
+          "category": "jackets",
+          "description": "Light outer layer with long sleeves and two front pockets; no weather rating provided.",
+          "material": "cotton",
+          "color": "navy",
+          "tags": "jackets cotton navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P051-L",
+              "size": "L",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P051-M",
+              "size": "M",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P051-S",
+              "size": "S",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P051-XS",
+              "size": "XS",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P051-XL",
+              "size": "XL",
+              "price_cents": 9800,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6899069065748175,
+          "similarity_rank": 10
+        },
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P011-S",
+              "size": "S",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P011-XS",
+              "size": "XS",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P011-XL",
+              "size": "XL",
+              "price_cents": 5200,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6661504289518346,
+          "similarity_rank": 18
+        },
+        {
+          "product_id": "P001",
+          "name": "Studio Sample Crew Tee 01",
+          "category": "tops",
+          "description": "A simple base layer for a casual outfit or travel capsule.",
+          "material": "cotton",
+          "color": "navy",
+          "tags": "tops cotton navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P001-L",
+              "size": "L",
+              "price_cents": 2800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P001-M",
+              "size": "M",
+              "price_cents": 2800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P001-S",
+              "size": "S",
+              "price_cents": 2800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P001-XS",
+              "size": "XS",
+              "price_cents": 2800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P001-XL",
+              "size": "XL",
+              "price_cents": 3200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6311229641865761,
+          "similarity_rank": 31
+        },
+        {
+          "product_id": "P037",
+          "name": "Studio Sample Weekend Short 07",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "recycled polyester",
+          "color": "cream",
+          "tags": "shorts recycled polyester cream everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P037-L",
+              "size": "L",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P037-M",
+              "size": "M",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P037-S",
+              "size": "S",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P037-XS",
+              "size": "XS",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P037-XL",
+              "size": "XL",
+              "price_cents": 7200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6234674219121774,
+          "similarity_rank": 32
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P041",
+            "keep": true,
+            "reason": "Description explicitly identifies long sleeves."
+          },
+          {
+            "candidate_id": "product:P051",
+            "keep": true,
+            "reason": "Description explicitly identifies long sleeves."
+          },
+          {
+            "candidate_id": "product:P011",
+            "keep": true,
+            "reason": "Description explicitly identifies long sleeves."
+          },
+          {
+            "candidate_id": "product:P001",
+            "keep": false,
+            "reason": "Sleeve length is not recorded."
+          },
+          {
+            "candidate_id": "product:P037",
+            "keep": false,
+            "reason": "Shorts do not meet the required long-sleeve attribute."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 3
+      },
+      "follow_ups": [
+        {
+          "id": "category-knitwear",
+          "label": "Explore knitwear",
+          "query": "Show knitwear. Shopping context: Show me garments with long sleeves. Long sleeves are required.",
+          "filter_patch": {
+            "category": "knitwear"
+          }
+        },
+        {
+          "id": "category-jackets",
+          "label": "Explore jackets",
+          "query": "Show jackets. Shopping context: Show me garments with long sleeves. Long sleeves are required.",
+          "filter_patch": {
+            "category": "jackets"
+          }
+        },
+        {
+          "id": "budget",
+          "label": "Options up to $48",
+          "query": "Show options up to $48 per item. Shopping context: Show me garments with long sleeves. Long sleeves are required.",
+          "filter_patch": {
+            "max_price": 48.0
+          }
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "category-knitwear",
+        "category-jackets",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 4108.01,
+      "usage": {
+        "input_tokens": 4786,
+        "output_tokens": 294
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "9a4116f35406cbad",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "long-sleeve-garments",
+      "acceptance_checks": {
+        "route": true,
+        "outcome": true,
+        "expected_constraints": true,
+        "no_service_failure": true,
+        "citation_ids": true,
+        "product_ids": true,
+        "product_presence": true,
+        "recorded_attribute": true
+      }
+    },
+    {
+      "schema_version": 4,
+      "run_id": "57d930ac-90da-4c51-8cee-dfa1b59cd6a3",
+      "created_at": "2026-11-27T19:26:05.471588+00:00",
+      "query": "Find a shirt with a confirmed sleeve measurement of 34 inches. Exactly 34 inches is required.",
+      "resolved_request": "Find a shirt with a confirmed sleeve measurement of exactly 34 inches.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find a shirt with a confirmed sleeve measurement of exactly 34 inches.",
+      "product_query": "Find a shirt with a confirmed sleeve measurement of exactly 34 inches.",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "products",
+      "category_action": "replace",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": "shirts",
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "similarity_top_k",
+        "pool_limit": 5,
+        "selected_categories": [
+          "shirts"
+        ]
+      },
+      "product_search_filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [],
+      "answer": null,
+      "answer_status": "no_matches",
+      "status": "no_matches",
+      "response_message": "I couldn't find pieces that fit this request with shirts, available sizes. Try a different request or adjust your filters.",
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 1247.35,
+        "product_retrieval": 51.91,
+        "relevance": 1519.86
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 967,
+          "output_tokens": 99
+        },
+        "relevance": {
+          "input_tokens": 1905,
+          "output_tokens": 147
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P019",
+          "name": "Studio Sample Everyday Shirt 09",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P019-L",
+              "size": "L",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P019-S",
+              "size": "S",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P019-XS",
+              "size": "XS",
+              "price_cents": 8800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P019-XL",
+              "size": "XL",
+              "price_cents": 9200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.5987501680145505,
+          "similarity_rank": 1
+        },
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P011-S",
+              "size": "S",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P011-XS",
+              "size": "XS",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P011-XL",
+              "size": "XL",
+              "price_cents": 5200,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.5926232588987627,
+          "similarity_rank": 2
+        },
+        {
+          "product_id": "P016",
+          "name": "Studio Sample Everyday Shirt 06",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P016-L",
+              "size": "L",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P016-M",
+              "size": "M",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P016-S",
+              "size": "S",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P016-XS",
+              "size": "XS",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P016-XL",
+              "size": "XL",
+              "price_cents": 7700,
+              "currency": "USD",
+              "stock": 4
+            }
+          ],
+          "score": 0.5925355659465025,
+          "similarity_rank": 3
+        },
+        {
+          "product_id": "P014",
+          "name": "Studio Sample Everyday Shirt 04",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P014-L",
+              "size": "L",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P014-M",
+              "size": "M",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P014-S",
+              "size": "S",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P014-XL",
+              "size": "XL",
+              "price_cents": 6700,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.591777325884979,
+          "similarity_rank": 4
+        },
+        {
+          "product_id": "P018",
+          "name": "Studio Sample Everyday Shirt 08",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "merino wool",
+          "color": "olive",
+          "tags": "shirts merino wool olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P018-M",
+              "size": "M",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P018-S",
+              "size": "S",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P018-XS",
+              "size": "XS",
+              "price_cents": 8300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P018-XL",
+              "size": "XL",
+              "price_cents": 8700,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.5873037677052457,
+          "similarity_rank": 5
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P019",
+            "keep": false,
+            "reason": "Long sleeves are stated, but no confirmed sleeve measurement of exactly 34 inches is recorded."
+          },
+          {
+            "candidate_id": "product:P011",
+            "keep": false,
+            "reason": "No confirmed sleeve measurement of exactly 34 inches is recorded."
+          },
+          {
+            "candidate_id": "product:P016",
+            "keep": false,
+            "reason": "No confirmed sleeve measurement of exactly 34 inches is recorded."
+          },
+          {
+            "candidate_id": "product:P014",
+            "keep": false,
+            "reason": "Long sleeves are stated, but no confirmed sleeve measurement of exactly 34 inches is recorded."
+          },
+          {
+            "candidate_id": "product:P018",
+            "keep": false,
+            "reason": "Long sleeves are stated, but no confirmed sleeve measurement of exactly 34 inches is recorded."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 0
+      },
+      "follow_ups": [],
+      "suggestion_source": "none",
+      "candidate_action_ids": [],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 2819.46,
+      "usage": {
+        "input_tokens": 2872,
+        "output_tokens": 246
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "9a4116f35406cbad",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "unrecorded-sleeve-measurement",
+      "acceptance_checks": {
+        "route": true,
+        "outcome": true,
+        "expected_constraints": true,
+        "no_service_failure": true,
+        "product_presence": true
+      }
+    },
+    {
+      "schema_version": 4,
+      "run_id": "32a74df9-93cd-4a83-8888-fa04df682584",
+      "created_at": "2026-11-27T19:26:10.102139+00:00",
+      "query": "Find long-sleeve shirts under $80 in size M",
+      "resolved_request": "Find long-sleeve shirts under $80 in size M",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find long-sleeve shirts under $80 in size M",
+      "product_query": "Find long-sleeve shirts under $80 in size M",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "products",
+      "category_action": "replace",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": "shirts",
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "similarity_top_k",
+        "pool_limit": 5,
+        "selected_categories": [
+          "shirts"
+        ]
+      },
+      "product_search_filters": {
+        "max_price": 79.99,
+        "size": "M",
+        "category": "shirts",
+        "in_stock": true
+      },
+      "filters": {
+        "max_price": 79.99,
+        "size": "M",
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [
+        {
+          "product_id": "P013",
+          "name": "Studio Sample Everyday Shirt 03",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "merino wool",
+          "color": "olive",
+          "tags": "shirts merino wool olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P013-M",
+              "size": "M",
+              "price_cents": 5800,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6824700460638287,
+          "similarity_rank": 1
+        },
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.6739723598356109,
+          "similarity_rank": 2
+        },
+        {
+          "product_id": "P014",
+          "name": "Studio Sample Everyday Shirt 04",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P014-M",
+              "size": "M",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 9
+            }
+          ],
+          "score": 0.6726088685940441,
+          "similarity_rank": 3
+        },
+        {
+          "product_id": "P015",
+          "name": "Studio Sample Everyday Shirt 05",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P015-M",
+              "size": "M",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 10
+            }
+          ],
+          "score": 0.6717028561284077,
+          "similarity_rank": 4
+        },
+        {
+          "product_id": "P016",
+          "name": "Studio Sample Everyday Shirt 06",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P016-M",
+              "size": "M",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6695781226978182,
+          "similarity_rank": 5
+        }
+      ],
+      "answer": null,
+      "answer_status": "validation_failed",
+      "status": "results",
+      "response_message": null,
+      "warnings": [
+        "The generated answer was withheld: Links and prices must come from the validated cards."
+      ],
+      "stage_ms": {
+        "interpret": 1136.63,
+        "product_retrieval": 44.17,
+        "relevance": 1568.93,
+        "generation": 1879.46
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 960,
+          "output_tokens": 98
+        },
+        "relevance": {
+          "input_tokens": 1321,
+          "output_tokens": 129
+        },
+        "generation": {
+          "input_tokens": 1722,
+          "output_tokens": 123
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P013",
+          "name": "Studio Sample Everyday Shirt 03",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "merino wool",
+          "color": "olive",
+          "tags": "shirts merino wool olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P013-M",
+              "size": "M",
+              "price_cents": 5800,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6824700460638287,
+          "similarity_rank": 1
+        },
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.6739723598356109,
+          "similarity_rank": 2
+        },
+        {
+          "product_id": "P014",
+          "name": "Studio Sample Everyday Shirt 04",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "recycled polyester",
+          "color": "black",
+          "tags": "shirts recycled polyester black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P014-M",
+              "size": "M",
+              "price_cents": 6300,
+              "currency": "USD",
+              "stock": 9
+            }
+          ],
+          "score": 0.6726088685940441,
+          "similarity_rank": 3
+        },
+        {
+          "product_id": "P015",
+          "name": "Studio Sample Everyday Shirt 05",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P015-M",
+              "size": "M",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 10
+            }
+          ],
+          "score": 0.6717028561284077,
+          "similarity_rank": 4
+        },
+        {
+          "product_id": "P016",
+          "name": "Studio Sample Everyday Shirt 06",
+          "category": "shirts",
+          "description": "Button-front shirt with long sleeves for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P016-M",
+              "size": "M",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6695781226978182,
+          "similarity_rank": 5
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v3",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P013",
+            "keep": true,
+            "reason": "Long sleeves; size M is in stock at $58."
+          },
+          {
+            "candidate_id": "product:P011",
+            "keep": true,
+            "reason": "Long sleeves; size M is in stock at $48."
+          },
+          {
+            "candidate_id": "product:P014",
+            "keep": true,
+            "reason": "Long sleeves; size M is in stock at $63."
+          },
+          {
+            "candidate_id": "product:P015",
+            "keep": true,
+            "reason": "Long sleeves; size M is in stock at $68."
+          },
+          {
+            "candidate_id": "product:P016",
+            "keep": true,
+            "reason": "Long sleeves; size M is in stock at $73."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "category-shirts",
+          "label": "Explore shirts",
+          "query": "Show shirts. Shopping context: Find long-sleeve shirts under $80 in size M",
+          "filter_patch": {
+            "category": "shirts"
+          }
+        },
+        {
+          "id": "budget",
+          "label": "Options up to $48",
+          "query": "Show options up to $48 per item. Shopping context: Find long-sleeve shirts under $80 in size M",
+          "filter_patch": {
+            "max_price": 48.0
+          }
+        }
+      ],
+      "suggestion_source": "rules_fallback",
+      "candidate_action_ids": [
+        "category-shirts",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 4629.81,
+      "usage": {
+        "input_tokens": 4003,
+        "output_tokens": 350
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "9a4116f35406cbad",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "case_id": "long-sleeves-budget-size",
+      "acceptance_checks": {
+        "route": true,
+        "outcome": true,
+        "expected_constraints": true,
+        "no_service_failure": false,
+        "product_presence": true,
+        "category": true,
+        "recorded_attribute": true
+      }
+    }
+  ],
+  "complete": true
+}

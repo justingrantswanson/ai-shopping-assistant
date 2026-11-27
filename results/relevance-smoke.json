@@ -1,0 +1,1678 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T09:25:34.469881+00:00",
+  "scope": "Live intent routing and relevance filtering; baseline and approved sets share retrieved candidates.",
+  "label_status": "AI-assisted route expectations; human candidate relevance review pending.",
+  "question_count": 6,
+  "records": [
+    {
+      "schema_version": 2,
+      "run_id": "4ed6dbea-fcfd-472e-8212-c5a4d3f4b625",
+      "created_at": "2026-11-27T09:25:06.034422+00:00",
+      "query": "How should I wash my wool sweater?",
+      "resolved_request": "How should I wash my wool sweater?",
+      "route": "guides",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "How should I wash my wool sweater?",
+      "product_query": "How should I wash my wool sweater?",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00015",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions. The sample catalog's material field is not a substitute for a care label.\n\nSeparate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.6616989782971967,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Check the care label on your sweater before washing or drying it, and follow its garment-specific instructions. Wool alone doesn\u2019t determine the right method; the supplied guide doesn\u2019t provide specific washing instructions for wool.",
+        "citation_ids": [
+          "A06"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": true,
+        "follow_up_ids": [
+          "guide-A06"
+        ]
+      },
+      "answer_status": "insufficient_evidence",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 5288.71,
+        "content_retrieval": 40.55,
+        "relevance": 3517.79,
+        "generation": 3220.98
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 562,
+          "output_tokens": 75
+        },
+        "relevance": {
+          "input_tokens": 1071,
+          "output_tokens": 166
+        },
+        "generation": {
+          "input_tokens": 712,
+          "output_tokens": 97
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00015",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions. The sample catalog's material field is not a substitute for a care label.\n\nSeparate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.6616989782971967,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00010",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "Layers can then adapt the outfit for the commute or a less formal afternoon. A knit cardigan or overshirt changes the silhouette without requiring a complete outfit change. Keep the garment descriptions in view so that recommendations do not imply features absent from the catalog.\n\nCheck ease of movement at a desk and whether the pieces work when the outer layer is removed. Choose care routines you can realistically maintain between wears.",
+          "score": 0.6607089600172267,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00002",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Check each garment's care label before choosing it for a trip. A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have. Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example. Test the combinations at home before packing rather than assuming every item coordinates.",
+          "score": 0.6320692601366394,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00027",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "# A small knitwear rotation\n\nA sample knitwear rotation can include one simple crewneck and one cardigan. The crewneck works as a single visible layer, while the cardigan can be opened or removed as the setting changes. Choose silhouettes that work over your usual base layers. The number of pieces is a demonstration choice rather than a wardrobe requirement.\n\nCheck sleeve length, shoulder position and comfort over the intended shirt or tee.",
+          "score": 0.6319521599456711,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.628881336024594,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v1",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "guide:content_basic:00015",
+            "keep": true,
+            "reason": "Directly advises checking and following the garment's care label before washing."
+          },
+          {
+            "candidate_id": "guide:content_basic:00010",
+            "keep": false,
+            "reason": "Discusses office outfits, not how to wash a sweater."
+          },
+          {
+            "candidate_id": "guide:content_basic:00002",
+            "keep": false,
+            "reason": "Mentions care labels in the context of travel planning, without washing guidance."
+          },
+          {
+            "candidate_id": "guide:content_basic:00027",
+            "keep": false,
+            "reason": "Discusses selecting knitwear, not washing it."
+          },
+          {
+            "candidate_id": "guide:content_basic:00034",
+            "keep": false,
+            "reason": "Discusses dinner outfit planning, not garment care."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 1
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A06",
+          "label": "Read: Reading a garment care label",
+          "query": "Explain the advice in the guide titled Reading a garment care label.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A06"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 12071.47,
+      "usage": {
+        "input_tokens": 2345,
+        "output_tokens": 338
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "R01",
+      "draft_expected_route": "guides",
+      "draft_route_match": true
+    },
+    {
+      "schema_version": 2,
+      "run_id": "fd73efc0-2cfe-4d70-b9b1-b3096c0d848c",
+      "created_at": "2026-11-27T09:25:13.439353+00:00",
+      "query": "Find linen shirts under $80 in size M",
+      "resolved_request": "Find linen shirts under $80 in size M",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find linen shirts under $80 in size M",
+      "product_query": "linen shirts under $80 in size M",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "filters": {
+        "max_price": 79.99,
+        "size": "M",
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.6783919064406118
+        },
+        {
+          "product_id": "P016",
+          "name": "Studio Sample Everyday Shirt 06",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P016-M",
+              "size": "M",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6740313712392965
+        }
+      ],
+      "answer": {
+        "answer": "Two Linen Relaxed Shirt options match your request in size M. Both are navy linen button-front shirts suited to casual dinners, office outfits and layering.",
+        "citation_ids": [],
+        "product_ids": [
+          "P011",
+          "P016"
+        ],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "budget"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 2107.45,
+        "product_retrieval": 36.23,
+        "relevance": 3060.14,
+        "generation": 2200.59
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 564,
+          "output_tokens": 78
+        },
+        "relevance": {
+          "input_tokens": 1034,
+          "output_tokens": 134
+        },
+        "generation": {
+          "input_tokens": 942,
+          "output_tokens": 68
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P011",
+          "name": "Studio Sample Everyday Shirt 01",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P011-M",
+              "size": "M",
+              "price_cents": 4800,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.6783919064406118
+        },
+        {
+          "product_id": "P016",
+          "name": "Studio Sample Everyday Shirt 06",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "linen",
+          "color": "navy",
+          "tags": "shirts linen navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P016-M",
+              "size": "M",
+              "price_cents": 7300,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.6740313712392965
+        },
+        {
+          "product_id": "P015",
+          "name": "Studio Sample Everyday Shirt 05",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "cotton",
+          "color": "sand",
+          "tags": "shirts cotton sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P015-M",
+              "size": "M",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 10
+            }
+          ],
+          "score": 0.6672860847356175
+        },
+        {
+          "product_id": "P013",
+          "name": "Studio Sample Everyday Shirt 03",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "merino wool",
+          "color": "olive",
+          "tags": "shirts merino wool olive everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P013-M",
+              "size": "M",
+              "price_cents": 5800,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6535475052880622
+        },
+        {
+          "product_id": "P017",
+          "name": "Studio Sample Everyday Shirt 07",
+          "category": "shirts",
+          "description": "Button-front shirt for casual dinners, office outfits and layering.",
+          "material": "cotton blend",
+          "color": "cream",
+          "tags": "shirts cotton blend cream everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P017-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6515511484361179
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v1",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P011",
+            "keep": true,
+            "reason": "Linen shirt in stock in size M for $48."
+          },
+          {
+            "candidate_id": "product:P016",
+            "keep": true,
+            "reason": "Linen shirt in stock in size M for $73."
+          },
+          {
+            "candidate_id": "product:P015",
+            "keep": false,
+            "reason": "Made of cotton, not linen."
+          },
+          {
+            "candidate_id": "product:P013",
+            "keep": false,
+            "reason": "Made of merino wool, not linen."
+          },
+          {
+            "candidate_id": "product:P017",
+            "keep": false,
+            "reason": "Made of a cotton blend, not linen."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 2
+      },
+      "follow_ups": [
+        {
+          "id": "budget",
+          "label": "Options up to $48",
+          "query": "Show options up to $48 per item. Shopping context: Find linen shirts under $80 in size M",
+          "filter_patch": {
+            "max_price": 48.0
+          }
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "category-shirts",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 7404.89,
+      "usage": {
+        "input_tokens": 2540,
+        "output_tokens": 280
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "R02",
+      "draft_expected_route": "products",
+      "draft_route_match": true
+    },
+    {
+      "schema_version": 2,
+      "run_id": "5030d96c-367c-4abb-a9a6-de283f8a71df",
+      "created_at": "2026-11-27T09:25:23.810486+00:00",
+      "query": "What should I pack for a weekend away?",
+      "resolved_request": "What should I pack for a weekend away?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": true
+      },
+      "content_query": "What should I pack for a weekend away?",
+      "product_query": "Clothing to pack for a weekend away",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00000",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket. Choose two neutral colors and one accent so the pieces can be combined without planning a separate outfit for every activity. Wear the bulkiest layer in transit and use the lighter pieces as interchangeable layers. This is a sample packing formula rather than a universal rule.\n\nStart with the trip itinerary: travel, a casual dinner and daytime walking.",
+          "score": 0.7268317011044987,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00002",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Check each garment's care label before choosing it for a trip. A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have. Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example. Test the combinations at home before packing rather than assuming every item coordinates.",
+          "score": 0.6451893911301243,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00001",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A cotton tee covers relaxed periods, a button-front shirt changes the look for dinner, and a light jacket adds a removable layer. Repeating trousers is part of this capsule; changing the top is enough to create another combination. If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\nCheck each garment's care label before choosing it for a trip.",
+          "score": 0.6045359630864697,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [
+        {
+          "product_id": "P031",
+          "name": "Studio Sample Weekend Short 01",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "merino wool",
+          "color": "navy",
+          "tags": "shorts merino wool navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P031-L",
+              "size": "L",
+              "price_cents": 3800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P031-M",
+              "size": "M",
+              "price_cents": 3800,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P031-S",
+              "size": "S",
+              "price_cents": 3800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P031-XS",
+              "size": "XS",
+              "price_cents": 3800,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.7264133439431678
+        },
+        {
+          "product_id": "P032",
+          "name": "Studio Sample Weekend Short 02",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "recycled polyester",
+          "color": "cream",
+          "tags": "shorts recycled polyester cream everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P032-M",
+              "size": "M",
+              "price_cents": 4300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P032-S",
+              "size": "S",
+              "price_cents": 4300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P032-XS",
+              "size": "XS",
+              "price_cents": 4300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P032-XL",
+              "size": "XL",
+              "price_cents": 4700,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.7249628158946713
+        },
+        {
+          "product_id": "P037",
+          "name": "Studio Sample Weekend Short 07",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "recycled polyester",
+          "color": "cream",
+          "tags": "shorts recycled polyester cream everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P037-L",
+              "size": "L",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P037-M",
+              "size": "M",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P037-S",
+              "size": "S",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P037-XS",
+              "size": "XS",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P037-XL",
+              "size": "XL",
+              "price_cents": 7200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.7242683820545844
+        },
+        {
+          "product_id": "P039",
+          "name": "Studio Sample Weekend Short 09",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "linen",
+          "color": "black",
+          "tags": "shorts linen black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P039-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P039-S",
+              "size": "S",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P039-XS",
+              "size": "XS",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P039-XL",
+              "size": "XL",
+              "price_cents": 8200,
+              "currency": "USD",
+              "stock": 9
+            }
+          ],
+          "score": 0.7239963311458816
+        },
+        {
+          "product_id": "P034",
+          "name": "Studio Sample Weekend Short 04",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "linen",
+          "color": "black",
+          "tags": "shorts linen black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P034-L",
+              "size": "L",
+              "price_cents": 5300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P034-M",
+              "size": "M",
+              "price_cents": 5300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P034-XS",
+              "size": "XS",
+              "price_cents": 5300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P034-XL",
+              "size": "XL",
+              "price_cents": 5700,
+              "currency": "USD",
+              "stock": 4
+            }
+          ],
+          "score": 0.72026101295618
+        }
+      ],
+      "answer": {
+        "answer": "For a weekend, try three tops, two bottoms and a light jacket in coordinating colors, plus underwear and socks; add a spare top if laundry isn\u2019t available. For a relaxed summer trip, the returned shorts include navy merino wool, cream recycled polyester and black linen options that could serve as a bottom.",
+        "citation_ids": [
+          "A01"
+        ],
+        "product_ids": [
+          "P031",
+          "P032",
+          "P037",
+          "P039",
+          "P034"
+        ],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "packing",
+          "guide-A01",
+          "category-shorts"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "results",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 2450.27,
+        "content_retrieval": 38.1,
+        "product_retrieval": 40.53,
+        "relevance": 4468.16,
+        "generation": 3373.65
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 563,
+          "output_tokens": 91
+        },
+        "relevance": {
+          "input_tokens": 2264,
+          "output_tokens": 306
+        },
+        "generation": {
+          "input_tokens": 2355,
+          "output_tokens": 120
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1,
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00000",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket. Choose two neutral colors and one accent so the pieces can be combined without planning a separate outfit for every activity. Wear the bulkiest layer in transit and use the lighter pieces as interchangeable layers. This is a sample packing formula rather than a universal rule.\n\nStart with the trip itinerary: travel, a casual dinner and daytime walking.",
+          "score": 0.7268317011044987,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00002",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Check each garment's care label before choosing it for a trip. A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have. Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example. Test the combinations at home before packing rather than assuming every item coordinates.",
+          "score": 0.6451893911301243,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00035",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "A jacket from a travel capsule may work here, provided it suits the venue. If a formal dress code is specified, ask for its requirements and search an appropriate collection. This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.642650992658651,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.6353704668460779,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00001",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A cotton tee covers relaxed periods, a button-front shirt changes the look for dinner, and a light jacket adds a removable layer. Repeating trousers is part of this capsule; changing the top is enough to create another combination. If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\nCheck each garment's care label before choosing it for a trip.",
+          "score": 0.6045359630864697,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [
+        {
+          "product_id": "P031",
+          "name": "Studio Sample Weekend Short 01",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "merino wool",
+          "color": "navy",
+          "tags": "shorts merino wool navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P031-L",
+              "size": "L",
+              "price_cents": 3800,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P031-M",
+              "size": "M",
+              "price_cents": 3800,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P031-S",
+              "size": "S",
+              "price_cents": 3800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P031-XS",
+              "size": "XS",
+              "price_cents": 3800,
+              "currency": "USD",
+              "stock": 6
+            }
+          ],
+          "score": 0.7264133439431678
+        },
+        {
+          "product_id": "P032",
+          "name": "Studio Sample Weekend Short 02",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "recycled polyester",
+          "color": "cream",
+          "tags": "shorts recycled polyester cream everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P032-M",
+              "size": "M",
+              "price_cents": 4300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P032-S",
+              "size": "S",
+              "price_cents": 4300,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P032-XS",
+              "size": "XS",
+              "price_cents": 4300,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P032-XL",
+              "size": "XL",
+              "price_cents": 4700,
+              "currency": "USD",
+              "stock": 2
+            }
+          ],
+          "score": 0.7249628158946713
+        },
+        {
+          "product_id": "P037",
+          "name": "Studio Sample Weekend Short 07",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "recycled polyester",
+          "color": "cream",
+          "tags": "shorts recycled polyester cream everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P037-L",
+              "size": "L",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P037-M",
+              "size": "M",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P037-S",
+              "size": "S",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 4
+            },
+            {
+              "variant_id": "P037-XS",
+              "size": "XS",
+              "price_cents": 6800,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P037-XL",
+              "size": "XL",
+              "price_cents": 7200,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.7242683820545844
+        },
+        {
+          "product_id": "P039",
+          "name": "Studio Sample Weekend Short 09",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "linen",
+          "color": "black",
+          "tags": "shorts linen black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P039-M",
+              "size": "M",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P039-S",
+              "size": "S",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P039-XS",
+              "size": "XS",
+              "price_cents": 7800,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P039-XL",
+              "size": "XL",
+              "price_cents": 8200,
+              "currency": "USD",
+              "stock": 9
+            }
+          ],
+          "score": 0.7239963311458816
+        },
+        {
+          "product_id": "P034",
+          "name": "Studio Sample Weekend Short 04",
+          "category": "shorts",
+          "description": "Everyday shorts with side pockets for a relaxed summer outfit.",
+          "material": "linen",
+          "color": "black",
+          "tags": "shorts linen black everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P034-L",
+              "size": "L",
+              "price_cents": 5300,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P034-M",
+              "size": "M",
+              "price_cents": 5300,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P034-XS",
+              "size": "XS",
+              "price_cents": 5300,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P034-XL",
+              "size": "XL",
+              "price_cents": 5700,
+              "currency": "USD",
+              "stock": 4
+            }
+          ],
+          "score": 0.72026101295618
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v1",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "guide:content_basic:00000",
+            "keep": true,
+            "reason": "Provides a practical weekend packing formula and coordination advice."
+          },
+          {
+            "candidate_id": "guide:content_basic:00002",
+            "keep": true,
+            "reason": "Suggests packing underwear, socks and a spare top, and checking care needs."
+          },
+          {
+            "candidate_id": "guide:content_basic:00035",
+            "keep": false,
+            "reason": "Focuses on a casual dinner outfit rather than weekend packing advice."
+          },
+          {
+            "candidate_id": "guide:content_basic:00034",
+            "keep": false,
+            "reason": "Focuses on fitting a dinner outfit rather than what to pack for a weekend."
+          },
+          {
+            "candidate_id": "guide:content_basic:00001",
+            "keep": true,
+            "reason": "Suggests versatile clothing and adaptations for a weekend itinerary."
+          },
+          {
+            "candidate_id": "product:P031",
+            "keep": true,
+            "reason": "Everyday shorts are a potential casual bottom for a weekend trip."
+          },
+          {
+            "candidate_id": "product:P032",
+            "keep": true,
+            "reason": "Everyday shorts are a potential casual bottom for a weekend trip."
+          },
+          {
+            "candidate_id": "product:P037",
+            "keep": true,
+            "reason": "Everyday shorts are a potential casual bottom for a weekend trip."
+          },
+          {
+            "candidate_id": "product:P039",
+            "keep": true,
+            "reason": "Everyday shorts are a potential casual bottom for a weekend trip."
+          },
+          {
+            "candidate_id": "product:P034",
+            "keep": true,
+            "reason": "Everyday shorts are a potential casual bottom for a weekend trip."
+          }
+        ],
+        "candidate_count": 10,
+        "approved_count": 8
+      },
+      "follow_ups": [
+        {
+          "id": "packing",
+          "label": "Make a packing checklist",
+          "query": "Make a concise weekend packing checklist.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A01",
+          "label": "Read: A compact weekend travel wardrobe",
+          "query": "Explain the advice in the guide titled A compact weekend travel wardrobe.",
+          "filter_patch": {}
+        },
+        {
+          "id": "category-shorts",
+          "label": "Explore shorts",
+          "query": "Show shorts. Shopping context: What should I pack for a weekend away?",
+          "filter_patch": {
+            "category": "shorts"
+          }
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "packing",
+        "category-shorts",
+        "guide-A01",
+        "budget"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 10371.08,
+      "usage": {
+        "input_tokens": 5182,
+        "output_tokens": 517
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "R03",
+      "draft_expected_route": "both",
+      "draft_route_match": true
+    },
+    {
+      "schema_version": 2,
+      "run_id": "5ba7c9bb-00ee-4da3-8fda-307a68ed1cf8",
+      "created_at": "2026-11-27T09:25:25.957720+00:00",
+      "query": "Show jackets under $5",
+      "resolved_request": "Show jackets under $5.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Show jackets under $5.",
+      "product_query": "jackets under $5",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "filters": {
+        "max_price": 4.99,
+        "size": null,
+        "category": "jackets",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [],
+      "answer": null,
+      "answer_status": "no_matches",
+      "status": "no_matches",
+      "response_message": "I couldn't find pieces that fit this request with jackets, up to $4.99 per item, available sizes. Try a different request or adjust your filters.",
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 2146.44,
+        "product_retrieval": 0.43
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 560,
+          "output_tokens": 68
+        }
+      },
+      "stage_calls": {
+        "interpret": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v1",
+        "status": "no_candidates",
+        "decisions": [],
+        "candidate_count": 0,
+        "approved_count": 0
+      },
+      "follow_ups": [
+        {
+          "id": "clear-budget",
+          "label": "Remove the price limit",
+          "query": "Show jackets under $5.",
+          "filter_patch": {
+            "max_price": null
+          }
+        }
+      ],
+      "suggestion_source": "rules_fallback",
+      "candidate_action_ids": [
+        "clear-budget"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 2147.11,
+      "usage": {
+        "input_tokens": 560,
+        "output_tokens": 68
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "R04",
+      "draft_expected_route": "products",
+      "draft_route_match": true
+    },
+    {
+      "schema_version": 2,
+      "run_id": "1a1c7314-8e34-41d0-962e-2315b23bde10",
+      "created_at": "2026-11-27T09:25:31.590262+00:00",
+      "query": "Find a waterproof jacket with a certified 20000 mm waterproof rating",
+      "resolved_request": "Find a waterproof jacket with a certified 20000 mm waterproof rating.",
+      "route": "products",
+      "branches": {
+        "guides": false,
+        "products": true
+      },
+      "content_query": "Find a waterproof jacket with a certified 20000 mm waterproof rating.",
+      "product_query": "Waterproof jacket with a certified 20000 mm waterproof rating",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "jackets",
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [],
+      "answer": null,
+      "answer_status": "no_matches",
+      "status": "no_matches",
+      "response_message": "I couldn't find pieces that fit this request with jackets, available sizes. Try a different request or adjust your filters.",
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 2022.5,
+        "product_retrieval": 41.29,
+        "relevance": 3568.39
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 568,
+          "output_tokens": 89
+        },
+        "relevance": {
+          "input_tokens": 1671,
+          "output_tokens": 125
+        }
+      },
+      "stage_calls": {
+        "interpret": 1,
+        "relevance": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [
+        {
+          "product_id": "P051",
+          "name": "Studio Sample Light Jacket 01",
+          "category": "jackets",
+          "description": "Light outer layer with two front pockets; no weather rating provided.",
+          "material": "cotton",
+          "color": "navy",
+          "tags": "jackets cotton navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P051-L",
+              "size": "L",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 2
+            },
+            {
+              "variant_id": "P051-M",
+              "size": "M",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P051-S",
+              "size": "S",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P051-XS",
+              "size": "XS",
+              "price_cents": 9400,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P051-XL",
+              "size": "XL",
+              "price_cents": 9800,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6355048416426917
+        },
+        {
+          "product_id": "P060",
+          "name": "Studio Sample Light Jacket 10",
+          "category": "jackets",
+          "description": "Light outer layer with two front pockets; no weather rating provided.",
+          "material": "recycled polyester",
+          "color": "sand",
+          "tags": "jackets recycled polyester sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P060-M",
+              "size": "M",
+              "price_cents": 13900,
+              "currency": "USD",
+              "stock": 10
+            },
+            {
+              "variant_id": "P060-S",
+              "size": "S",
+              "price_cents": 13900,
+              "currency": "USD",
+              "stock": 9
+            },
+            {
+              "variant_id": "P060-XS",
+              "size": "XS",
+              "price_cents": 13900,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P060-XL",
+              "size": "XL",
+              "price_cents": 14300,
+              "currency": "USD",
+              "stock": 3
+            }
+          ],
+          "score": 0.6324344520561098
+        },
+        {
+          "product_id": "P056",
+          "name": "Studio Sample Light Jacket 06",
+          "category": "jackets",
+          "description": "Light outer layer with two front pockets; no weather rating provided.",
+          "material": "cotton",
+          "color": "navy",
+          "tags": "jackets cotton navy everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P056-L",
+              "size": "L",
+              "price_cents": 11900,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P056-M",
+              "size": "M",
+              "price_cents": 11900,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P056-S",
+              "size": "S",
+              "price_cents": 11900,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P056-XL",
+              "size": "XL",
+              "price_cents": 12300,
+              "currency": "USD",
+              "stock": 8
+            }
+          ],
+          "score": 0.6321703003975336
+        },
+        {
+          "product_id": "P055",
+          "name": "Studio Sample Light Jacket 05",
+          "category": "jackets",
+          "description": "Light outer layer with two front pockets; no weather rating provided.",
+          "material": "recycled polyester",
+          "color": "sand",
+          "tags": "jackets recycled polyester sand everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P055-L",
+              "size": "L",
+              "price_cents": 11400,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P055-M",
+              "size": "M",
+              "price_cents": 11400,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P055-XS",
+              "size": "XS",
+              "price_cents": 11400,
+              "currency": "USD",
+              "stock": 3
+            },
+            {
+              "variant_id": "P055-XL",
+              "size": "XL",
+              "price_cents": 11800,
+              "currency": "USD",
+              "stock": 7
+            }
+          ],
+          "score": 0.6275737008973705
+        },
+        {
+          "product_id": "P057",
+          "name": "Studio Sample Light Jacket 07",
+          "category": "jackets",
+          "description": "Light outer layer with two front pockets; no weather rating provided.",
+          "material": "linen",
+          "color": "cream",
+          "tags": "jackets linen cream everyday capsule travel",
+          "source_kind": "fictional_demo_catalog",
+          "variants": [
+            {
+              "variant_id": "P057-L",
+              "size": "L",
+              "price_cents": 12400,
+              "currency": "USD",
+              "stock": 8
+            },
+            {
+              "variant_id": "P057-M",
+              "size": "M",
+              "price_cents": 12400,
+              "currency": "USD",
+              "stock": 7
+            },
+            {
+              "variant_id": "P057-S",
+              "size": "S",
+              "price_cents": 12400,
+              "currency": "USD",
+              "stock": 6
+            },
+            {
+              "variant_id": "P057-XS",
+              "size": "XS",
+              "price_cents": 12400,
+              "currency": "USD",
+              "stock": 5
+            },
+            {
+              "variant_id": "P057-XL",
+              "size": "XL",
+              "price_cents": 12800,
+              "currency": "USD",
+              "stock": 9
+            }
+          ],
+          "score": 0.6252550305229684
+        }
+      ],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v1",
+        "status": "completed",
+        "decisions": [
+          {
+            "candidate_id": "product:P051",
+            "keep": false,
+            "reason": "No waterproof rating or certification is provided."
+          },
+          {
+            "candidate_id": "product:P060",
+            "keep": false,
+            "reason": "No waterproof rating or certification is provided."
+          },
+          {
+            "candidate_id": "product:P056",
+            "keep": false,
+            "reason": "No waterproof rating or certification is provided."
+          },
+          {
+            "candidate_id": "product:P055",
+            "keep": false,
+            "reason": "No waterproof rating or certification is provided."
+          },
+          {
+            "candidate_id": "product:P057",
+            "keep": false,
+            "reason": "No waterproof rating or certification is provided."
+          }
+        ],
+        "candidate_count": 5,
+        "approved_count": 0
+      },
+      "follow_ups": [],
+      "suggestion_source": "none",
+      "candidate_action_ids": [],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 5632.51,
+      "usage": {
+        "input_tokens": 2239,
+        "output_tokens": 214
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "R05",
+      "draft_expected_route": "products",
+      "draft_route_match": true
+    },
+    {
+      "schema_version": 2,
+      "run_id": "4c501cc2-df59-4c91-8a09-345d142984f0",
+      "created_at": "2026-11-27T09:25:34.469834+00:00",
+      "query": "Who won yesterday's football game?",
+      "resolved_request": "Who won yesterday's football game?",
+      "route": "out_of_scope",
+      "branches": {
+        "guides": false,
+        "products": false
+      },
+      "content_query": "Who won yesterday's football game?",
+      "product_query": "Who won yesterday's football game?",
+      "intent_strategy": "openai",
+      "method": "basic",
+      "mode": "all",
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [],
+      "products": [],
+      "answer": null,
+      "answer_status": "disabled",
+      "status": "out_of_scope",
+      "response_message": "I can help with clothing, outfits and wardrobe guides. I don't have retailer account, order or unrelated information.",
+      "warnings": [],
+      "stage_ms": {
+        "interpret": 2879.34
+      },
+      "stage_usage": {
+        "interpret": {
+          "input_tokens": 561,
+          "output_tokens": 73
+        }
+      },
+      "stage_calls": {
+        "interpret": 1
+      },
+      "retrieved_articles": [],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": true,
+        "policy_version": "relevance-v1",
+        "status": "not_run",
+        "decisions": [],
+        "candidate_count": 0,
+        "approved_count": 0
+      },
+      "follow_ups": [],
+      "suggestion_source": "none",
+      "candidate_action_ids": [],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 2879.53,
+      "usage": {
+        "input_tokens": 561,
+        "output_tokens": 73
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "R06",
+      "draft_expected_route": "out_of_scope",
+      "draft_route_match": true
+    }
+  ],
+  "human_metrics": {
+    "candidate_label_coverage": 0.0,
+    "labelled_candidates": 0,
+    "baseline_precision": null,
+    "approved_precision": null,
+    "relevant_candidate_rejection_rate": null,
+    "note": "Human-labelled candidate subset only; not whole-catalog recall. Empty denominators are null."
+  },
+  "limitations": "No personalization or business ranking. Filtering cannot find candidates retrieval missed. Same-model generation/judging is not independent validation."
+}

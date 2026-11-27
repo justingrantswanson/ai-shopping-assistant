@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T06:10:05.867164+00:00",
+  "dataset_kind": "fictional_demo",
+  "label_status": "AI-assisted draft labels; independent human review pending",
+  "scope": "paired basic/window content configurations; identical product pipeline",
+  "intent_strategy": "Original queries and explicit filter parser fixed across methods; OpenAI interpretation is evaluated separately.",
+  "model_enabled": true,
+  "judge_enabled": true,
+  "question_count": 1,
+  "repeats": 1,
+  "timing_note": "Index/model initialization excluded; method order alternates; warm-cache timings.",
+  "records": [
+    {
+      "run_id": "7ec798c0-ab33-4731-9a4a-983a67a16717",
+      "created_at": "2026-11-27T06:09:46.891127+00:00",
+      "query": "How many pieces are in the sample weekend travel capsule?",
+      "content_query": "How many pieces are in the sample weekend travel capsule?",
+      "product_query": "How many pieces are in the sample weekend travel capsule?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "basic",
+      "mode": "content",
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00000",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket. Choose two neutral colors and one accent so the pieces can be combined without planning a separate outfit for every activity. Wear the bulkiest layer in transit and use the lighter pieces as interchangeable layers. This is a sample packing formula rather than a universal rule.\n\nStart with the trip itinerary: travel, a casual dinner and daytime walking.",
+          "score": 0.7900088439035946,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00035",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "A jacket from a travel capsule may work here, provided it suits the venue. If a formal dress code is specified, ask for its requirements and search an appropriate collection. This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.665201746180278,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00040",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "If those features matter, ask for a verified product specification or show that the available collection lacks the evidence. The assistant should keep that distinction clear in both its answer and recommendations.\n\nConsider how the jacket looks when carried, worn open and worn closed. Try arm movement with any middle layer you intend to use. Check the matching variant's size and stock instead of using availability from another size. A good recommendation combines the requested use with recorded facts and explains the limits of the sample information.",
+          "score": 0.6302544455061204,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.6212938411485623,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00001",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A cotton tee covers relaxed periods, a button-front shirt changes the look for dinner, and a light jacket adds a removable layer. Repeating trousers is part of this capsule; changing the top is enough to create another combination. If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\nCheck each garment's care label before choosing it for a trip.",
+          "score": 0.6167976623468636,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "The sample weekend travel capsule has **six pieces**: three tops, two bottoms, and one light jacket. [A01]",
+        "citation_ids": [
+          "A01"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false
+      },
+      "answer_status": "generated",
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 50.53,
+        "generation": 1721.61
+      },
+      "latency_ms": 1773.67,
+      "usage": {
+        "input_tokens": 997,
+        "output_tokens": 55
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "f97f0e70c8911d9f",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q01",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 2784,
+        "output_tokens": 297
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3. A score of 3 applies when the result contains information that answers the question.\nSupporting Evidence: The result specifies three tops, two bottoms, and one light jacket in the sample weekend capsule. These add up to six pieces, directly answering the question."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "The sample weekend travel capsule has **six pieces**: three tops, two bottoms, and one light jacket.",
+              "supporting_evidence": "Criteria: The sample weekend travel capsule has **six pieces**: three tops, two bottoms, and one light jacket.\nSupporting Evidence: For the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely the response answers the prompt; confidently false or non-answering responses score 0.\nSupporting Evidence: The response directly answers the number of pieces as \u201csix\u201d and provides a consistent breakdown: \u201cthree tops, two bottoms, and one light jacket.\u201d"
+        }
+      },
+      "judge_latency_ms": 8713.64
+    },
+    {
+      "run_id": "c8807822-50b5-4c91-9a39-d793ce9f5d7c",
+      "created_at": "2026-11-27T06:09:57.780017+00:00",
+      "query": "How many pieces are in the sample weekend travel capsule?",
+      "content_query": "How many pieces are in the sample weekend travel capsule?",
+      "product_query": "How many pieces are in the sample weekend travel capsule?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "window",
+      "mode": "content",
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_window:00000",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket.  Choose two neutral colors and one accent so the pieces can be combined without planning a separate outfit for every activity.  Wear the bulkiest layer in transit and use the lighter pieces as interchangeable layers.",
+          "score": 0.7635206308759362,
+          "context_truncated": false,
+          "matched_sentence": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket. "
+        },
+        {
+          "node_id": "content_window:00204",
+          "article_id": "A18",
+          "title": "Questions this collection cannot answer",
+          "text": "# Questions this collection cannot answer\n\nThis demonstration collection covers general wardrobe planning and a fictional clothing catalog.  It does not contain a retailer's shipping policy, returns policy or delivery estimates.  It has no evidence about actual order status, restock dates, customer accounts or purchase history.",
+          "score": 0.645115896653557,
+          "context_truncated": false,
+          "matched_sentence": "# Questions this collection cannot answer\n\nThis demonstration collection covers general wardrobe planning and a fictional clothing catalog. "
+        },
+        {
+          "node_id": "content_window:00008",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Repeating trousers is part of this capsule; changing the top is enough to create another combination.  If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\n Check each garment's care label before choosing it for a trip.  A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.",
+          "score": 0.6346026209539651,
+          "context_truncated": false,
+          "matched_sentence": "Check each garment's care label before choosing it for a trip. "
+        },
+        {
+          "node_id": "content_window:00011",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.  Test the combinations at home before packing rather than assuming every item coordinates.",
+          "score": 0.608818290849351,
+          "context_truncated": false,
+          "matched_sentence": "Test the combinations at home before packing rather than assuming every item coordinates.\n"
+        },
+        {
+          "node_id": "content_window:00141",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "The sample product records do not include detailed measurements.\n\n Use the same pieces in another combination to avoid buying for a single evening when that is not your goal.  A jacket from a travel capsule may work here, provided it suits the venue.  If a formal dress code is specified, ask for its requirements and search an appropriate collection.  This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.600248336236474,
+          "context_truncated": false,
+          "matched_sentence": "A jacket from a travel capsule may work here, provided it suits the venue. "
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "The sample weekend travel capsule has six pieces: three tops, two bottoms, and one light jacket. [A01]",
+        "citation_ids": [
+          "A01"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false
+      },
+      "answer_status": "generated",
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 91.64,
+        "generation": 2083.14
+      },
+      "latency_ms": 2175.15,
+      "usage": {
+        "input_tokens": 1036,
+        "output_tokens": 53
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6.1-terra",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "f97f0e70c8911d9f",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q01",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 2690,
+        "output_tokens": 322
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3. A score of 3 applies when the result contains information that answers the user\u2019s question.\nSupporting Evidence: The user asks how many pieces are in the sample weekend travel capsule. The result lists three tops, two bottoms, and one light jacket, totaling six pieces, and explicitly calls it a six-piece example. It directly answers the question."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "The sample weekend travel capsule has six pieces: three tops, two bottoms, and one light jacket.",
+              "supporting_evidence": "Criteria: The sample weekend travel capsule has six pieces: three tops, two bottoms, and one light jacket.\nSupporting Evidence: For the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely the response answers the prompt; confidently false or non-answering responses score 0.\nSupporting Evidence: The prompt asks how many pieces are in the sample capsule. The response directly answers \u201csix pieces\u201d and specifies three tops, two bottoms, and one light jacket."
+        }
+      },
+      "judge_latency_ms": 8087.01
+    }
+  ]
+}

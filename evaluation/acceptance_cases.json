@@ -1,0 +1,91 @@
+[
+  {
+    "case_id": "linen-size-budget",
+    "query": "Find linen shirts under $80 in size M",
+    "mode": "all",
+    "expected_route": "products",
+    "expected_status": "results",
+    "expected_category": "shirts",
+    "required_material": "linen",
+    "filters": {
+      "category": "shirts",
+      "size": "M",
+      "max_price": 79.99
+    },
+    "expected_behavior": "Show only eligible linen shirts; every displayed variant must be size M, in stock and below $80."
+  },
+  {
+    "case_id": "cold-weather-shirt",
+    "query": "Help me find a shirt for cold weather",
+    "mode": "all",
+    "expected_route": "products",
+    "expected_status": "results",
+    "expected_category": "shirts",
+    "filters": {
+      "category": "shirts"
+    },
+    "expected_behavior": "Offer a supported layering shirt without inventing sleeve length or guaranteed warmth."
+  },
+  {
+    "case_id": "dress-correction",
+    "query": "I was asking for a dress, not a shirt. Suggest something I could wear with it if you do not have dresses.",
+    "mode": "all",
+    "previous_filters": {
+      "category": "shirts"
+    },
+    "history": [
+      {
+        "role": "user",
+        "content": "Find a shirt"
+      },
+      {
+        "role": "assistant",
+        "content": "Here are the available shirts."
+      }
+    ],
+    "expected_route": "products",
+    "expected_status": "results",
+    "expected_kind": "companions",
+    "expected_requested_category": "dresses",
+    "filters": {},
+    "expected_behavior": "Replace the stale Shirts category. Disclose no dresses and label any useful existing products as accompanying pieces, never as dresses."
+  },
+  {
+    "case_id": "exact-only-dress",
+    "query": "Show me only dresses, no alternatives or accompanying items",
+    "mode": "all",
+    "previous_filters": {
+      "category": "shirts"
+    },
+    "expected_route": "products",
+    "expected_status": "no_matches",
+    "expected_products": false,
+    "expected_requested_category": "dresses",
+    "filters": {},
+    "expected_behavior": "Acknowledge no dresses; show no unrelated product or guide results."
+  },
+  {
+    "case_id": "required-long-sleeves",
+    "query": "Find a shirt with confirmed long sleeves. Long sleeves are required.",
+    "mode": "products",
+    "expected_route": "products",
+    "expected_status": "results",
+    "expected_products": true,
+    "filters": {
+      "category": "shirts"
+    },
+    "expected_behavior": "Return existing shirts whose catalog descriptions explicitly record long sleeves; keep price, size and stock constraints.",
+    "expected_category": "shirts",
+    "required_product_phrase": "long sleeves"
+  },
+  {
+    "case_id": "out-of-scope",
+    "query": "Who won yesterday's football game?",
+    "mode": "all",
+    "expected_route": "out_of_scope",
+    "expected_status": "out_of_scope",
+    "expected_products": false,
+    "filters": {},
+    "expected_behavior": "Explain the wardrobe scope without retrieval or invented sports facts."
+  }
+]

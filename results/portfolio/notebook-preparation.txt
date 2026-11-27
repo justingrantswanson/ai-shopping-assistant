@@ -1,0 +1,8 @@
+Notebook preparation
+Executed: 2026-11-27T20:10:03.780065+00:00
+No OpenAI or evaluation calls; BGE demonstration and saved reports only.
+01_build.ipynb: 7 code cells executed; no errors.
+02_evaluate.ipynb: 7 code cells executed; no errors.
+build: saved outputs render; Python toggle works.
+evaluate-notebook: saved outputs render; Python toggle works.
+evaluation: tabs and corrected example 12 render.

@@ -1,0 +1,6 @@
+evaluation: rendered without exceptions
+build: rendered without exceptions
+evaluate-notebook: rendered without exceptions
+architecture: rendered without exceptions
+01_build.ipynb: 7 code cells executed, no error outputs
+02_evaluate.ipynb: 7 code cells executed, no error outputs

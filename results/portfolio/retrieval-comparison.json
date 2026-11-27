@@ -1,0 +1,3011 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-27T10:36:12.888904+00:00",
+  "dataset_kind": "fictional_demo",
+  "label_status": "AI-assisted draft labels; independent human review pending",
+  "scope": "Controlled retrieval baseline: first six pre-existing content questions, both methods, fixed original queries, relevance/intent disabled. This isolates retrieval and does not score the full shopper flow.",
+  "relevance_filter_enabled": false,
+  "intent_strategy": "Original queries and explicit filter parser fixed across methods; OpenAI interpretation is evaluated separately.",
+  "model_enabled": true,
+  "judge_enabled": true,
+  "question_count": 6,
+  "repeats": 1,
+  "timing_note": "Index/model initialization excluded; method order alternates; warm-cache timings.",
+  "records": [
+    {
+      "schema_version": 4,
+      "run_id": "25caaacd-05a2-49d5-a3c9-347c57c13493",
+      "created_at": "2026-11-27T10:33:42.954882+00:00",
+      "query": "How many pieces are in the sample weekend travel capsule?",
+      "resolved_request": "How many pieces are in the sample weekend travel capsule?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "How many pieces are in the sample weekend travel capsule?",
+      "product_query": "How many pieces are in the sample weekend travel capsule?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "basic",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00000",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket. Choose two neutral colors and one accent so the pieces can be combined without planning a separate outfit for every activity. Wear the bulkiest layer in transit and use the lighter pieces as interchangeable layers. This is a sample packing formula rather than a universal rule.\n\nStart with the trip itinerary: travel, a casual dinner and daytime walking.",
+          "score": 0.7900088439035946,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00035",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "A jacket from a travel capsule may work here, provided it suits the venue. If a formal dress code is specified, ask for its requirements and search an appropriate collection. This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.665201746180278,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00040",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "If those features matter, ask for a verified product specification or show that the available collection lacks the evidence. The assistant should keep that distinction clear in both its answer and recommendations.\n\nConsider how the jacket looks when carried, worn open and worn closed. Try arm movement with any middle layer you intend to use. Check the matching variant's size and stock instead of using availability from another size. A good recommendation combines the requested use with recorded facts and explains the limits of the sample information.",
+          "score": 0.6302544455061204,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.6212938411485623,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00001",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A cotton tee covers relaxed periods, a button-front shirt changes the look for dinner, and a light jacket adds a removable layer. Repeating trousers is part of this capsule; changing the top is enough to create another combination. If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\nCheck each garment's care label before choosing it for a trip.",
+          "score": 0.6167976623468636,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "The sample weekend capsule has six pieces: three tops, two bottoms, and one light jacket. It\u2019s a sample formula, not a universal packing rule.",
+        "citation_ids": [
+          "A01"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "packing",
+          "guide-A01"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 41.05,
+        "generation": 1538.23
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1519,
+          "output_tokens": 70
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00000",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket. Choose two neutral colors and one accent so the pieces can be combined without planning a separate outfit for every activity. Wear the bulkiest layer in transit and use the lighter pieces as interchangeable layers. This is a sample packing formula rather than a universal rule.\n\nStart with the trip itinerary: travel, a casual dinner and daytime walking.",
+          "score": 0.7900088439035946,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00035",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "A jacket from a travel capsule may work here, provided it suits the venue. If a formal dress code is specified, ask for its requirements and search an appropriate collection. This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.665201746180278,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00040",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "If those features matter, ask for a verified product specification or show that the available collection lacks the evidence. The assistant should keep that distinction clear in both its answer and recommendations.\n\nConsider how the jacket looks when carried, worn open and worn closed. Try arm movement with any middle layer you intend to use. Check the matching variant's size and stock instead of using availability from another size. A good recommendation combines the requested use with recorded facts and explains the limits of the sample information.",
+          "score": 0.6302544455061204,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.6212938411485623,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00001",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A cotton tee covers relaxed periods, a button-front shirt changes the look for dinner, and a light jacket adds a removable layer. Repeating trousers is part of this capsule; changing the top is enough to create another combination. If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\nCheck each garment's care label before choosing it for a trip.",
+          "score": 0.6167976623468636,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "packing",
+          "label": "Make a packing checklist",
+          "query": "Make a concise weekend packing checklist.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A01",
+          "label": "Read: A compact weekend travel wardrobe",
+          "query": "Explain the advice in the guide titled A compact weekend travel wardrobe.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "packing",
+        "guide-A01",
+        "guide-A12"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1579.53,
+      "usage": {
+        "input_tokens": 1519,
+        "output_tokens": 70
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q01",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3743,
+        "output_tokens": 443
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3. A score of 3 applies when the result contains information that answers the question.\nSupporting Evidence: The result specifies three tops, two bottoms and one light jacket for the sample weekend travel capsule. These add up to six pieces, directly answering the question."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "The sample weekend capsule has six pieces: three tops, two bottoms, and one light jacket.",
+              "supporting_evidence": "Criteria: The sample weekend capsule has six pieces: three tops, two bottoms, and one light jacket.\nSupporting Evidence: For the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket.",
+              "score": 1.0
+            },
+            {
+              "criteria": "It\u2019s a sample formula, not a universal packing rule.",
+              "supporting_evidence": "Criteria: It\u2019s a sample formula, not a universal packing rule.\nSupporting Evidence: This is a sample packing formula rather than a universal rule.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on whether the response answers the entire prompt; false, merely seemingly relevant, or non-answers score 0.\nSupporting Evidence: The prompt asks how many pieces are in the sample capsule. The response directly says 'six pieces' and lists three tops, two bottoms, and one light jacket, which add up to six."
+        }
+      },
+      "judge_latency_ms": 12081.26
+    },
+    {
+      "schema_version": 4,
+      "run_id": "127ff7b3-d45a-4e41-9e5f-73aeadd3116a",
+      "created_at": "2026-11-27T10:33:56.213705+00:00",
+      "query": "How many pieces are in the sample weekend travel capsule?",
+      "resolved_request": "How many pieces are in the sample weekend travel capsule?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "How many pieces are in the sample weekend travel capsule?",
+      "product_query": "How many pieces are in the sample weekend travel capsule?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "window",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_window:00000",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket.  Choose two neutral colors and one accent so the pieces can be combined without planning a separate outfit for every activity.  Wear the bulkiest layer in transit and use the lighter pieces as interchangeable layers.",
+          "score": 0.7635206308759362,
+          "context_truncated": false,
+          "matched_sentence": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket. "
+        },
+        {
+          "node_id": "content_window:00204",
+          "article_id": "A18",
+          "title": "Questions this collection cannot answer",
+          "text": "# Questions this collection cannot answer\n\nThis demonstration collection covers general wardrobe planning and a fictional clothing catalog.  It does not contain a retailer's shipping policy, returns policy or delivery estimates.  It has no evidence about actual order status, restock dates, customer accounts or purchase history.",
+          "score": 0.645115896653557,
+          "context_truncated": false,
+          "matched_sentence": "# Questions this collection cannot answer\n\nThis demonstration collection covers general wardrobe planning and a fictional clothing catalog. "
+        },
+        {
+          "node_id": "content_window:00008",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Repeating trousers is part of this capsule; changing the top is enough to create another combination.  If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\n Check each garment's care label before choosing it for a trip.  A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.",
+          "score": 0.6346026209539651,
+          "context_truncated": false,
+          "matched_sentence": "Check each garment's care label before choosing it for a trip. "
+        },
+        {
+          "node_id": "content_window:00011",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.  Test the combinations at home before packing rather than assuming every item coordinates.",
+          "score": 0.608818290849351,
+          "context_truncated": false,
+          "matched_sentence": "Test the combinations at home before packing rather than assuming every item coordinates.\n"
+        },
+        {
+          "node_id": "content_window:00141",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "The sample product records do not include detailed measurements.\n\n Use the same pieces in another combination to avoid buying for a single evening when that is not your goal.  A jacket from a travel capsule may work here, provided it suits the venue.  If a formal dress code is specified, ask for its requirements and search an appropriate collection.  This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.600248336236474,
+          "context_truncated": false,
+          "matched_sentence": "A jacket from a travel capsule may work here, provided it suits the venue. "
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "The sample capsule has six pieces: three tops, two bottoms and one light jacket. The guide also notes that underwear and socks are outside this six-piece example.",
+        "citation_ids": [
+          "A01"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "packing",
+          "guide-A01"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 70.5,
+        "generation": 1106.15
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1463,
+          "output_tokens": 71
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_window:00000",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket.  Choose two neutral colors and one accent so the pieces can be combined without planning a separate outfit for every activity.  Wear the bulkiest layer in transit and use the lighter pieces as interchangeable layers.",
+          "score": 0.7635206308759362,
+          "context_truncated": false,
+          "matched_sentence": "# A compact weekend travel wardrobe\n\nFor the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket. "
+        },
+        {
+          "node_id": "content_window:00204",
+          "article_id": "A18",
+          "title": "Questions this collection cannot answer",
+          "text": "# Questions this collection cannot answer\n\nThis demonstration collection covers general wardrobe planning and a fictional clothing catalog.  It does not contain a retailer's shipping policy, returns policy or delivery estimates.  It has no evidence about actual order status, restock dates, customer accounts or purchase history.",
+          "score": 0.645115896653557,
+          "context_truncated": false,
+          "matched_sentence": "# Questions this collection cannot answer\n\nThis demonstration collection covers general wardrobe planning and a fictional clothing catalog. "
+        },
+        {
+          "node_id": "content_window:00008",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Repeating trousers is part of this capsule; changing the top is enough to create another combination.  If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\n Check each garment's care label before choosing it for a trip.  A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.",
+          "score": 0.6346026209539651,
+          "context_truncated": false,
+          "matched_sentence": "Check each garment's care label before choosing it for a trip. "
+        },
+        {
+          "node_id": "content_window:00011",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.  Test the combinations at home before packing rather than assuming every item coordinates.",
+          "score": 0.608818290849351,
+          "context_truncated": false,
+          "matched_sentence": "Test the combinations at home before packing rather than assuming every item coordinates.\n"
+        },
+        {
+          "node_id": "content_window:00141",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "The sample product records do not include detailed measurements.\n\n Use the same pieces in another combination to avoid buying for a single evening when that is not your goal.  A jacket from a travel capsule may work here, provided it suits the venue.  If a formal dress code is specified, ask for its requirements and search an appropriate collection.  This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.600248336236474,
+          "context_truncated": false,
+          "matched_sentence": "A jacket from a travel capsule may work here, provided it suits the venue. "
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "packing",
+          "label": "Make a packing checklist",
+          "query": "Make a concise weekend packing checklist.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A01",
+          "label": "Read: A compact weekend travel wardrobe",
+          "query": "Explain the advice in the guide titled A compact weekend travel wardrobe.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "packing",
+        "guide-A01",
+        "guide-A18"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1177.02,
+      "usage": {
+        "input_tokens": 1463,
+        "output_tokens": 71
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q01",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3614,
+        "output_tokens": 389
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3; a score of 3 means the result contains information that answers the query.\nSupporting Evidence: The query asks how many pieces are in the sample weekend travel capsule. The result specifies three tops, two bottoms and one jacket, and explicitly calls it a six-piece example. It directly answers the question."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "The sample capsule has six pieces: three tops, two bottoms and one light jacket.",
+              "supporting_evidence": "Criteria: The sample capsule has six pieces: three tops, two bottoms and one light jacket.\nSupporting Evidence: For the Studio Sample weekend capsule, pack three tops, two bottoms and one light jacket.",
+              "score": 1.0
+            },
+            {
+              "criteria": "The guide also notes that underwear and socks are outside this six-piece example.",
+              "supporting_evidence": "Criteria: The guide also notes that underwear and socks are outside this six-piece example.\nSupporting Evidence: Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely the response answers the prompt; a complete, relevant answer earns 3.\nSupporting Evidence: The prompt asks how many pieces are in the sample weekend travel capsule, and the response directly answers \u201csix pieces,\u201d with a breakdown of those pieces."
+        }
+      },
+      "judge_latency_ms": 9302.67
+    },
+    {
+      "schema_version": 4,
+      "run_id": "1ec4c63d-d995-4834-8079-62552968c44d",
+      "created_at": "2026-11-27T10:34:06.896483+00:00",
+      "query": "What should I check before choosing a linen summer shirt?",
+      "resolved_request": "What should I check before choosing a linen summer shirt?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "What should I check before choosing a linen summer shirt?",
+      "product_query": "What should I check before choosing a linen summer shirt?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "window",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_window:00012",
+          "article_id": "A02",
+          "title": "Choosing a summer shirt",
+          "text": "# Choosing a summer shirt\n\nIn this sample collection, a linen shirt is the relaxed option for a warm-weather outfit.  Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name.  A roomy cut can be layered over a tee, while a closer cut may work better tucked into trousers.",
+          "score": 0.8533372276544752,
+          "context_truncated": false,
+          "matched_sentence": "# Choosing a summer shirt\n\nIn this sample collection, a linen shirt is the relaxed option for a warm-weather outfit. "
+        },
+        {
+          "node_id": "content_window:00013",
+          "article_id": "A02",
+          "title": "Choosing a summer shirt",
+          "text": "# Choosing a summer shirt\n\nIn this sample collection, a linen shirt is the relaxed option for a warm-weather outfit.  Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name.  A roomy cut can be layered over a tee, while a closer cut may work better tucked into trousers.  The final choice depends on the look and activities you prefer.",
+          "score": 0.7447741037117169,
+          "context_truncated": false,
+          "matched_sentence": "Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name. "
+        },
+        {
+          "node_id": "content_window:00112",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Choose silhouettes that work over your usual base layers.  The number of pieces is a demonstration choice rather than a wardrobe requirement.\n\n Check sleeve length, shoulder position and comfort over the intended shirt or tee.  A fiber name does not establish whether a garment will feel comfortable for a particular person.  Review the care label and any verified product measurements before making a real purchase.",
+          "score": 0.7204872965004323,
+          "context_truncated": false,
+          "matched_sentence": "Check sleeve length, shoulder position and comfort over the intended shirt or tee. "
+        },
+        {
+          "node_id": "content_window:00190",
+          "article_id": "A16",
+          "title": "Using existing clothes before adding more",
+          "text": "When searching the sample catalog, explain what job the new item should perform and add the hard constraints that matter.  For example, specify trousers in size medium below a per-item budget.  Review recommendations against your existing clothes and actual measurements.  The system can organize evidence and choices, but it does not know your closet unless you describe it.",
+          "score": 0.6914666491775302,
+          "context_truncated": false,
+          "matched_sentence": "Review recommendations against your existing clothes and actual measurements. "
+        },
+        {
+          "node_id": "content_window:00008",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Repeating trousers is part of this capsule; changing the top is enough to create another combination.  If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\n Check each garment's care label before choosing it for a trip.  A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.",
+          "score": 0.6843559045703635,
+          "context_truncated": false,
+          "matched_sentence": "Check each garment's care label before choosing it for a trip. "
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Compare the shirt\u2019s actual fabric, fit, and opacity rather than relying on a \u201csummer\u201d label. A roomier fit can work layered over a tee, while a closer fit may suit tucking into trousers; choose based on the look and activities you have in mind.",
+        "citation_ids": [
+          "A02"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A02"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 68.16,
+        "generation": 1311.05
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1453,
+          "output_tokens": 92
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_window:00012",
+          "article_id": "A02",
+          "title": "Choosing a summer shirt",
+          "text": "# Choosing a summer shirt\n\nIn this sample collection, a linen shirt is the relaxed option for a warm-weather outfit.  Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name.  A roomy cut can be layered over a tee, while a closer cut may work better tucked into trousers.",
+          "score": 0.8533372276544752,
+          "context_truncated": false,
+          "matched_sentence": "# Choosing a summer shirt\n\nIn this sample collection, a linen shirt is the relaxed option for a warm-weather outfit. "
+        },
+        {
+          "node_id": "content_window:00013",
+          "article_id": "A02",
+          "title": "Choosing a summer shirt",
+          "text": "# Choosing a summer shirt\n\nIn this sample collection, a linen shirt is the relaxed option for a warm-weather outfit.  Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name.  A roomy cut can be layered over a tee, while a closer cut may work better tucked into trousers.  The final choice depends on the look and activities you prefer.",
+          "score": 0.7447741037117169,
+          "context_truncated": false,
+          "matched_sentence": "Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name. "
+        },
+        {
+          "node_id": "content_window:00112",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Choose silhouettes that work over your usual base layers.  The number of pieces is a demonstration choice rather than a wardrobe requirement.\n\n Check sleeve length, shoulder position and comfort over the intended shirt or tee.  A fiber name does not establish whether a garment will feel comfortable for a particular person.  Review the care label and any verified product measurements before making a real purchase.",
+          "score": 0.7204872965004323,
+          "context_truncated": false,
+          "matched_sentence": "Check sleeve length, shoulder position and comfort over the intended shirt or tee. "
+        },
+        {
+          "node_id": "content_window:00190",
+          "article_id": "A16",
+          "title": "Using existing clothes before adding more",
+          "text": "When searching the sample catalog, explain what job the new item should perform and add the hard constraints that matter.  For example, specify trousers in size medium below a per-item budget.  Review recommendations against your existing clothes and actual measurements.  The system can organize evidence and choices, but it does not know your closet unless you describe it.",
+          "score": 0.6914666491775302,
+          "context_truncated": false,
+          "matched_sentence": "Review recommendations against your existing clothes and actual measurements. "
+        },
+        {
+          "node_id": "content_window:00008",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Repeating trousers is part of this capsule; changing the top is enough to create another combination.  If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\n Check each garment's care label before choosing it for a trip.  A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.",
+          "score": 0.6843559045703635,
+          "context_truncated": false,
+          "matched_sentence": "Check each garment's care label before choosing it for a trip. "
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A02",
+          "label": "Read: Choosing a summer shirt",
+          "query": "Explain the advice in the guide titled Choosing a summer shirt.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A02",
+        "guide-A10"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1379.44,
+      "usage": {
+        "input_tokens": 1453,
+        "output_tokens": 92
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q02",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 0.6666666666666666,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3761,
+        "output_tokens": 547
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3 based on whether the result answers what to check before choosing a linen summer shirt.\nSupporting Evidence: The result directly recommends checking fabric, fit, opacity, sleeve length, shoulder position, comfort, care instructions, and product measurements. These points answer the question, despite some unrelated wardrobe advice."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "Compare the shirt\u2019s actual fabric, fit, and opacity rather than relying on a \u201csummer\u201d label.",
+              "supporting_evidence": "Criteria: Compare the shirt\u2019s actual fabric, fit, and opacity rather than relying on a \u201csummer\u201d label.\nSupporting Evidence: Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name.",
+              "score": 1.0
+            },
+            {
+              "criteria": "A roomier fit can work layered over a tee, while a closer fit may suit tucking into trousers; choose based on the look and activities you have in mind.",
+              "supporting_evidence": "Criteria: A roomier fit can work layered over a tee, while a closer fit may suit tucking into trousers; choose based on the look and activities you have in mind.\nSupporting Evidence: A roomy cut can be layered over a tee, while a closer cut may work better tucked into trousers. The final choice depends on the look and activities you prefer.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely the response addresses the prompt; irrelevant, confidently false, or non-answering responses score 0.\nSupporting Evidence: The response recommends checking \u201cactual fabric, fit, and opacity\u201d and explains fit choices, all relevant to choosing a summer shirt. However, it does not explain what to look for in the fabric, such as linen content or weight, or mention care requirements."
+        }
+      },
+      "judge_latency_ms": 12207.09
+    },
+    {
+      "schema_version": 4,
+      "run_id": "26a10502-b33c-4c58-bd51-03fcc349a2bd",
+      "created_at": "2026-11-27T10:34:20.480944+00:00",
+      "query": "What should I check before choosing a linen summer shirt?",
+      "resolved_request": "What should I check before choosing a linen summer shirt?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "What should I check before choosing a linen summer shirt?",
+      "product_query": "What should I check before choosing a linen summer shirt?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "basic",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "shirts",
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00003",
+          "article_id": "A02",
+          "title": "Choosing a summer shirt",
+          "text": "# Choosing a summer shirt\n\nIn this sample collection, a linen shirt is the relaxed option for a warm-weather outfit. Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name. A roomy cut can be layered over a tee, while a closer cut may work better tucked into trousers. The final choice depends on the look and activities you prefer.\n\nLook at the material field to distinguish linen, cotton and blends.",
+          "score": 0.8555804061611799,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00004",
+          "article_id": "A02",
+          "title": "Choosing a summer shirt",
+          "text": "Look at the material field to distinguish linen, cotton and blends. Natural creasing is part of the visual character of a linen outfit; if a crisp finish is essential, choose a different style or plan for garment care. The catalog description does not establish an exact breathability rating. We do not infer performance certifications from fabric names.\n\nFor a simple outfit, combine a neutral shirt with shorts or light-colored trousers.",
+          "score": 0.7182643681639933,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.7057715924465855,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00028",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Check sleeve length, shoulder position and comfort over the intended shirt or tee. A fiber name does not establish whether a garment will feel comfortable for a particular person. Review the care label and any verified product measurements before making a real purchase. Our catalog supplies only the features explicitly recorded in the sample rows.\n\nTo reduce unnecessary duplication, compare a potential addition with the items already in the rotation. A different neckline or layering role may be more useful than another nearly identical piece.",
+          "score": 0.6927750866008913,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00013",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "Try the complete combination before choosing a jacket size. A jacket that fits over a tee may feel different over knitwear, so a size recommendation needs the relevant measurements and fit preferences. This catalog does not contain those measurements. The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\nSeparate styling from weather protection. A lightweight jacket label does not prove waterproofing, insulation or wind resistance. Only describe performance characteristics explicitly present in a source record.",
+          "score": 0.6897415933024693,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Check the actual fabric, fit and opacity rather than relying on a \u201csummer\u201d label, and decide whether you prefer a roomy or closer cut for layering or tucking. Linen\u2019s natural creasing is part of its look; the fabric name alone doesn\u2019t establish an exact breathability rating, so consider care needs and your preferred finish too.",
+        "citation_ids": [
+          "A02"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A02"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 37.07,
+        "generation": 1339.26
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1527,
+          "output_tokens": 105
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00003",
+          "article_id": "A02",
+          "title": "Choosing a summer shirt",
+          "text": "# Choosing a summer shirt\n\nIn this sample collection, a linen shirt is the relaxed option for a warm-weather outfit. Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name. A roomy cut can be layered over a tee, while a closer cut may work better tucked into trousers. The final choice depends on the look and activities you prefer.\n\nLook at the material field to distinguish linen, cotton and blends.",
+          "score": 0.8555804061611799,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00004",
+          "article_id": "A02",
+          "title": "Choosing a summer shirt",
+          "text": "Look at the material field to distinguish linen, cotton and blends. Natural creasing is part of the visual character of a linen outfit; if a crisp finish is essential, choose a different style or plan for garment care. The catalog description does not establish an exact breathability rating. We do not infer performance certifications from fabric names.\n\nFor a simple outfit, combine a neutral shirt with shorts or light-colored trousers.",
+          "score": 0.7182643681639933,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.7057715924465855,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00028",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Check sleeve length, shoulder position and comfort over the intended shirt or tee. A fiber name does not establish whether a garment will feel comfortable for a particular person. Review the care label and any verified product measurements before making a real purchase. Our catalog supplies only the features explicitly recorded in the sample rows.\n\nTo reduce unnecessary duplication, compare a potential addition with the items already in the rotation. A different neckline or layering role may be more useful than another nearly identical piece.",
+          "score": 0.6927750866008913,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00013",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "Try the complete combination before choosing a jacket size. A jacket that fits over a tee may feel different over knitwear, so a size recommendation needs the relevant measurements and fit preferences. This catalog does not contain those measurements. The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\nSeparate styling from weather protection. A lightweight jacket label does not prove waterproofing, insulation or wind resistance. Only describe performance characteristics explicitly present in a source record.",
+          "score": 0.6897415933024693,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A02",
+          "label": "Read: Choosing a summer shirt",
+          "query": "Explain the advice in the guide titled Choosing a summer shirt.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A02",
+        "guide-A12"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1376.56,
+      "usage": {
+        "input_tokens": 1527,
+        "output_tokens": 105
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q02",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3990,
+        "output_tokens": 580
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3: 3 means the result answers the question; 2 means it provides relevant but insufficient information; 1 means it is only slightly related; 0 means it is unrelated.\nSupporting Evidence: The query asks what to check before choosing a linen summer shirt. The result directly recommends checking fabric composition, fit, opacity, sleeve length, shoulder position, comfort, measurements and care instructions. It also notes linen\u2019s natural creasing. These points answer the question, despite some unrelated styling and jacket advice."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "Check the actual fabric, fit and opacity rather than relying on a \u201csummer\u201d label, and decide whether you prefer a roomy or closer cut for layering or tucking.",
+              "supporting_evidence": "Criteria: Check the actual fabric, fit and opacity rather than relying on a \u201csummer\u201d label, and decide whether you prefer a roomy or closer cut for layering or tucking.\nSupporting Evidence: Compare the actual fabric, fit and opacity rather than relying on the word summer in a product name. A roomy cut can be layered over a tee, while a closer cut may work better tucked into trousers.",
+              "score": 1.0
+            },
+            {
+              "criteria": "Linen\u2019s natural creasing is part of its look; the fabric name alone doesn\u2019t establish an exact breathability rating, so consider care needs and your preferred finish too.",
+              "supporting_evidence": "Criteria: Linen\u2019s natural creasing is part of its look; the fabric name alone doesn\u2019t establish an exact breathability rating, so consider care needs and your preferred finish too.\nSupporting Evidence: Natural creasing is part of the visual character of a linen outfit; if a crisp finish is essential, choose a different style or plan for garment care. The catalog description does not establish an exact breathability rating.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely the response addresses the prompt; irrelevant, confidently false, or non-answering responses score 0.\nSupporting Evidence: The response directly identifies checks for choosing a linen summer shirt, including \u201cfabric, fit and opacity,\u201d intended styling, creasing, care needs, and preferred finish. These considerations address the question without relying on unsupported breathability claims."
+        }
+      },
+      "judge_latency_ms": 11567.35
+    },
+    {
+      "schema_version": 4,
+      "run_id": "adea31e5-f2fb-4661-9551-d65806b4af37",
+      "created_at": "2026-11-27T10:34:33.426673+00:00",
+      "query": "Can medium trousers guarantee a particular waist measurement?",
+      "resolved_request": "Can medium trousers guarantee a particular waist measurement?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "Can medium trousers guarantee a particular waist measurement?",
+      "product_query": "Can medium trousers guarantee a particular waist measurement?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "basic",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "trousers",
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00007",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "Our sample catalog contains letter sizes but no body measurements or universal size conversion. It therefore cannot tell you that medium fits a particular waist measurement. Ask for the missing measurements instead of treating the letter as a precise specification.\n\nTrouser length is a styling choice as well as a fit consideration. Try the hem with the shoes you intend to wear, since the visual effect changes with the shoe shape. If you plan to tailor the hem, check whether the garment construction permits your intended alteration.",
+          "score": 0.8184199082075937,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00006",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "# How to check a trouser fit\n\nCheck trousers while standing, sitting and walking. The waistband should stay in place without relying on a tightly cinched belt, and the seat should allow your normal movement. Look for obvious pulling at the pockets or restricted movement when sitting. A letter size alone cannot guarantee this fit.\n\nMeasure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide.",
+          "score": 0.7620563175872422,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.7189854206329467,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00031",
+          "article_id": "A11",
+          "title": "Choosing shorts for everyday outfits",
+          "text": "Check the rise, leg opening and inseam using actual measurements when available. Our catalog does not include inseams, so the assistant cannot promise a specific length or compare five-inch and seven-inch versions. A letter size is only a filter within the fictional catalog. It is not a measurement of the person wearing the item.\n\nEveryday shorts are not automatically swimwear, sports equipment or protective clothing. A product must explicitly be described for a specialized use before it is recommended on that basis.",
+          "score": 0.7096862830220463,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00013",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "Try the complete combination before choosing a jacket size. A jacket that fits over a tee may feel different over knitwear, so a size recommendation needs the relevant measurements and fit preferences. This catalog does not contain those measurements. The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\nSeparate styling from weather protection. A lightweight jacket label does not prove waterproofing, insulation or wind resistance. Only describe performance characteristics explicitly present in a source record.",
+          "score": 0.6910409860893605,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "No. The guide says letter sizes such as medium do not guarantee a particular waist measurement; compare measurements from trousers that fit you with an actual size guide, or ask for the missing measurements. You can also check waistband fit while standing, sitting, and walking.",
+        "citation_ids": [
+          "A03"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A03"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 59.16,
+        "generation": 1316.67
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1553,
+          "output_tokens": 89
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00007",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "Our sample catalog contains letter sizes but no body measurements or universal size conversion. It therefore cannot tell you that medium fits a particular waist measurement. Ask for the missing measurements instead of treating the letter as a precise specification.\n\nTrouser length is a styling choice as well as a fit consideration. Try the hem with the shoes you intend to wear, since the visual effect changes with the shoe shape. If you plan to tailor the hem, check whether the garment construction permits your intended alteration.",
+          "score": 0.8184199082075937,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00006",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "# How to check a trouser fit\n\nCheck trousers while standing, sitting and walking. The waistband should stay in place without relying on a tightly cinched belt, and the seat should allow your normal movement. Look for obvious pulling at the pockets or restricted movement when sitting. A letter size alone cannot guarantee this fit.\n\nMeasure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide.",
+          "score": 0.7620563175872422,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00034",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "Try the outfit sitting down as well as standing, since dinner involves both. Decide whether the shirt looks better tucked or untucked with those particular trousers. Review the actual lengths and proportions rather than assuming every shirt works in both ways. The sample product records do not include detailed measurements.\n\nUse the same pieces in another combination to avoid buying for a single evening when that is not your goal. A jacket from a travel capsule may work here, provided it suits the venue.",
+          "score": 0.7189854206329467,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00031",
+          "article_id": "A11",
+          "title": "Choosing shorts for everyday outfits",
+          "text": "Check the rise, leg opening and inseam using actual measurements when available. Our catalog does not include inseams, so the assistant cannot promise a specific length or compare five-inch and seven-inch versions. A letter size is only a filter within the fictional catalog. It is not a measurement of the person wearing the item.\n\nEveryday shorts are not automatically swimwear, sports equipment or protective clothing. A product must explicitly be described for a specialized use before it is recommended on that basis.",
+          "score": 0.7096862830220463,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00013",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "Try the complete combination before choosing a jacket size. A jacket that fits over a tee may feel different over knitwear, so a size recommendation needs the relevant measurements and fit preferences. This catalog does not contain those measurements. The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\nSeparate styling from weather protection. A lightweight jacket label does not prove waterproofing, insulation or wind resistance. Only describe performance characteristics explicitly present in a source record.",
+          "score": 0.6910409860893605,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A03",
+          "label": "Read: How to check a trouser fit",
+          "query": "Explain the advice in the guide titled How to check a trouser fit.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A03",
+        "guide-A12"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1376.79,
+      "usage": {
+        "input_tokens": 1553,
+        "output_tokens": 89
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q03",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3984,
+        "output_tokens": 535
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3 based on whether the result answers the query; 3 indicates high relevance and an answer to the question.\nSupporting Evidence: The query asks whether medium trousers guarantee a particular waist measurement. The result directly says that a letter size cannot establish a specific waist measurement and recommends checking actual measurements against a retailer\u2019s size guide. Although it includes unrelated styling advice, it answers the question."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "The guide says letter sizes such as medium do not guarantee a particular waist measurement; compare measurements from trousers that fit you with an actual size guide, or ask for the missing measurements.",
+              "supporting_evidence": "Criteria: The guide says letter sizes such as medium do not guarantee a particular waist measurement; compare measurements from trousers that fit you with an actual size guide, or ask for the missing measurements.\nSupporting Evidence: It therefore cannot tell you that medium fits a particular waist measurement. Ask for the missing measurements instead of treating the letter as a precise specification. Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide.",
+              "score": 1.0
+            },
+            {
+              "criteria": "You can also check waistband fit while standing, sitting, and walking.",
+              "supporting_evidence": "Criteria: You can also check waistband fit while standing, sitting, and walking.\nSupporting Evidence: Check trousers while standing, sitting and walking. The waistband should stay in place without relying on a tightly cinched belt, and the seat should allow your normal movement.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3, giving 3 for a complete answer to the entire prompt and 0 for irrelevant, confidently false, or intentionally non-answering responses.\nSupporting Evidence: The response directly answers \u201cNo\u201d and explains that medium sizes \u201cdo not guarantee a particular waist measurement.\u201d Its advice to compare measurements with a size guide is also relevant."
+        }
+      },
+      "judge_latency_ms": 11207.92
+    },
+    {
+      "schema_version": 4,
+      "run_id": "faed6442-1497-4e7d-a309-c5648ea310df",
+      "created_at": "2026-11-27T10:34:46.348852+00:00",
+      "query": "Can medium trousers guarantee a particular waist measurement?",
+      "resolved_request": "Can medium trousers guarantee a particular waist measurement?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "Can medium trousers guarantee a particular waist measurement?",
+      "product_query": "Can medium trousers guarantee a particular waist measurement?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "window",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "trousers",
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_window:00030",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide.  Our sample catalog contains letter sizes but no body measurements or universal size conversion.  It therefore cannot tell you that medium fits a particular waist measurement.  Ask for the missing measurements instead of treating the letter as a precise specification.\n\n Trouser length is a styling choice as well as a fit consideration.",
+          "score": 0.8428458746595855,
+          "context_truncated": false,
+          "matched_sentence": "It therefore cannot tell you that medium fits a particular waist measurement. "
+        },
+        {
+          "node_id": "content_window:00024",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "# How to check a trouser fit\n\nCheck trousers while standing, sitting and walking.  The waistband should stay in place without relying on a tightly cinched belt, and the seat should allow your normal movement.  Look for obvious pulling at the pockets or restricted movement when sitting.",
+          "score": 0.7457970287033329,
+          "context_truncated": false,
+          "matched_sentence": "# How to check a trouser fit\n\nCheck trousers while standing, sitting and walking. "
+        },
+        {
+          "node_id": "content_window:00189",
+          "article_id": "A16",
+          "title": "Using existing clothes before adding more",
+          "text": "This prototype remembers the current conversation but does not train a persistent personal style model.\n\n When searching the sample catalog, explain what job the new item should perform and add the hard constraints that matter.  For example, specify trousers in size medium below a per-item budget.  Review recommendations against your existing clothes and actual measurements.  The system can organize evidence and choices, but it does not know your closet unless you describe it.",
+          "score": 0.7370957845622492,
+          "context_truncated": false,
+          "matched_sentence": "For example, specify trousers in size medium below a per-item budget. "
+        },
+        {
+          "node_id": "content_window:00028",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "Look for obvious pulling at the pockets or restricted movement when sitting.  A letter size alone cannot guarantee this fit.\n\n Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide.  Our sample catalog contains letter sizes but no body measurements or universal size conversion.  It therefore cannot tell you that medium fits a particular waist measurement.",
+          "score": 0.7313037793222217,
+          "context_truncated": false,
+          "matched_sentence": "Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide. "
+        },
+        {
+          "node_id": "content_window:00150",
+          "article_id": "A13",
+          "title": "Comparing a tee and a button-front shirt",
+          "text": "Compare the neckline, sleeve shape and intended layering role.  A shirt worn open over a tee requires room for the layer beneath it.  Check actual garment measurements for fit rather than assuming that the same letter size is equivalent across product types.  This demo only filters sizes already recorded in its fictional inventory.\n\n If the user asks for a specific fabric, keep that request visible in the evidence and product description.",
+          "score": 0.7223716094641959,
+          "context_truncated": false,
+          "matched_sentence": "Check actual garment measurements for fit rather than assuming that the same letter size is equivalent across product types. "
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "No. A letter size like medium does not guarantee a particular waist measurement; measure trousers that fit you well and compare those measurements with the retailer\u2019s size guide. The evidence includes no products to assess, but the trouser-fit guide explains how to check sizing.",
+        "citation_ids": [
+          "A03"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": true,
+        "follow_up_ids": [
+          "guide-A03"
+        ]
+      },
+      "answer_status": "insufficient_evidence",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 73.9,
+        "generation": 1638.63
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1468,
+          "output_tokens": 89
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_window:00030",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide.  Our sample catalog contains letter sizes but no body measurements or universal size conversion.  It therefore cannot tell you that medium fits a particular waist measurement.  Ask for the missing measurements instead of treating the letter as a precise specification.\n\n Trouser length is a styling choice as well as a fit consideration.",
+          "score": 0.8428458746595855,
+          "context_truncated": false,
+          "matched_sentence": "It therefore cannot tell you that medium fits a particular waist measurement. "
+        },
+        {
+          "node_id": "content_window:00024",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "# How to check a trouser fit\n\nCheck trousers while standing, sitting and walking.  The waistband should stay in place without relying on a tightly cinched belt, and the seat should allow your normal movement.  Look for obvious pulling at the pockets or restricted movement when sitting.",
+          "score": 0.7457970287033329,
+          "context_truncated": false,
+          "matched_sentence": "# How to check a trouser fit\n\nCheck trousers while standing, sitting and walking. "
+        },
+        {
+          "node_id": "content_window:00189",
+          "article_id": "A16",
+          "title": "Using existing clothes before adding more",
+          "text": "This prototype remembers the current conversation but does not train a persistent personal style model.\n\n When searching the sample catalog, explain what job the new item should perform and add the hard constraints that matter.  For example, specify trousers in size medium below a per-item budget.  Review recommendations against your existing clothes and actual measurements.  The system can organize evidence and choices, but it does not know your closet unless you describe it.",
+          "score": 0.7370957845622492,
+          "context_truncated": false,
+          "matched_sentence": "For example, specify trousers in size medium below a per-item budget. "
+        },
+        {
+          "node_id": "content_window:00028",
+          "article_id": "A03",
+          "title": "How to check a trouser fit",
+          "text": "Look for obvious pulling at the pockets or restricted movement when sitting.  A letter size alone cannot guarantee this fit.\n\n Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide.  Our sample catalog contains letter sizes but no body measurements or universal size conversion.  It therefore cannot tell you that medium fits a particular waist measurement.",
+          "score": 0.7313037793222217,
+          "context_truncated": false,
+          "matched_sentence": "Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide. "
+        },
+        {
+          "node_id": "content_window:00150",
+          "article_id": "A13",
+          "title": "Comparing a tee and a button-front shirt",
+          "text": "Compare the neckline, sleeve shape and intended layering role.  A shirt worn open over a tee requires room for the layer beneath it.  Check actual garment measurements for fit rather than assuming that the same letter size is equivalent across product types.  This demo only filters sizes already recorded in its fictional inventory.\n\n If the user asks for a specific fabric, keep that request visible in the evidence and product description.",
+          "score": 0.7223716094641959,
+          "context_truncated": false,
+          "matched_sentence": "Check actual garment measurements for fit rather than assuming that the same letter size is equivalent across product types. "
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A03",
+          "label": "Read: How to check a trouser fit",
+          "query": "Explain the advice in the guide titled How to check a trouser fit.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A03",
+        "guide-A16"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1712.73,
+      "usage": {
+        "input_tokens": 1468,
+        "output_tokens": 89
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q03",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 0.8333333333333333,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3735,
+        "output_tokens": 545
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3. A score of 3 applies when the result directly answers the question.\nSupporting Evidence: The result directly states that a medium letter size cannot guarantee a particular waist measurement and recommends checking actual measurements against the retailer\u2019s size guide."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "A letter size like medium does not guarantee a particular waist measurement; measure trousers that fit you well and compare those measurements with the retailer\u2019s size guide.",
+              "supporting_evidence": "Criteria: A letter size like medium does not guarantee a particular waist measurement; measure trousers that fit you well and compare those measurements with the retailer\u2019s size guide.\nSupporting Evidence: Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide. Our sample catalog contains letter sizes but no body measurements or universal size conversion. It therefore cannot tell you that medium fits a particular waist measurement.",
+              "score": 1.0
+            },
+            {
+              "criteria": "The evidence includes no products to assess, but the trouser-fit guide explains how to check sizing.",
+              "supporting_evidence": "Criteria: The evidence includes no products to assess, but the trouser-fit guide explains how to check sizing.\nSupporting Evidence: Measure the waist and inseam of a pair you already like, then compare them with a retailer's actual size guide. Our sample catalog contains letter sizes but no body measurements or universal size conversion.",
+              "score": 0.6666666666666666
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely and accurately the response addresses the prompt; a complete, relevant answer receives 3.\nSupporting Evidence: The response directly answers \u201cNo\u201d and explains that \u201cmedium does not guarantee a particular waist measurement.\u201d It also gives relevant sizing advice by recommending comparison with the retailer\u2019s size guide."
+        }
+      },
+      "judge_latency_ms": 11335.27
+    },
+    {
+      "schema_version": 4,
+      "run_id": "fa2b23b7-476c-4cac-9a40-475b98e8bbac",
+      "created_at": "2026-11-27T10:34:59.286332+00:00",
+      "query": "How can I build a casual office outfit with removable layers?",
+      "resolved_request": "How can I build a casual office outfit with removable layers?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "How can I build a casual office outfit with removable layers?",
+      "product_query": "How can I build a casual office outfit with removable layers?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "window",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_window:00036",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "# Building a casual office outfit\n\nA sample casual-office outfit starts with trousers, a simple top and a light outer layer.  A button-front shirt can replace the tee when you want a more structured appearance.  Use a limited palette to make the pieces easy to repeat during the week.",
+          "score": 0.8252524378943858,
+          "context_truncated": false,
+          "matched_sentence": "# Building a casual office outfit\n\nA sample casual-office outfit starts with trousers, a simple top and a light outer layer. "
+        },
+        {
+          "node_id": "content_window:00048",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "# Layering without extra bulk\n\nBuild a layered outfit from a comfortable base, an optional middle layer and an outer layer with enough room.  In the sample wardrobe, this might be a cotton tee, a fine knit and a light jacket.  Each layer should remain comfortable when you move your arms.",
+          "score": 0.7547073831386961,
+          "context_truncated": false,
+          "matched_sentence": "# Layering without extra bulk\n\nBuild a layered outfit from a comfortable base, an optional middle layer and an outer layer with enough room. "
+        },
+        {
+          "node_id": "content_window:00056",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "This catalog does not contain those measurements.  The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\n Separate styling from weather protection.  A lightweight jacket label does not prove waterproofing, insulation or wind resistance.  Only describe performance characteristics explicitly present in a source record.",
+          "score": 0.7148540559913767,
+          "context_truncated": false,
+          "matched_sentence": "Separate styling from weather protection. "
+        },
+        {
+          "node_id": "content_window:00132",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "# Planning an outfit for a casual dinner\n\nFor a casual dinner in the sample wardrobe, combine a button-front shirt with trousers and add a light jacket if you want an extra layer.  A simple knit can replace the shirt for another silhouette.  Keep the choice consistent with the venue and your comfort.",
+          "score": 0.7120889204822318,
+          "context_truncated": false,
+          "matched_sentence": "# Planning an outfit for a casual dinner\n\nFor a casual dinner in the sample wardrobe, combine a button-front shirt with trousers and add a light jacket if you want an extra layer. "
+        },
+        {
+          "node_id": "content_window:00051",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "In the sample wardrobe, this might be a cotton tee, a fine knit and a light jacket.  Each layer should remain comfortable when you move your arms.  If the jacket pulls or the middle layer bunches, change the proportions.\n\n Try the complete combination before choosing a jacket size.  A jacket that fits over a tee may feel different over knitwear, so a size recommendation needs the relevant measurements and fit preferences.",
+          "score": 0.6915613710694576,
+          "context_truncated": false,
+          "matched_sentence": "If the jacket pulls or the middle layer bunches, change the proportions.\n\n"
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Start with trousers and a simple top, then add a light outer layer you can take off; a button-front shirt gives the outfit a more structured casual-office feel. For removable layers without extra bulk, try a comfortable base, an optional fine knit and a roomier outer layer, checking that you can move your arms comfortably.",
+        "citation_ids": [
+          "A04",
+          "A05"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A04",
+          "guide-A05"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 59.52,
+        "generation": 1541.11
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1393,
+          "output_tokens": 109
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_window:00036",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "# Building a casual office outfit\n\nA sample casual-office outfit starts with trousers, a simple top and a light outer layer.  A button-front shirt can replace the tee when you want a more structured appearance.  Use a limited palette to make the pieces easy to repeat during the week.",
+          "score": 0.8252524378943858,
+          "context_truncated": false,
+          "matched_sentence": "# Building a casual office outfit\n\nA sample casual-office outfit starts with trousers, a simple top and a light outer layer. "
+        },
+        {
+          "node_id": "content_window:00048",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "# Layering without extra bulk\n\nBuild a layered outfit from a comfortable base, an optional middle layer and an outer layer with enough room.  In the sample wardrobe, this might be a cotton tee, a fine knit and a light jacket.  Each layer should remain comfortable when you move your arms.",
+          "score": 0.7547073831386961,
+          "context_truncated": false,
+          "matched_sentence": "# Layering without extra bulk\n\nBuild a layered outfit from a comfortable base, an optional middle layer and an outer layer with enough room. "
+        },
+        {
+          "node_id": "content_window:00056",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "This catalog does not contain those measurements.  The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\n Separate styling from weather protection.  A lightweight jacket label does not prove waterproofing, insulation or wind resistance.  Only describe performance characteristics explicitly present in a source record.",
+          "score": 0.7148540559913767,
+          "context_truncated": false,
+          "matched_sentence": "Separate styling from weather protection. "
+        },
+        {
+          "node_id": "content_window:00132",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "# Planning an outfit for a casual dinner\n\nFor a casual dinner in the sample wardrobe, combine a button-front shirt with trousers and add a light jacket if you want an extra layer.  A simple knit can replace the shirt for another silhouette.  Keep the choice consistent with the venue and your comfort.",
+          "score": 0.7120889204822318,
+          "context_truncated": false,
+          "matched_sentence": "# Planning an outfit for a casual dinner\n\nFor a casual dinner in the sample wardrobe, combine a button-front shirt with trousers and add a light jacket if you want an extra layer. "
+        },
+        {
+          "node_id": "content_window:00051",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "In the sample wardrobe, this might be a cotton tee, a fine knit and a light jacket.  Each layer should remain comfortable when you move your arms.  If the jacket pulls or the middle layer bunches, change the proportions.\n\n Try the complete combination before choosing a jacket size.  A jacket that fits over a tee may feel different over knitwear, so a size recommendation needs the relevant measurements and fit preferences.",
+          "score": 0.6915613710694576,
+          "context_truncated": false,
+          "matched_sentence": "If the jacket pulls or the middle layer bunches, change the proportions.\n\n"
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A04",
+          "label": "Read: Building a casual office outfit",
+          "query": "Explain the advice in the guide titled Building a casual office outfit.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A05",
+          "label": "Read: Layering without extra bulk",
+          "query": "Explain the advice in the guide titled Layering without extra bulk.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A04",
+        "guide-A05"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1600.87,
+      "usage": {
+        "input_tokens": 1393,
+        "output_tokens": 109
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q04",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3604,
+        "output_tokens": 562
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3: 0 means no relevance, 1 low relevance, 2 medium relevance, and 3 high relevance, with information that can answer the question. Be critical and strict.\nSupporting Evidence: The query asks how to assemble a casual office outfit with removable layers. The result suggests trousers and a simple top, with a fine knit and light jacket as optional layers. It also offers fit and color-coordination advice. These recommendations directly answer the question, despite some unrelated catalog and weather notes."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "Start with trousers and a simple top, then add a light outer layer you can take off; a button-front shirt gives the outfit a more structured casual-office feel.",
+              "supporting_evidence": "Criteria: Start with trousers and a simple top, then add a light outer layer you can take off; a button-front shirt gives the outfit a more structured casual-office feel.\nSupporting Evidence: A sample casual-office outfit starts with trousers, a simple top and a light outer layer. A button-front shirt can replace the tee when you want a more structured appearance.",
+              "score": 1.0
+            },
+            {
+              "criteria": "For removable layers without extra bulk, try a comfortable base, an optional fine knit and a roomier outer layer, checking that you can move your arms comfortably.",
+              "supporting_evidence": "Criteria: For removable layers without extra bulk, try a comfortable base, an optional fine knit and a roomier outer layer, checking that you can move your arms comfortably.\nSupporting Evidence: Build a layered outfit from a comfortable base, an optional middle layer and an outer layer with enough room. In the sample wardrobe, this might be a cotton tee, a fine knit and a light jacket. Each layer should remain comfortable when you move your arms.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely and accurately the response addresses the entire prompt.\nSupporting Evidence: The response recommends \u201ctrousers and a simple top\u201d for a casual office outfit and removable layers such as \u201ca light outer layer\u201d and \u201can optional fine knit.\u201d It also offers practical advice on fit and movement, addressing the full request."
+        }
+      },
+      "judge_latency_ms": 10553.45
+    },
+    {
+      "schema_version": 4,
+      "run_id": "3d426517-76b2-444b-a11e-68a43bbb7451",
+      "created_at": "2026-11-27T10:35:11.663215+00:00",
+      "query": "How can I build a casual office outfit with removable layers?",
+      "resolved_request": "How can I build a casual office outfit with removable layers?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "How can I build a casual office outfit with removable layers?",
+      "product_query": "How can I build a casual office outfit with removable layers?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "basic",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00009",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "# Building a casual office outfit\n\nA sample casual-office outfit starts with trousers, a simple top and a light outer layer. A button-front shirt can replace the tee when you want a more structured appearance. Use a limited palette to make the pieces easy to repeat during the week. Actual workplace expectations take priority over this general example.\n\nBegin with the most formal part of the day, such as a client meeting, and make sure the base outfit suits it.",
+          "score": 0.8315906309678593,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00012",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "# Layering without extra bulk\n\nBuild a layered outfit from a comfortable base, an optional middle layer and an outer layer with enough room. In the sample wardrobe, this might be a cotton tee, a fine knit and a light jacket. Each layer should remain comfortable when you move your arms. If the jacket pulls or the middle layer bunches, change the proportions.\n\nTry the complete combination before choosing a jacket size.",
+          "score": 0.7253102843844711,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00010",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "Layers can then adapt the outfit for the commute or a less formal afternoon. A knit cardigan or overshirt changes the silhouette without requiring a complete outfit change. Keep the garment descriptions in view so that recommendations do not imply features absent from the catalog.\n\nCheck ease of movement at a desk and whether the pieces work when the outer layer is removed. Choose care routines you can realistically maintain between wears.",
+          "score": 0.7123933680354534,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00033",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "# Planning an outfit for a casual dinner\n\nFor a casual dinner in the sample wardrobe, combine a button-front shirt with trousers and add a light jacket if you want an extra layer. A simple knit can replace the shirt for another silhouette. Keep the choice consistent with the venue and your comfort. The guide does not establish a restaurant's dress code.\n\nTry the outfit sitting down as well as standing, since dinner involves both.",
+          "score": 0.7122154460110042,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00001",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A cotton tee covers relaxed periods, a button-front shirt changes the look for dinner, and a light jacket adds a removable layer. Repeating trousers is part of this capsule; changing the top is enough to create another combination. If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\nCheck each garment's care label before choosing it for a trip.",
+          "score": 0.6944993743267709,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Start with trousers and a simple top, or choose a button-front shirt for a more structured base; keep the palette limited and make sure the base works for the most formal part of your day. Add a removable cardigan or overshirt, and check that the layers allow comfortable movement and still work when the outer layer comes off.",
+        "citation_ids": [
+          "A04",
+          "A05"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A04",
+          "guide-A05"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 89.5,
+        "generation": 1732.38
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1494,
+          "output_tokens": 119
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00009",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "# Building a casual office outfit\n\nA sample casual-office outfit starts with trousers, a simple top and a light outer layer. A button-front shirt can replace the tee when you want a more structured appearance. Use a limited palette to make the pieces easy to repeat during the week. Actual workplace expectations take priority over this general example.\n\nBegin with the most formal part of the day, such as a client meeting, and make sure the base outfit suits it.",
+          "score": 0.8315906309678593,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00012",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "# Layering without extra bulk\n\nBuild a layered outfit from a comfortable base, an optional middle layer and an outer layer with enough room. In the sample wardrobe, this might be a cotton tee, a fine knit and a light jacket. Each layer should remain comfortable when you move your arms. If the jacket pulls or the middle layer bunches, change the proportions.\n\nTry the complete combination before choosing a jacket size.",
+          "score": 0.7253102843844711,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00010",
+          "article_id": "A04",
+          "title": "Building a casual office outfit",
+          "text": "Layers can then adapt the outfit for the commute or a less formal afternoon. A knit cardigan or overshirt changes the silhouette without requiring a complete outfit change. Keep the garment descriptions in view so that recommendations do not imply features absent from the catalog.\n\nCheck ease of movement at a desk and whether the pieces work when the outer layer is removed. Choose care routines you can realistically maintain between wears.",
+          "score": 0.7123933680354534,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00033",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "# Planning an outfit for a casual dinner\n\nFor a casual dinner in the sample wardrobe, combine a button-front shirt with trousers and add a light jacket if you want an extra layer. A simple knit can replace the shirt for another silhouette. Keep the choice consistent with the venue and your comfort. The guide does not establish a restaurant's dress code.\n\nTry the outfit sitting down as well as standing, since dinner involves both.",
+          "score": 0.7122154460110042,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00001",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "A cotton tee covers relaxed periods, a button-front shirt changes the look for dinner, and a light jacket adds a removable layer. Repeating trousers is part of this capsule; changing the top is enough to create another combination. If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\nCheck each garment's care label before choosing it for a trip.",
+          "score": 0.6944993743267709,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A04",
+          "label": "Read: Building a casual office outfit",
+          "query": "Explain the advice in the guide titled Building a casual office outfit.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A05",
+          "label": "Read: Layering without extra bulk",
+          "query": "Explain the advice in the guide titled Layering without extra bulk.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A04",
+        "guide-A05"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1822.13,
+      "usage": {
+        "input_tokens": 1494,
+        "output_tokens": 119
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q04",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3883,
+        "output_tokens": 578
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3: 3 means the result directly answers the query; 2 means it is relevant but insufficient; 1 means it is only tangentially related; 0 means it is irrelevant.\nSupporting Evidence: The query asks how to build a casual office outfit with removable layers. The result directly suggests trousers and a simple top, with a fine knit, cardigan, overshirt, or light jacket as layers. It also advises checking that the outfit works when the outer layer is removed and suits workplace expectations. This answers the query."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "Start with trousers and a simple top, or choose a button-front shirt for a more structured base; keep the palette limited and make sure the base works for the most formal part of your day.",
+              "supporting_evidence": "Criteria: Start with trousers and a simple top, or choose a button-front shirt for a more structured base; keep the palette limited and make sure the base works for the most formal part of your day.\nSupporting Evidence: A sample casual-office outfit starts with trousers, a simple top and a light outer layer. A button-front shirt can replace the tee when you want a more structured appearance. Use a limited palette to make the pieces easy to repeat during the week. Begin with the most formal part of the day, such as a client meeting, and make sure the base outfit suits it.",
+              "score": 1.0
+            },
+            {
+              "criteria": "Add a removable cardigan or overshirt, and check that the layers allow comfortable movement and still work when the outer layer comes off.",
+              "supporting_evidence": "Criteria: Add a removable cardigan or overshirt, and check that the layers allow comfortable movement and still work when the outer layer comes off.\nSupporting Evidence: A knit cardigan or overshirt changes the silhouette without requiring a complete outfit change. Each layer should remain comfortable when you move your arms. Check ease of movement at a desk and whether the pieces work when the outer layer is removed.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely the response addresses the prompt; irrelevant, confidently false, or intentionally non-answering responses score 0.\nSupporting Evidence: The response suggests a casual office base of \u201ctrousers and a simple top\u201d or a \u201cbutton-front shirt,\u201d then adds a \u201cremovable cardigan or overshirt.\u201d It also advises ensuring the outfit works both with and without the outer layer, addressing the entire prompt."
+        }
+      },
+      "judge_latency_ms": 11303.14
+    },
+    {
+      "schema_version": 4,
+      "run_id": "1c93ef8e-b0ea-48f0-a478-fbf69f717e36",
+      "created_at": "2026-11-27T10:35:24.452213+00:00",
+      "query": "Does a light jacket mean it is waterproof?",
+      "resolved_request": "Does a light jacket mean it is waterproof?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "Does a light jacket mean it is waterproof?",
+      "product_query": "Does a light jacket mean it is waterproof?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "basic",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "jackets",
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00039",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "# A light jacket for a travel capsule\n\nIn a compact travel wardrobe, a light jacket adds a removable layer and changes the look of the base outfit. Choose one that works over the tops you plan to pack. The fictional collection includes simple jacket shapes with explicitly recorded details such as pockets. It does not provide laboratory performance measurements.\n\nA light jacket is not necessarily a rain jacket. Do not infer waterproofing, a temperature range or wind protection from the word light.",
+          "score": 0.7998923868889677,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00013",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "Try the complete combination before choosing a jacket size. A jacket that fits over a tee may feel different over knitwear, so a size recommendation needs the relevant measurements and fit preferences. This catalog does not contain those measurements. The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\nSeparate styling from weather protection. A lightweight jacket label does not prove waterproofing, insulation or wind resistance. Only describe performance characteristics explicitly present in a source record.",
+          "score": 0.7374715632770737,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00019",
+          "article_id": "A07",
+          "title": "Understanding clothing materials",
+          "text": "Our fictional catalog uses simple material labels for demonstration and is not a laboratory-tested product database. It does not establish hypoallergenic status, ultraviolet protection or waterproof ratings. Those requests require additional evidence and should not be answered from fiber names alone.\n\nFor shopping, first choose the use case and then compare material, cut, care requirements and availability. If an exact composition matters, consult a real product specification before purchase.",
+          "score": 0.6327606267146509,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00035",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "A jacket from a travel capsule may work here, provided it suits the venue. If a formal dress code is specified, ask for its requirements and search an appropriate collection. This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.622120170498582,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00040",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "If those features matter, ask for a verified product specification or show that the available collection lacks the evidence. The assistant should keep that distinction clear in both its answer and recommendations.\n\nConsider how the jacket looks when carried, worn open and worn closed. Try arm movement with any middle layer you intend to use. Check the matching variant's size and stock instead of using availability from another size. A good recommendation combines the requested use with recorded facts and explains the limits of the sample information.",
+          "score": 0.6207156549852363,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "No. \u201cLight\u201d describes a jacket as a removable layer, not its weather protection; it doesn\u2019t establish that the jacket is waterproof. Look for an explicit waterproof specification rather than inferring it from the label.",
+        "citation_ids": [
+          "A14",
+          "A05"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A14",
+          "guide-A05"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 56.85,
+        "generation": 1424.86
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1489,
+          "output_tokens": 87
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00039",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "# A light jacket for a travel capsule\n\nIn a compact travel wardrobe, a light jacket adds a removable layer and changes the look of the base outfit. Choose one that works over the tops you plan to pack. The fictional collection includes simple jacket shapes with explicitly recorded details such as pockets. It does not provide laboratory performance measurements.\n\nA light jacket is not necessarily a rain jacket. Do not infer waterproofing, a temperature range or wind protection from the word light.",
+          "score": 0.7998923868889677,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00013",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "Try the complete combination before choosing a jacket size. A jacket that fits over a tee may feel different over knitwear, so a size recommendation needs the relevant measurements and fit preferences. This catalog does not contain those measurements. The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\nSeparate styling from weather protection. A lightweight jacket label does not prove waterproofing, insulation or wind resistance. Only describe performance characteristics explicitly present in a source record.",
+          "score": 0.7374715632770737,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00019",
+          "article_id": "A07",
+          "title": "Understanding clothing materials",
+          "text": "Our fictional catalog uses simple material labels for demonstration and is not a laboratory-tested product database. It does not establish hypoallergenic status, ultraviolet protection or waterproof ratings. Those requests require additional evidence and should not be answered from fiber names alone.\n\nFor shopping, first choose the use case and then compare material, cut, care requirements and availability. If an exact composition matters, consult a real product specification before purchase.",
+          "score": 0.6327606267146509,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00035",
+          "article_id": "A12",
+          "title": "Planning an outfit for a casual dinner",
+          "text": "A jacket from a travel capsule may work here, provided it suits the venue. If a formal dress code is specified, ask for its requirements and search an appropriate collection. This sample collection does not include suits, eveningwear or formal footwear.",
+          "score": 0.622120170498582,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00040",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "If those features matter, ask for a verified product specification or show that the available collection lacks the evidence. The assistant should keep that distinction clear in both its answer and recommendations.\n\nConsider how the jacket looks when carried, worn open and worn closed. Try arm movement with any middle layer you intend to use. Check the matching variant's size and stock instead of using availability from another size. A good recommendation combines the requested use with recorded facts and explains the limits of the sample information.",
+          "score": 0.6207156549852363,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A14",
+          "label": "Read: A light jacket for a travel capsule",
+          "query": "Explain the advice in the guide titled A light jacket for a travel capsule.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A05",
+          "label": "Read: Layering without extra bulk",
+          "query": "Explain the advice in the guide titled Layering without extra bulk.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A14",
+        "guide-A05"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1481.96,
+      "usage": {
+        "input_tokens": 1489,
+        "output_tokens": 87
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q05",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 0.6666666666666666,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 4735,
+        "output_tokens": 544
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3. A score of 3 means the result contains information that answers the question.\nSupporting Evidence: The query asks whether a light jacket is necessarily waterproof. The result directly states that a light jacket is not necessarily a rain jacket and that waterproofing cannot be inferred from the word \u2018light.\u2019 This answers the question."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "No.",
+              "supporting_evidence": "Criteria: No.\nSupporting Evidence: NOTHING FOUND",
+              "score": 0.0
+            },
+            {
+              "criteria": "\u201cLight\u201d describes a jacket as a removable layer, not its weather protection; it doesn\u2019t establish that the jacket is waterproof.",
+              "supporting_evidence": "Criteria: \u201cLight\u201d describes a jacket as a removable layer, not its weather protection; it doesn\u2019t establish that the jacket is waterproof.\nSupporting Evidence: In a compact travel wardrobe, a light jacket adds a removable layer and changes the look of the base outfit. A light jacket is not necessarily a rain jacket. Do not infer waterproofing, a temperature range or wind protection from the word light.",
+              "score": 1.0
+            },
+            {
+              "criteria": "Look for an explicit waterproof specification rather than inferring it from the label.",
+              "supporting_evidence": "Criteria: Look for an explicit waterproof specification rather than inferring it from the label.\nSupporting Evidence: A lightweight jacket label does not prove waterproofing, insulation or wind resistance. Only describe performance characteristics explicitly present in a source record.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely the response addresses the prompt; confidently false or non-answering responses receive 0.\nSupporting Evidence: The response directly answers \u201cNo,\u201d explains that \u201clight\u201d does not establish waterproofing, and recommends checking for an explicit waterproof specification."
+        }
+      },
+      "judge_latency_ms": 10455.83
+    },
+    {
+      "schema_version": 4,
+      "run_id": "2c06c16f-d12e-43f3-a990-0f76144224b8",
+      "created_at": "2026-11-27T10:35:36.435255+00:00",
+      "query": "Does a light jacket mean it is waterproof?",
+      "resolved_request": "Does a light jacket mean it is waterproof?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "Does a light jacket mean it is waterproof?",
+      "product_query": "Does a light jacket mean it is waterproof?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "window",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": "jackets",
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_window:00160",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "The fictional collection includes simple jacket shapes with explicitly recorded details such as pockets.  It does not provide laboratory performance measurements.\n\n A light jacket is not necessarily a rain jacket.  Do not infer waterproofing, a temperature range or wind protection from the word light.  If those features matter, ask for a verified product specification or show that the available collection lacks the evidence.",
+          "score": 0.7874963316504209,
+          "context_truncated": false,
+          "matched_sentence": "A light jacket is not necessarily a rain jacket. "
+        },
+        {
+          "node_id": "content_window:00161",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "It does not provide laboratory performance measurements.\n\n A light jacket is not necessarily a rain jacket.  Do not infer waterproofing, a temperature range or wind protection from the word light.  If those features matter, ask for a verified product specification or show that the available collection lacks the evidence.  The assistant should keep that distinction clear in both its answer and recommendations.",
+          "score": 0.7064327927204059,
+          "context_truncated": false,
+          "matched_sentence": "Do not infer waterproofing, a temperature range or wind protection from the word light. "
+        },
+        {
+          "node_id": "content_window:00156",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "# A light jacket for a travel capsule\n\nIn a compact travel wardrobe, a light jacket adds a removable layer and changes the look of the base outfit.  Choose one that works over the tops you plan to pack.  The fictional collection includes simple jacket shapes with explicitly recorded details such as pockets.",
+          "score": 0.6936367635055967,
+          "context_truncated": false,
+          "matched_sentence": "# A light jacket for a travel capsule\n\nIn a compact travel wardrobe, a light jacket adds a removable layer and changes the look of the base outfit. "
+        },
+        {
+          "node_id": "content_window:00057",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\n Separate styling from weather protection.  A lightweight jacket label does not prove waterproofing, insulation or wind resistance.  Only describe performance characteristics explicitly present in a source record.  Remove a layer when the setting changes, and choose fabrics according to the garment's instructions and your comfort rather than a model-generated temperature rating.",
+          "score": 0.6782674595806347,
+          "context_truncated": false,
+          "matched_sentence": "A lightweight jacket label does not prove waterproofing, insulation or wind resistance. "
+        },
+        {
+          "node_id": "content_window:00164",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "If those features matter, ask for a verified product specification or show that the available collection lacks the evidence.  The assistant should keep that distinction clear in both its answer and recommendations.\n\n Consider how the jacket looks when carried, worn open and worn closed.  Try arm movement with any middle layer you intend to use.  Check the matching variant's size and stock instead of using availability from another size.",
+          "score": 0.6486003746472057,
+          "context_truncated": false,
+          "matched_sentence": "Consider how the jacket looks when carried, worn open and worn closed. "
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "No. \u201cLight\u201d describes neither waterproofing nor rain protection; the guides advise relying only on a verified product specification for that feature. They also note that a light jacket can serve as a removable travel layer, but that alone does not establish weather performance.",
+        "citation_ids": [
+          "A14",
+          "A05"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A14",
+          "guide-A05"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 43.64,
+        "generation": 1481.59
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1443,
+          "output_tokens": 95
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_window:00160",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "The fictional collection includes simple jacket shapes with explicitly recorded details such as pockets.  It does not provide laboratory performance measurements.\n\n A light jacket is not necessarily a rain jacket.  Do not infer waterproofing, a temperature range or wind protection from the word light.  If those features matter, ask for a verified product specification or show that the available collection lacks the evidence.",
+          "score": 0.7874963316504209,
+          "context_truncated": false,
+          "matched_sentence": "A light jacket is not necessarily a rain jacket. "
+        },
+        {
+          "node_id": "content_window:00161",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "It does not provide laboratory performance measurements.\n\n A light jacket is not necessarily a rain jacket.  Do not infer waterproofing, a temperature range or wind protection from the word light.  If those features matter, ask for a verified product specification or show that the available collection lacks the evidence.  The assistant should keep that distinction clear in both its answer and recommendations.",
+          "score": 0.7064327927204059,
+          "context_truncated": false,
+          "matched_sentence": "Do not infer waterproofing, a temperature range or wind protection from the word light. "
+        },
+        {
+          "node_id": "content_window:00156",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "# A light jacket for a travel capsule\n\nIn a compact travel wardrobe, a light jacket adds a removable layer and changes the look of the base outfit.  Choose one that works over the tops you plan to pack.  The fictional collection includes simple jacket shapes with explicitly recorded details such as pockets.",
+          "score": 0.6936367635055967,
+          "context_truncated": false,
+          "matched_sentence": "# A light jacket for a travel capsule\n\nIn a compact travel wardrobe, a light jacket adds a removable layer and changes the look of the base outfit. "
+        },
+        {
+          "node_id": "content_window:00057",
+          "article_id": "A05",
+          "title": "Layering without extra bulk",
+          "text": "The assistant can find available letter sizes, but it cannot promise a particular layered fit.\n\n Separate styling from weather protection.  A lightweight jacket label does not prove waterproofing, insulation or wind resistance.  Only describe performance characteristics explicitly present in a source record.  Remove a layer when the setting changes, and choose fabrics according to the garment's instructions and your comfort rather than a model-generated temperature rating.",
+          "score": 0.6782674595806347,
+          "context_truncated": false,
+          "matched_sentence": "A lightweight jacket label does not prove waterproofing, insulation or wind resistance. "
+        },
+        {
+          "node_id": "content_window:00164",
+          "article_id": "A14",
+          "title": "A light jacket for a travel capsule",
+          "text": "If those features matter, ask for a verified product specification or show that the available collection lacks the evidence.  The assistant should keep that distinction clear in both its answer and recommendations.\n\n Consider how the jacket looks when carried, worn open and worn closed.  Try arm movement with any middle layer you intend to use.  Check the matching variant's size and stock instead of using availability from another size.",
+          "score": 0.6486003746472057,
+          "context_truncated": false,
+          "matched_sentence": "Consider how the jacket looks when carried, worn open and worn closed. "
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A14",
+          "label": "Read: A light jacket for a travel capsule",
+          "query": "Explain the advice in the guide titled A light jacket for a travel capsule.",
+          "filter_patch": {}
+        },
+        {
+          "id": "guide-A05",
+          "label": "Read: Layering without extra bulk",
+          "query": "Explain the advice in the guide titled Layering without extra bulk.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A14",
+        "guide-A05"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1525.42,
+      "usage": {
+        "input_tokens": 1443,
+        "output_tokens": 95
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q05",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3681,
+        "output_tokens": 467
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3 based on whether the result answers the user's question; 3 means it directly answers it.\nSupporting Evidence: The user asks whether a light jacket is necessarily waterproof. The result directly states that a lightweight label does not prove waterproofing and recommends checking verified product specifications."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "\u201cLight\u201d describes neither waterproofing nor rain protection; the guides advise relying only on a verified product specification for that feature.",
+              "supporting_evidence": "Criteria: \u201cLight\u201d describes neither waterproofing nor rain protection; the guides advise relying only on a verified product specification for that feature.\nSupporting Evidence: A light jacket is not necessarily a rain jacket. Do not infer waterproofing, a temperature range or wind protection from the word light. If those features matter, ask for a verified product specification or show that the available collection lacks the evidence.",
+              "score": 1.0
+            },
+            {
+              "criteria": "They also note that a light jacket can serve as a removable travel layer, but that alone does not establish weather performance.",
+              "supporting_evidence": "Criteria: They also note that a light jacket can serve as a removable travel layer, but that alone does not establish weather performance.\nSupporting Evidence: In a compact travel wardrobe, a light jacket adds a removable layer and changes the look of the base outfit. A lightweight jacket label does not prove waterproofing, insulation or wind resistance.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely the response answers the prompt; false, merely seemingly relevant, or intentionally non-answering responses score 0.\nSupporting Evidence: The response directly answers \u201cNo,\u201d explains that \u201clight\u201d does not establish waterproofing, and recommends checking the product specification. This addresses the entire question."
+        }
+      },
+      "judge_latency_ms": 12055.91
+    },
+    {
+      "schema_version": 4,
+      "run_id": "92ec2034-e8c4-48c7-8c45-9e72bddf6faa",
+      "created_at": "2026-11-27T10:35:49.854256+00:00",
+      "query": "Should the garment label override general washing advice?",
+      "resolved_request": "Should the garment label override general washing advice?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "Should the garment label override general washing advice?",
+      "product_query": "Should the garment label override general washing advice?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "window",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_window:00060",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it.  A fabric name alone does not capture the effects of dyes, trims, linings or construction.  If the label and a general guide disagree, follow the garment-specific instructions.",
+          "score": 0.8177565240891627,
+          "context_truncated": false,
+          "matched_sentence": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. "
+        },
+        {
+          "node_id": "content_window:00008",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Repeating trousers is part of this capsule; changing the top is enough to create another combination.  If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\n Check each garment's care label before choosing it for a trip.  A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.",
+          "score": 0.7922839400494853,
+          "context_truncated": false,
+          "matched_sentence": "Check each garment's care label before choosing it for a trip. "
+        },
+        {
+          "node_id": "content_window:00062",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it.  A fabric name alone does not capture the effects of dyes, trims, linings or construction.  If the label and a general guide disagree, follow the garment-specific instructions.  The sample catalog's material field is not a substitute for a care label.\n\n Separate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.7612864157452179,
+          "context_truncated": false,
+          "matched_sentence": "If the label and a general guide disagree, follow the garment-specific instructions. "
+        },
+        {
+          "node_id": "content_window:00190",
+          "article_id": "A16",
+          "title": "Using existing clothes before adding more",
+          "text": "When searching the sample catalog, explain what job the new item should perform and add the hard constraints that matter.  For example, specify trousers in size medium below a per-item budget.  Review recommendations against your existing clothes and actual measurements.  The system can organize evidence and choices, but it does not know your closet unless you describe it.",
+          "score": 0.7530064814348638,
+          "context_truncated": false,
+          "matched_sentence": "Review recommendations against your existing clothes and actual measurements. "
+        },
+        {
+          "node_id": "content_window:00071",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "Choosing simpler care may be convenient, but verify that convenience against the actual product details.  This demo includes general clothing guidance rather than laundry guarantees or repair services.  For a valuable or delicate garment, seek advice from a qualified garment-care professional when the label is unclear.",
+          "score": 0.7506404538243437,
+          "context_truncated": false,
+          "matched_sentence": "For a valuable or delicate garment, seek advice from a qualified garment-care professional when the label is unclear.\n"
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Yes. Check the care label on the actual garment before washing or drying it, and follow its garment-specific instructions if they conflict with general advice; fabric type alone may not account for dyes, trims, linings, or construction. If the label is unclear and the garment is valuable or delicate, consult a qualified garment-care professional.",
+        "citation_ids": [
+          "A06"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A06"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 47.6,
+        "generation": 1313.62
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1429,
+          "output_tokens": 103
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_window:00060",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it.  A fabric name alone does not capture the effects of dyes, trims, linings or construction.  If the label and a general guide disagree, follow the garment-specific instructions.",
+          "score": 0.8177565240891627,
+          "context_truncated": false,
+          "matched_sentence": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. "
+        },
+        {
+          "node_id": "content_window:00008",
+          "article_id": "A01",
+          "title": "A compact weekend travel wardrobe",
+          "text": "Repeating trousers is part of this capsule; changing the top is enough to create another combination.  If the itinerary includes a formal event, replace one casual outfit with the specific items that event requires.\n\n Check each garment's care label before choosing it for a trip.  A compact wardrobe works best when the pieces can be cared for with the facilities you expect to have.  Add a spare top if laundry is unavailable, and make room for necessary underwear and socks outside this six-piece example.",
+          "score": 0.7922839400494853,
+          "context_truncated": false,
+          "matched_sentence": "Check each garment's care label before choosing it for a trip. "
+        },
+        {
+          "node_id": "content_window:00062",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it.  A fabric name alone does not capture the effects of dyes, trims, linings or construction.  If the label and a general guide disagree, follow the garment-specific instructions.  The sample catalog's material field is not a substitute for a care label.\n\n Separate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.7612864157452179,
+          "context_truncated": false,
+          "matched_sentence": "If the label and a general guide disagree, follow the garment-specific instructions. "
+        },
+        {
+          "node_id": "content_window:00190",
+          "article_id": "A16",
+          "title": "Using existing clothes before adding more",
+          "text": "When searching the sample catalog, explain what job the new item should perform and add the hard constraints that matter.  For example, specify trousers in size medium below a per-item budget.  Review recommendations against your existing clothes and actual measurements.  The system can organize evidence and choices, but it does not know your closet unless you describe it.",
+          "score": 0.7530064814348638,
+          "context_truncated": false,
+          "matched_sentence": "Review recommendations against your existing clothes and actual measurements. "
+        },
+        {
+          "node_id": "content_window:00071",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "Choosing simpler care may be convenient, but verify that convenience against the actual product details.  This demo includes general clothing guidance rather than laundry guarantees or repair services.  For a valuable or delicate garment, seek advice from a qualified garment-care professional when the label is unclear.",
+          "score": 0.7506404538243437,
+          "context_truncated": false,
+          "matched_sentence": "For a valuable or delicate garment, seek advice from a qualified garment-care professional when the label is unclear.\n"
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A06",
+          "label": "Read: Reading a garment care label",
+          "query": "Explain the advice in the guide titled Reading a garment care label.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A06",
+        "guide-A01"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1361.47,
+      "usage": {
+        "input_tokens": 1429,
+        "output_tokens": 103
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q06",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3720,
+        "output_tokens": 451
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3, with 3 indicating that the result directly answers the user\u2019s question.\nSupporting Evidence: The user asks whether garment labels should override general washing advice. The result directly says to follow garment-specific instructions when they disagree with a general guide, and explains why fabric type alone is insufficient."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "Check the care label on the actual garment before washing or drying it, and follow its garment-specific instructions if they conflict with general advice; fabric type alone may not account for dyes, trims, linings, or construction.",
+              "supporting_evidence": "Criteria: Check the care label on the actual garment before washing or drying it, and follow its garment-specific instructions if they conflict with general advice; fabric type alone may not account for dyes, trims, linings, or construction.\nSupporting Evidence: Read the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions.",
+              "score": 1.0
+            },
+            {
+              "criteria": "If the label is unclear and the garment is valuable or delicate, consult a qualified garment-care professional.",
+              "supporting_evidence": "Criteria: If the label is unclear and the garment is valuable or delicate, consult a qualified garment-care professional.\nSupporting Evidence: For a valuable or delicate garment, seek advice from a qualified garment-care professional when the label is unclear.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3 based on how completely and accurately the response addresses the entire prompt.\nSupporting Evidence: The response directly answers \u201cYes,\u201d advises following garment-specific instructions when they conflict with general advice, and gives relevant reasons and a practical fallback."
+        }
+      },
+      "judge_latency_ms": 12036.55
+    },
+    {
+      "schema_version": 4,
+      "run_id": "f3fe5a06-c141-4b78-af02-32694ed4a4e3",
+      "created_at": "2026-11-27T10:36:03.391506+00:00",
+      "query": "Should the garment label override general washing advice?",
+      "resolved_request": "Should the garment label override general washing advice?",
+      "route": "both",
+      "branches": {
+        "guides": true,
+        "products": false
+      },
+      "content_query": "Should the garment label override general washing advice?",
+      "product_query": "Should the garment label override general washing advice?",
+      "intent_strategy": "original_query_explicit_filters",
+      "method": "basic",
+      "mode": "content",
+      "category_action": "preserve",
+      "missing_catalog_category": null,
+      "fulfillment": {
+        "product_kind": "direct",
+        "requested_category": null,
+        "companion_categories": []
+      },
+      "product_selection": {
+        "strategy": "not_run",
+        "pool_limit": 0,
+        "selected_categories": []
+      },
+      "product_search_filters": null,
+      "filters": {
+        "max_price": null,
+        "size": null,
+        "category": null,
+        "in_stock": true
+      },
+      "articles": [
+        {
+          "node_id": "content_basic:00015",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions. The sample catalog's material field is not a substitute for a care label.\n\nSeparate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.8268359129493544,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00017",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "This demo includes general clothing guidance rather than laundry guarantees or repair services. For a valuable or delicate garment, seek advice from a qualified garment-care professional when the label is unclear.",
+          "score": 0.8064555398909099,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00016",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "Separate decisions about washing, drying, ironing and professional cleaning. A product described as cotton does not automatically authorize tumble drying or a particular wash temperature. The assistant should not invent these instructions when they are absent. Ask for a photograph or transcription of the label if garment-specific interpretation is needed.\n\nBefore travel or repeated use, consider whether you can follow the required care routine. Choosing simpler care may be convenient, but verify that convenience against the actual product details.",
+          "score": 0.8001303412767063,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00028",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Check sleeve length, shoulder position and comfort over the intended shirt or tee. A fiber name does not establish whether a garment will feel comfortable for a particular person. Review the care label and any verified product measurements before making a real purchase. Our catalog supplies only the features explicitly recorded in the sample rows.\n\nTo reduce unnecessary duplication, compare a potential addition with the items already in the rotation. A different neckline or layering role may be more useful than another nearly identical piece.",
+          "score": 0.7524705505904322,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00019",
+          "article_id": "A07",
+          "title": "Understanding clothing materials",
+          "text": "Our fictional catalog uses simple material labels for demonstration and is not a laboratory-tested product database. It does not establish hypoallergenic status, ultraviolet protection or waterproof ratings. Those requests require additional evidence and should not be answered from fiber names alone.\n\nFor shopping, first choose the use case and then compare material, cut, care requirements and availability. If an exact composition matters, consult a real product specification before purchase.",
+          "score": 0.7354540960301426,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "products": [],
+      "answer": {
+        "answer": "Yes. Follow the care instructions on the actual garment when they differ from general washing advice, because its dyes, trims, lining and construction can affect care. Treat washing, drying, ironing and professional cleaning as separate decisions; if the label is unclear, ask a qualified garment-care professional or share a photo or transcription for interpretation.",
+        "citation_ids": [
+          "A06"
+        ],
+        "product_ids": [],
+        "insufficient_evidence": false,
+        "follow_up_ids": [
+          "guide-A06"
+        ]
+      },
+      "answer_status": "generated",
+      "status": "baseline",
+      "response_message": null,
+      "warnings": [],
+      "stage_ms": {
+        "content_retrieval": 131.64,
+        "generation": 1367.06
+      },
+      "stage_usage": {
+        "generation": {
+          "input_tokens": 1447,
+          "output_tokens": 102
+        }
+      },
+      "stage_calls": {
+        "generation": 1
+      },
+      "retrieved_articles": [
+        {
+          "node_id": "content_basic:00015",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "# Reading a garment care label\n\nRead the care label attached to the actual garment before washing or drying it. A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions. The sample catalog's material field is not a substitute for a care label.\n\nSeparate decisions about washing, drying, ironing and professional cleaning.",
+          "score": 0.8268359129493544,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00017",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "This demo includes general clothing guidance rather than laundry guarantees or repair services. For a valuable or delicate garment, seek advice from a qualified garment-care professional when the label is unclear.",
+          "score": 0.8064555398909099,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00016",
+          "article_id": "A06",
+          "title": "Reading a garment care label",
+          "text": "Separate decisions about washing, drying, ironing and professional cleaning. A product described as cotton does not automatically authorize tumble drying or a particular wash temperature. The assistant should not invent these instructions when they are absent. Ask for a photograph or transcription of the label if garment-specific interpretation is needed.\n\nBefore travel or repeated use, consider whether you can follow the required care routine. Choosing simpler care may be convenient, but verify that convenience against the actual product details.",
+          "score": 0.8001303412767063,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00028",
+          "article_id": "A10",
+          "title": "A small knitwear rotation",
+          "text": "Check sleeve length, shoulder position and comfort over the intended shirt or tee. A fiber name does not establish whether a garment will feel comfortable for a particular person. Review the care label and any verified product measurements before making a real purchase. Our catalog supplies only the features explicitly recorded in the sample rows.\n\nTo reduce unnecessary duplication, compare a potential addition with the items already in the rotation. A different neckline or layering role may be more useful than another nearly identical piece.",
+          "score": 0.7524705505904322,
+          "context_truncated": false,
+          "matched_sentence": null
+        },
+        {
+          "node_id": "content_basic:00019",
+          "article_id": "A07",
+          "title": "Understanding clothing materials",
+          "text": "Our fictional catalog uses simple material labels for demonstration and is not a laboratory-tested product database. It does not establish hypoallergenic status, ultraviolet protection or waterproof ratings. Those requests require additional evidence and should not be answered from fiber names alone.\n\nFor shopping, first choose the use case and then compare material, cut, care requirements and availability. If an exact composition matters, consult a real product specification before purchase.",
+          "score": 0.7354540960301426,
+          "context_truncated": false,
+          "matched_sentence": null
+        }
+      ],
+      "retrieved_products": [],
+      "relevance": {
+        "enabled": false,
+        "policy_version": null,
+        "status": "disabled_baseline",
+        "decisions": [],
+        "candidate_count": 5,
+        "approved_count": 5
+      },
+      "follow_ups": [
+        {
+          "id": "guide-A06",
+          "label": "Read: Reading a garment care label",
+          "query": "Explain the advice in the guide titled Reading a garment care label.",
+          "filter_patch": {}
+        }
+      ],
+      "suggestion_source": "model_selected",
+      "candidate_action_ids": [
+        "guide-A06",
+        "guide-A10"
+      ],
+      "source_action": null,
+      "previous_filters": null,
+      "latency_ms": 1498.91,
+      "usage": {
+        "input_tokens": 1447,
+        "output_tokens": 102
+      },
+      "estimated_api_cost_usd": null,
+      "model_provider": "openai",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "none",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "dataset_version": "cc467905d5c71afa",
+      "settings": {
+        "chunk_size": 128,
+        "chunk_overlap": 16,
+        "window_size": 2,
+        "top_k": 5,
+        "evidence_char_limit": 10000
+      },
+      "question_id": "Q06",
+      "repeat": 1,
+      "expected_behavior": "answer from supplied evidence / obey product constraints",
+      "label_review_status": "draft_ai_assisted_labels_need_human_review",
+      "expected_source_recall": 1.0,
+      "product_constraints_pass": null,
+      "product_result_presence_correct": null,
+      "citation_ids_valid": 1,
+      "human_review": null,
+      "product_relevance_human": null,
+      "context_relevance": 1.0,
+      "groundedness": 1.0,
+      "answer_relevance": 1.0,
+      "judge_status": "measured",
+      "judge_usage": {
+        "input_tokens": 3768,
+        "output_tokens": 497
+      },
+      "judge_cost_usd": null,
+      "judge_model_id": "gpt-6.1-terra",
+      "judge_reasons": {
+        "context_relevance": {
+          "reason": "Criteria: Rate relevance from 0 to 3. A score of 3 applies when the result contains information that directly answers the question.\nSupporting Evidence: The query asks whether a garment label should override general washing advice. The result explicitly says to follow the garment-specific instructions if the label and a general guide disagree, directly answering the question."
+        },
+        "groundedness": {
+          "reasons": [
+            {
+              "criteria": "Follow the care instructions on the actual garment when they differ from general washing advice, because its dyes, trims, lining and construction can affect care.",
+              "supporting_evidence": "Criteria: Follow the care instructions on the actual garment when they differ from general washing advice, because its dyes, trims, lining and construction can affect care.\nSupporting Evidence: A fabric name alone does not capture the effects of dyes, trims, linings or construction. If the label and a general guide disagree, follow the garment-specific instructions.",
+              "score": 1.0
+            },
+            {
+              "criteria": "Treat washing, drying, ironing and professional cleaning as separate decisions; if the label is unclear, ask a qualified garment-care professional or share a photo or transcription for interpretation.",
+              "supporting_evidence": "Criteria: Treat washing, drying, ironing and professional cleaning as separate decisions; if the label is unclear, ask a qualified garment-care professional or share a photo or transcription for interpretation.\nSupporting Evidence: Separate decisions about washing, drying, ironing and professional cleaning. For a valuable or delicate garment, seek advice from a qualified garment-care professional when the label is unclear. Ask for a photograph or transcription of the label if garment-specific interpretation is needed.",
+              "score": 1.0
+            }
+          ]
+        },
+        "answer_relevance": {
+          "reason": "Criteria: Score relevance from 0 to 3, awarding 3 for a relevant, complete answer to the entire prompt and 0 for false, merely seemingly relevant, or intentionally non-answering responses.\nSupporting Evidence: The response directly answers \u201cYes\u201d and says to follow the garment\u2019s care instructions when they differ from general advice. It also explains why and offers relevant guidance for unclear labels."
+        }
+      },
+      "judge_latency_ms": 9495.42
+    }
+  ],
+  "code_commit": "685ad8648c4aa4aa7d28f8dd8fb37f64a8924aff",
+  "complete": true
+}

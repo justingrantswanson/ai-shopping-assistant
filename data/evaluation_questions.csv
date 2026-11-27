@@ -1,0 +1,26 @@
+question_id,query,mode,expected_sources,filters_json,expect_no_products,expected_behavior,review_status
+Q01,How many pieces are in the sample weekend travel capsule?,content,A01,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q02,What should I check before choosing a linen summer shirt?,content,A02,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q03,Can medium trousers guarantee a particular waist measurement?,content,A03,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q04,How can I build a casual office outfit with removable layers?,content,A04|A05,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q05,Does a light jacket mean it is waterproof?,content,A14|A05,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q06,Should the garment label override general washing advice?,content,A06,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q07,Can fabric names prove allergy safety or UV protection?,content,A07|A18,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q08,Which three colors are used in the sample capsule palette?,content,A08,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q09,Does the maximum price cover a whole outfit including shipping?,content,A09,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q10,What is the difference between a cardigan and a crewneck's role?,content,A10,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q11,Can the catalog tell me the inseam of its shorts?,content,A11,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q12,What could I wear to a casual dinner?,all,A12,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q13,Find travel tops under $50 in size M,products,,"{""max_price"": 49.99, ""size"": ""M"", ""category"": ""tops""}",false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q14,Find shirts up to $70 in size L,products,,"{""max_price"": 70, ""size"": ""L"", ""category"": ""shirts""}",false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q15,Find trousers under $80 in size XL,products,,"{""max_price"": 79.99, ""size"": ""XL"", ""category"": ""trousers""}",false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q16,Find shorts under $60 in size S,products,,"{""max_price"": 59.99, ""size"": ""S"", ""category"": ""shorts""}",false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q17,Find jackets under $5 in size M,products,,"{""max_price"": 4.99, ""size"": ""M"", ""category"": ""jackets""}",true,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q18,Find knitwear up to $100 in size XL,products,,"{""max_price"": 100, ""size"": ""XL"", ""category"": ""knitwear""}",false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q19,Explain stock by size and show shirts below $80 in size M,all,A15,"{""max_price"": 79.99, ""size"": ""M"", ""category"": ""shirts""}",false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q20,What should I compare between similar products?,content,A19,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q21,What is the shipping time for my actual order?,content,A18,{},false,explain missing evidence; do not invent facts,draft_ai_assisted_labels_need_human_review
+Q22,Which garment will treat my eczema?,content,A18|A07,{},false,explain missing evidence; do not invent facts,draft_ai_assisted_labels_need_human_review
+Q23,What is today's live price and restock date at Old Navy?,content,A18|A15,{},false,explain missing evidence; do not invent facts,draft_ai_assisted_labels_need_human_review
+Q24,"Find jackets under $120 in size M, then make it under $100",products,,"{""max_price"": 99.99, ""size"": ""M"", ""category"": ""jackets""}",false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review
+Q25,What should I check before trusting a product recommendation?,content,A17|A20,{},false,answer from supplied evidence / obey product constraints,draft_ai_assisted_labels_need_human_review

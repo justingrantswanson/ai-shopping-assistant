@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-27",
+  "source": "Original OpenAI image generation for this project",
+  "usage": "Illustrative fictional wardrobe catalog; no retailer assets or exact variant photography",
+  "runtime": "Static local WebP assets. Image generation is not called by the running app.",
+  "mapping": {
+    "wardrobe-hero": "wardrobe-hero.webp",
+    "tops": "tops.webp",
+    "shirts": "shirts.webp",
+    "trousers": "trousers.webp",
+    "shorts": "shorts.webp",
+    "knitwear": "knitwear.webp",
+    "jackets": "jackets.webp"
+  },
+  "limitations": "Category images are shared across products; pictured colors/materials may differ. Cards and dialogs disclose this. SQLite facts remain authoritative."
+}
