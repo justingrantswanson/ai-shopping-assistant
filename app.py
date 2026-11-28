@@ -247,9 +247,9 @@ def execute_request(query, action=None):
             enabled = allow_paid and st.session_state.get('use_answers', True)
             record = None
             if COMPARE and enabled and not action and query not in STARTERS:
-                from navigator.catalog_comparisons import compare_request
+                from navigator.catalog_comparisons import CatalogModel, compare_request
                 record = compare_request(query, previous, history, st.session_state.get('turns', []),
-                                         CONFIG, pipeline.model_factory(CONFIG), pipeline.retrieval.version, mode)
+                                         CONFIG, CatalogModel(CONFIG), pipeline.retrieval.version, mode)
             if record is None:
                 record = pipeline.run(query, method=st.session_state.get('retrieval_method','basic'),
                     mode=mode, previous_filters=previous,

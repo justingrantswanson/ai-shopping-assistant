@@ -149,10 +149,6 @@ class OpenAIModel:
         self.calls.append(response_usage(response))
         return parse_response(response, schema)
 
-    def catalog_plan(self, instruction, payload):
-        from .catalog_comparisons import CatalogPlan
-        return self._json(instruction, payload, CatalogPlan)
-
     def interpret(self, query, history):
         return self._json(
             "Interpret a clothing/content discovery request. Rewrite follow-ups using recent conversation. "

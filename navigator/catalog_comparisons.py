@@ -9,6 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 from .catalog import eligible_products
 from .schema import Filters
+from .generation import OpenAIModel
 
 STARTERS = (
     "I wear medium. How many more shirts can I choose from under $85 than under $70? Show me the additions.",
@@ -27,6 +28,12 @@ class CatalogPlan(BaseModel):
     old_max_cents: int | None = Field(ge=0, le=10000000)
     new_max_cents: int | None = Field(ge=0, le=10000000)
     budget_delta_cents: int | None = Field(ge=-10000000, le=10000000)
+
+class CatalogModel(OpenAIModel):
+    """Create the planner per request, independently of the cached retrieval engine."""
+    def catalog_plan(self, instruction, payload):
+        return self._json(instruction, payload, CatalogPlan)
+
 
 PLAN_INSTRUCTION = """Route this shopping question. 'shop' uses the existing product and guide assistant for product discovery, styling and care. 'query' answers factual catalog analytics, grouping, ranks, average prices, counts, comparing categories, and requests for other items or lower-priced alternatives to shown items. 'budgets' compares two price ceilings for one category/size/stock selection, including 'if I spend $15 more, what else can I get?'. Use query for more complex scopes. 'clarify' asks a concise question if required context is missing. 'unavailable' briefly states the limitation for requests requiring real retail, sales, order, margin, returns, ratings, temporal or missing data. A size/price inventory question is supported.
 Resolve follow-ups from the actual prior turns, shown product IDs, and active filters. Start a new scope when explicitly requested. Preserve relevant shopping preferences, remove category for cross-category questions. Return effective filters. For query/compare the resolved field is a short restatement of the shopper's task/price definition, never a predicted result. Only clarify/unavailable may respond there. Use empty SQL/parameters for other routes and null unused numeric fields.
