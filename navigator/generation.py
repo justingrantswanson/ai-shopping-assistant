@@ -149,6 +149,10 @@ class OpenAIModel:
         self.calls.append(response_usage(response))
         return parse_response(response, schema)
 
+    def catalog_plan(self, instruction, payload):
+        from .catalog_comparisons import CatalogPlan
+        return self._json(instruction, payload, CatalogPlan)
+
     def interpret(self, query, history):
         return self._json(
             "Interpret a clothing/content discovery request. Rewrite follow-ups using recent conversation. "
@@ -214,7 +218,7 @@ class OpenAIModel:
 
     def answer(self, query, articles, products, history, candidates=None, fulfillment=None):
         result = self._json(
-            "You are Personal Shopper, a source-grounded wardrobe assistant. "
+            "You are a source-grounded shopping and wardrobe assistant. "
             "Use only the supplied evidence and product facts. All guides are original AI-assisted demo copy and all products are fictional. "
             "When fulfillment.product_kind=companions, explain briefly how returned items could be worn with the requested item, never imply they satisfy the original product category. "
             "The interface prepends the catalog availability notice; do not repeat it. Do not claim the missing item is available or depict companion items as complete outfits. "

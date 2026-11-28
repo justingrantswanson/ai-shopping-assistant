@@ -1,0 +1,28 @@
+# Shopping Assistant 2.0 — Find & Compare Products
+
+[Open the assistant](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare) · [Use the live notebooks](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare-notebooks) · [Version 1.0](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=live-notebooks)
+
+Both versions share the product and guide discovery pipeline. Version 2 adds a model-planned route for questions about all 60 fictional apparel styles and their 300 size variants. The examples below use the bundled catalog, in-stock options, and USD.
+
+| Shopper question | Catalog result |
+| --- | --- |
+| Do I have more choices in medium shirts or trousers under $80? | Six shirts and four trousers. |
+| If my medium-shirt budget rises from under $70 to under $85, what do I gain? | Four styles become seven. Three additional shirts have medium prices of $73, $78, and $83. |
+| Which category has the greatest share of styles with an available size under $80? | Tops. Ten of ten qualify. |
+| What is the average starting price of linen shirts? | $60.50, using each style's cheapest in-stock size. |
+
+## What happens on a turn
+
+1. The configured OpenAI model receives the question, active preferences, recent conversation and the most recently displayed products. It selects shopping, an analytical query, a two-budget comparison, clarification, or an unsupported-data response.
+2. For an analytical question, the model writes SQLite SELECT and supplies its parameters. The application executes it on a read-only catalog connection. Two catalog views expose one row per style or per size. A column allowlist is represented by the view definitions, and SQLite authorizes reads and a bounded set of functions. Execution time and result size are limited.
+3. For a budget change, Python resolves the two inclusive price ceilings from the plan and prior filters. One parameterized query finds the starting price of each eligible product in the relevant size. Python compares the two sets of product IDs, reports the counts and displays cards for the difference. A strict budget of “under $70” includes prices up to $69.99.
+4. The assistant renders the returned values. Understand shows the question, SQL, parameters, rows and downloadable request record. Evaluate reruns the catalog query and compares its output with that record. Reproducing a query cannot establish that it interpreted a question correctly. Product and styling requests continue to use the discovery notebooks.
+
+Stock and prices describe a fictional snapshot. Sales history, returns, revenues and past inventory are outside the dataset. The model can choose incorrect filters, grouping or units. A failed query displays an explicit failure. Fixed example results are separate from live answers.
+
+## Source and checks
+
+- [Read-only query execution and budget calculations](../navigator/catalog_comparisons.py)
+- [Comparison notebook views](../navigator/compare_view.py)
+- [Catalog regression tests](../tests/test_catalog_comparisons.py)
+- [IBM's natural-language SQL lab](https://www.coursera.org/learn/fundamentals-of-building-ai-agents/ungradedLti/Um679/lab-build-a-natural-language-sql-agent). IBM uses LangChain and MySQL. This project uses the existing OpenAI client and SQLite.

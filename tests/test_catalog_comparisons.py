@@ -1,0 +1,114 @@
+import sqlite3
+from types import SimpleNamespace
+import pytest
+from navigator.catalog import build_catalog
+from navigator.catalog_comparisons import CatalogPlan, budget_result, compare_request, run_select
+from navigator.config import ROOT
+from navigator.schema import Filters
+
+
+@pytest.fixture
+def config(tmp_path):
+    path = tmp_path / "catalog.sqlite"
+    build_catalog(ROOT, path)
+    return SimpleNamespace(database=path, model_id="test")
+
+
+def plan(task="budgets", **update):
+    return CatalogPlan.model_validate(dict({"task":task, "filters":Filters(size="M",category="shirts"),
+        "resolved":"Compare the options", "sql":"", "parameters":[],
+        "old_max_cents":None,"new_max_cents":None,"budget_delta_cents":None}, **update))
+
+
+def test_two_budgets(config):
+    sql, params, rows, _, products, counts, filters = budget_result(
+        config, plan(old_max_cents=6999,new_max_cents=8499), {})
+    assert [counts["first_count"],counts["second_count"]] == [4,7]
+    assert [p["product_id"] for p in products] == ["P016","P017","P018"]
+    assert all(v["size"] == "M" and v["stock"] > 0 for p in products for v in p["variants"])
+    assert filters.max_price == 84.99 and run_select(config.database, sql, params) == rows
+
+
+def test_relative_and_downward_budgets(config):
+    *_, counts, _ = budget_result(config, plan(budget_delta_cents=1500), {"max_price":69.99})
+    assert counts["added"] == ["P016","P017","P018"]
+    *_, counts, _ = budget_result(config, plan(budget_delta_cents=-1500), {"max_price":84.99})
+    assert counts["removed"] == ["P016","P017","P018"]
+    with pytest.raises(ValueError):
+        budget_result(config, plan(budget_delta_cents=1500), {})
+
+
+def test_database_group_comparison(config):
+    sql = """SELECT category, COUNT(DISTINCT product_id) AS products FROM sizes
+             WHERE size=? AND stock>0 AND price_cents<? AND category IN (?,?)
+             GROUP BY category ORDER BY products DESC"""
+    output = run_select(config.database, sql, ["M",8000,"shirts","trousers"])
+    assert output["rows"] == [["shirts",6],["trousers",4]]
+
+
+def test_share_uses_full_denominator(config):
+    sql = """SELECT category, COUNT(*) AS total, SUM(CASE WHEN price_cents<? THEN 1 ELSE 0 END) AS affordable
+             FROM styles GROUP BY category ORDER BY affordable DESC"""
+    rows = run_select(config.database, sql, [8000])["rows"]
+    assert rows[0] == ["tops",10,10]
+    assert ["shirts",10,7] in rows and ["jackets",10,0] in rows
+
+
+@pytest.mark.parametrize("sql",[
+    "DELETE FROM products", "SELECT name FROM sqlite_master", "SELECT 123",
+    "PRAGMA database_list", "SELECT name FROM products", "SELECT load_extension('x') FROM styles",
+    "SELECT * FROM styles; SELECT * FROM styles",
+    "WITH all_rows AS (SELECT * FROM sizes) SELECT a.name FROM all_rows a CROSS JOIN all_rows b",
+])
+def test_query_constraints(config,sql):
+    with pytest.raises((ValueError,sqlite3.Error)):
+        run_select(config.database, sql, [])
+    assert run_select(config.database,"SELECT count(*) AS products FROM styles",[])["rows"] == [[60]]
+
+
+def test_unseen_freeform_plan_executes_and_is_auditable(config):
+    query = "What's the average starting price of linen shirts?"
+    sql = "SELECT ROUND(AVG(price_cents)/100.0,2) AS average_price_usd FROM styles WHERE category=? AND material=?"
+    class Model:
+        def catalog_plan(self, instruction, payload):
+            assert payload["question"] == query
+            return plan("query", sql=sql, parameters=["shirts","linen"])
+        def usage(self): return {"input_tokens":100, "output_tokens":25}
+    record = compare_request(query, {}, [], [], config, Model(), "demo")
+    assert record["status"] == "completed" and record["sql"] == sql
+    assert record["sql_result"]["rows"] == [[60.5]]
+    assert "$60.50" in record["response_message"]
+
+
+def test_sql_failure_and_unsupported_history_never_report_numeric_answer(config):
+    class Model:
+        def __init__(self, result): self.result = result
+        def catalog_plan(self, instruction, payload): return self.result
+        def usage(self): return {}
+    def run(p): return compare_request("question", {}, [], [], config, Model(p), "demo")
+    assert run(plan("query",sql="SELECT * FROM orders"))["status"] == "query_failed"
+    assert run(plan("unavailable",resolved="Sales history is unavailable."))["status"] == "unavailable"
+    assert run(plan("shop")) is None
+
+
+def test_compare_notebooks_render_and_replay(monkeypatch, config):
+    from streamlit.testing.v1 import AppTest
+    from navigator.config import Config
+    monkeypatch.setattr(Config, "database", property(lambda self: config.database))
+    app = AppTest.from_file(str(ROOT / "app.py"))
+    app.query_params["view"] = "compare-notebooks"
+    app.run()
+    assert not app.exception and app.button(key="starter-0").label.startswith("I wear medium")
+    sql = "SELECT COUNT(*) AS styles FROM styles"
+    result = run_select(config.database, sql, [])
+    record = {"run_id":"demo", "created_at":"demo", "query":"Count all styles", "resolved_request":"Count all styles",
+              "route":"catalog_query","filters":{}, "answer":None,"products":[],"articles":[],
+              "catalog_comparison":True,"dataset_version":"demo","model_id":"test","status":"completed",
+              "response_message":"60 styles","sql":sql,"parameters":[],"sql_result":result,"latency_ms":5}
+    app.session_state["last_result"] = record
+    app.session_state["turns"] = [record]
+    app.run()
+    assert not app.exception
+    assert any("Replayed successfully" in widget.value for widget in app.success)
+    app.button(key="reset-chat").click().run()
+    assert not app.exception and "last_result" not in app.session_state

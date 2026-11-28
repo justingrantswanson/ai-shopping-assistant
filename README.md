@@ -1,8 +1,10 @@
-# AI Shopping Assistant — Built in 24 Hours
+# Shopping Assistant 1.0 & 2.0
 
-[Try the live assistant](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=assistant) · [Read the business perspective](docs/building-a-shopping-assistant-in-a-day.md)
+[Shopping Assistant 2.0 — Find & Compare Products](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare-notebooks) · [Catalog comparisons and checks](docs/catalog-comparisons.md)
 
-Built by Justin Swanson with AI coding assistance. The initial working prototype was built and deployed within one day on November 27, 2026. The title refers to that prototype milestone; presentation refinements and public-source preparation continued afterward. The shopper-facing app is named **Personal Shopper**.
+[Shopping Assistant 1.0 — Find Products & Get Style Advice](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=assistant) · [Read the business perspective](docs/building-a-shopping-assistant-in-a-day.md)
+
+Built by Justin Swanson with AI coding assistance. The initial working prototype was built and deployed within one day on November 27, 2026. The one-day build refers to version 1.0; presentation refinements and public-source preparation continued afterward. The original Personal Shopper prototype is now Shopping Assistant 1.0.
 
 A conversational shopping prototype combining **product recommendations, product details, and source-backed styling/care guidance**. Shoppers can refine preferences, explore a product tray and open cited guides from the answer.
 

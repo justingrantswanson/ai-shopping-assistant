@@ -12,7 +12,11 @@ from navigator.experience import (STARTERS, product_name, product_price, ordered
                                   shopper_answer, result_overview, guide_text, follow_up_filters,
                                   guide_action_excerpts)
 
-st.set_page_config(page_title="Personal Shopper", page_icon="✳", layout="wide")
+COMPARE = st.query_params.get("view", "") in {"compare", "compare-notebooks"}
+VERSION_NAME = "Shopping Assistant 2.0" if COMPARE else "Shopping Assistant 1.0"
+FEATURE_NAME = "Find & Compare Products" if COMPARE else "Find Products & Get Style Advice"
+
+st.set_page_config(page_title=VERSION_NAME+" — "+FEATURE_NAME, page_icon="✳", layout="wide")
 CONFIG = Config()
 ROOT = CONFIG.root
 
@@ -170,6 +174,11 @@ def article_details(article, excerpts):
 
 
 def show_result(record, *, latest=False):
+    if record.get('sql_result') and not record.get('budget_comparison'):
+        from navigator.compare_view import table_rows
+        rows = table_rows(record['sql_result'])
+        if len(rows) > 6 or len(record['sql_result']['columns']) > 5:
+            st.dataframe(rows, hide_index=True)
     with st.container(key='answer-copy-'+record['run_id'], gap='small'):
         if record.get('response_message'):
             st.write(record['response_message'])
@@ -196,7 +205,10 @@ def show_result(record, *, latest=False):
             if record['products'] and record['answer_status'] not in {'disabled','generated'}:
                 st.caption('The written answer is temporarily unavailable. You can still explore the checked matches.')
     if record['products']:
-        st.subheader('Pieces to pair with it' if record.get('fulfillment',{}).get('product_kind')=='companions' else 'Pieces to explore')
+        if record.get('budget_comparison'):
+            st.subheader('Newly available' if record['budget_comparison']['added'] else 'Outside the new budget')
+        else:
+            st.subheader('Pieces to pair with it' if record.get('fulfillment',{}).get('product_kind')=='companions' else 'Pieces to explore')
         with st.container(key='product-tray-'+record['run_id'], horizontal=True, wrap=False, gap='medium'):
             for i, product in enumerate(record['products']):
                 with st.container(width=210, gap='small', key='product-card-'+record['run_id']+str(i)):
@@ -228,14 +240,22 @@ def execute_request(query, action=None):
     try:
         with st.spinner('Finding guidance and pieces for you…'):
             allow_paid = os.getenv('ENABLE_OPENAI','false').lower() == 'true' and CONFIG.api_key_configured
-            record = engine().run(query, method=st.session_state.get('retrieval_method','basic'),
-                mode=st.session_state.get('output_mode','all'),
-                previous_filters=st.session_state.get('active_filters',{}),
-                action_filters=follow_up_filters(action,st.session_state.get('active_filters',{})) if action else None,
-                history=st.session_state.get('history',[]),
-                use_llm=allow_paid and st.session_state.get('use_answers',True),
-                interpret_request=True, relevance_filter=True,
-                source_action={'id':action['id'],'parent_run_id':action['parent_run_id']} if action else None)
+            pipeline = engine()
+            previous = st.session_state.get('active_filters', {})
+            history = st.session_state.get('history', [])
+            mode = st.session_state.get('output_mode', 'all')
+            enabled = allow_paid and st.session_state.get('use_answers', True)
+            record = None
+            if COMPARE and enabled and not action and query not in STARTERS:
+                from navigator.catalog_comparisons import compare_request
+                record = compare_request(query, previous, history, st.session_state.get('turns', []),
+                                         CONFIG, pipeline.model_factory(CONFIG), pipeline.retrieval.version, mode)
+            if record is None:
+                record = pipeline.run(query, method=st.session_state.get('retrieval_method','basic'),
+                    mode=mode, previous_filters=previous,
+                    action_filters=follow_up_filters(action,previous) if action else None,
+                    history=history, use_llm=enabled, interpret_request=True, relevance_filter=True,
+                    source_action={'id':action['id'],'parent_run_id':action['parent_run_id']} if action else None)
         record['display_query'] = action['label'] if action else query
         st.session_state['last_result'] = record
         st.session_state['turns'] = (st.session_state.get('turns',[]) + [record])[-8:]
@@ -258,8 +278,8 @@ def execute_request(query, action=None):
 def assistant():
     shopper_styles()
     with st.container(key='shopper-header', horizontal=True, wrap=False, horizontal_alignment='distribute', vertical_alignment='center'):
-        st.html('''<div class="shopper-brand"><span class="shopper-mark" aria-hidden="true">✦</span>
-            <div><strong>Personal Shopper</strong><small>Product recommendations &amp; knowledge</small></div></div>''', width='content')
+        st.html(f'''<div class="shopper-brand"><span class="shopper-mark" aria-hidden="true">✦</span>
+            <div><small>{VERSION_NAME}</small><strong>{FEATURE_NAME.replace('&', '&amp;')}</strong></div></div>''', width='content')
         st.button('Start over', icon=':material/refresh:', key='reset-chat', type='tertiary',
                   help='Start a new conversation', on_click=reset_conversation)
     action = st.session_state.pop('pending_action',None)
@@ -267,9 +287,11 @@ def assistant():
         execute_request(action['query'],action)
     turns = st.session_state.get('turns',[])
     if not turns:
-        st.html('<div class="shopper-welcome">I can recommend clothing, explain product details, and share styling and care guidance. What are you looking for today?</div>')
+        welcome = ('Find pieces, compare prices, or see how many options fit your size and budget. What would you like to compare?' if COMPARE else 'I can recommend clothing, explain product details, and share styling and care guidance. What are you looking for today?')
+        st.html(f'<div class="shopper-welcome">{welcome}</div>')
+        from navigator.catalog_comparisons import STARTERS as compare_starters
         with st.container(key='starters', horizontal=True, gap='small'):
-            for i, prompt in enumerate(STARTERS):
+            for i, prompt in enumerate(compare_starters if COMPARE else STARTERS):
                 if st.button(prompt, key='starter-'+str(i)):
                     if execute_request(prompt): st.rerun()
     current = Filters.model_validate(st.session_state.get('active_filters',{}))
@@ -305,7 +327,7 @@ def assistant():
             show_result(record,latest=i==len(turns)-1)
     if not (os.getenv('ENABLE_OPENAI','false').lower() == 'true' and CONFIG.api_key_configured):
         st.caption('The assistant is temporarily unavailable. Please try again later.')
-    prompt = st.chat_input('Ask about a product, outfit, or occasion…',max_chars=1500)
+    prompt = st.chat_input('Ask about a product or compare options…' if COMPARE else 'Ask about a product, outfit, or occasion…',max_chars=1500)
     if prompt:
         if execute_request(prompt): st.rerun()
 
@@ -592,6 +614,8 @@ views = {"assistant":assistant, "build":lambda:show_notebook("01_build.ipynb"), 
          "evaluate-notebook":lambda:show_notebook("02_evaluate.ipynb"), "architecture":architecture, "diagnostics":diagnostics}
 from navigator.notebook_view import live_lab
 views['live-notebooks'] = lambda: live_lab(assistant, CONFIG)
+views['compare'] = assistant
+views['compare-notebooks'] = lambda: live_lab(assistant, CONFIG, comparisons=True)
 requested = st.query_params.get("view", "")
 if requested in views:
     views[requested]()

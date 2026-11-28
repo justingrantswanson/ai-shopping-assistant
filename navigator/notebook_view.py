@@ -130,7 +130,7 @@ def notebook_views(config):
     st.markdown('[Course](https://www.deeplearning.ai/courses/building-evaluating-advanced-rag) · [TruLens RAG Triad](https://www.trulens.org/getting_started/core_concepts/rag_triad/) · [Cell implementations](https://github.com/justingrantswanson/ai-shopping-assistant/blob/main/navigator/live_notebooks.py)')
 
 
-def live_lab(assistant, config):
+def live_lab(assistant, config, *, comparisons=False):
     """One app session: shopper and both notebook views share last_result."""
     st.html('''<style>
     .stMainBlockContainer{max-width:1280px;padding:1rem 1rem 2rem!important;}
@@ -180,4 +180,9 @@ def live_lab(assistant, config):
             with st.container(border=True, key='live-shopper'):
                 assistant()
         with right:
-            notebook_views(config)
+            record = st.session_state.get('last_result')
+            if comparisons and (not record or record.get('catalog_comparison')):
+                from .compare_view import comparison_notebooks
+                comparison_notebooks(config, record)
+            else:
+                notebook_views(config)
