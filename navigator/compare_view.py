@@ -4,6 +4,7 @@ import sqlite3
 import streamlit as st
 from .catalog_comparisons import run_select
 from .notebook_view import cell
+from .comparison_response import visible_output
 
 
 def table_rows(result):
@@ -25,17 +26,23 @@ def comparison_notebooks(config, record):
             st.write(record["resolved_request"])
             st.caption(f"Catalog {record['dataset_version']} · {record['latency_ms']/1000:.2f}s · {record['model_id']}")
             if record.get("sql"):
-                st.caption("Budget comparison query" if record.get("budget_comparison") else "Model-generated catalog query")
+                st.caption("Budget comparison query" if record.get("budget_comparison") else "Category count and product evidence query" if record.get("route") == "catalog_category_counts" else "Model-generated catalog query")
                 st.code(record["sql"], language="sql", wrap_lines=True)
                 st.caption("Bound values in query order")
                 st.code(json.dumps(record["parameters"]), language="json")
                 if record.get("budget_comparison"):
                     st.json(record["budget_comparison"], expanded=True)
-                rows = table_rows(record["sql_result"])
+                rows = table_rows(visible_output(record["sql_result"]))
                 if rows:
                     st.dataframe(rows, hide_index=True)
                 else:
                     st.write("The query returned zero rows.")
+                if record.get("summary_source"):
+                    st.caption("Shopper summary: " + record["summary_source"])
+                    if record.get("example_product_ids"):
+                        st.caption("Product cards: " + ", ".join(record["example_product_ids"]))
+                    if record.get("comparison_guide_ids"):
+                        st.caption("Guide sources: " + ", ".join(record["comparison_guide_ids"]))
             elif record.get("query_error"):
                 st.write(record["query_error"])
             st.download_button("Download comparison record", json.dumps(record, indent=2),

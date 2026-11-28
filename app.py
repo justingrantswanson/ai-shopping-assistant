@@ -180,33 +180,39 @@ def show_result(record, *, latest=False):
         elif record['answer']:
             notice = f"I don't have {record['missing_catalog_category']} in this catalog. " if record.get('missing_catalog_category') else ''
             st.markdown(notice + shopper_answer(record['answer']['answer'], record['articles'], record['products']))
-            cited = set(record['answer']['citation_ids'])
-            grouped = {}
-            for article in record['articles']:
-                if article['article_id'] in cited:
-                    grouped.setdefault(article['article_id'], []).append(article)
-            if grouped:
-                with st.container(key='source-citations-'+record['run_id'], gap=None):
-                    for aid, excerpts in grouped.items():
-                        with st.container(key='citation-row-'+record['run_id']+aid, gap=None):
-                            title = re.sub(r'([\\`*_{}\[\]()<>#!|])', r'\\\1', excerpts[0]['title'])
-                            if st.button('Read the guide: *'+title+'*', key='citation-'+record['run_id']+aid,
-                                         type='tertiary', help='Read '+excerpts[0]['title']):
-                                article_details(excerpts[0], excerpts)
         else:
             if record.get('missing_catalog_category'):
                 st.write(f"I don't have {record['missing_catalog_category']} in this catalog.")
             st.write(result_overview(record['articles'], record['products'], record['mode']))
             if record['products'] and record['answer_status'] not in {'disabled','generated'}:
                 st.caption('The written answer is temporarily unavailable. You can still explore the checked matches.')
-    if record.get('sql_result') and not record.get('budget_comparison'):
+        cited = set(record.get('comparison_guide_ids', (record.get('answer') or {}).get('citation_ids', [])))
+        grouped = {}
+        for article in record['articles']:
+            if article['article_id'] in cited:
+                grouped.setdefault(article['article_id'], []).append(article)
+        if grouped:
+            with st.container(key='source-citations-'+record['run_id'], gap=None):
+                for aid, excerpts in grouped.items():
+                    with st.container(key='citation-row-'+record['run_id']+aid, gap=None):
+                        title = re.sub(r'([\\`*_{}\[\]()<>#!|])', r'\\\1', excerpts[0]['title'])
+                        if st.button('Read the guide: *'+title+'*', key='citation-'+record['run_id']+aid,
+                                     type='tertiary', help='Read '+excerpts[0]['title']):
+                            article_details(excerpts[0], excerpts)
+    if record.get('sql_result') and st.query_params.get("view") != "compare-notebooks":
+        from navigator.comparison_response import visible_output
         from navigator.compare_view import table_rows
-        rows = table_rows(record['sql_result'])
-        if len(rows) > 1 or len(record['sql_result']['columns']) > 5:
-            st.dataframe(rows, hide_index=True)
+        with st.expander("See the calculation"):
+            rows = table_rows(visible_output(record['sql_result']))
+            if rows:
+                st.dataframe(rows, hide_index=True)
+            else:
+                st.write("No matching rows.")
     if record['products']:
         if record.get('budget_comparison'):
             st.subheader('Newly available' if record['budget_comparison']['added'] else 'Outside the new budget')
+        elif record.get('catalog_comparison'):
+            st.subheader('Matching pieces to explore')
         else:
             st.subheader('Pieces to pair with it' if record.get('fulfillment',{}).get('product_kind')=='companions' else 'Pieces to explore')
         with st.container(key='product-tray-'+record['run_id'], horizontal=True, wrap=False, gap='medium'):
@@ -249,7 +255,8 @@ def execute_request(query, action=None):
             if COMPARE and enabled and not action and query not in STARTERS:
                 from navigator.catalog_comparisons import CatalogModel, compare_request
                 record = compare_request(query, previous, history, st.session_state.get('turns', []),
-                                         CONFIG, CatalogModel(CONFIG), pipeline.retrieval.version, mode)
+                                         CONFIG, CatalogModel(CONFIG), pipeline.retrieval.version, mode,
+                                         retrieval=pipeline.retrieval, method=st.session_state.get('retrieval_method', 'basic'))
             if record is None:
                 record = pipeline.run(query, method=st.session_state.get('retrieval_method','basic'),
                     mode=mode, previous_filters=previous,
