@@ -39,6 +39,8 @@ def comparison_notebooks(config, record):
                     st.write("The query returned zero rows.")
                 if record.get("summary_source"):
                     st.caption("Shopper summary: " + record["summary_source"])
+                    if record.get("summary_error"):
+                        st.caption("Explanation unavailable: " + record.get("summary_validation", record["summary_error"]))
                     if record.get("example_product_ids"):
                         st.caption("Product cards: " + ", ".join(record["example_product_ids"]))
                     if record.get("comparison_guide_ids"):

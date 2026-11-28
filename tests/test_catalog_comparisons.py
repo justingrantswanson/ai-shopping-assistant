@@ -164,7 +164,7 @@ def test_count_question_combines_verified_totals_cards_guides_and_summary(config
         def usage(self): return {}
     record = compare_request(query, {}, [], [], config, Model(), "demo", retrieval=Retrieval(), method="window")
     assert record["status"] == "completed" and record["summary_source"] == "OpenAI"
-    assert "difference of 2" in record["response_message"] and "waistband" in record["response_message"]
+    assert "2 more styles" in record["response_message"] and "waistband" in record["response_message"]
     assert [p["category"] for p in record["products"]] == ["shirts","trousers","shirts","trousers"]
     assert products_satisfy_filters(record["products"], filters)
     evidence_ids = {pid for _, _, ids in record["sql_result"]["rows"] for pid in ids.split(",")}

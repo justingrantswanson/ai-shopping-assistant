@@ -130,10 +130,9 @@ class OpenAIModel:
         self.client = client
         self.calls = []
 
-    def _json(self, instruction: str, payload: dict, schema):
+    def _json(self, instruction: str, payload: dict, schema, *, allowed_ids=None):
         if self.client is None:
             self.client = make_client(self.config)
-        allowed_ids = None
         if schema is Answer:
             allowed_ids = {
                 "citation_ids":[a["article_id"] for a in payload["articles"]],

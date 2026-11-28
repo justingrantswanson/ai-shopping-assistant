@@ -38,9 +38,9 @@ class CatalogModel(OpenAIModel):
     def catalog_plan(self, instruction, payload):
         return self._json(instruction, payload, CatalogPlan)
 
-
     def comparison_reply(self, instruction, payload):
-        return self._json(instruction, payload, ComparisonReply)
+        return self._json(instruction, payload, ComparisonReply,
+                          allowed_ids={"guide_ids": [a["article_id"] for a in payload["guide_candidates"]]})
 
 
 PLAN_INSTRUCTION = """Route this shopping question. 'shop' uses the existing product and guide assistant for product discovery, styling and care. 'query' answers factual catalog analytics, grouping, ranks, average prices, counts, comparing categories, and requests for other items or lower-priced alternatives to shown items. 'budgets' compares two price ceilings for one category/size/stock selection, including 'if I spend $15 more, what else can I get?'. Use query for more complex scopes. 'clarify' asks a concise question if required context is missing. 'unavailable' briefly states the limitation for requests requiring real retail, sales, order, margin, returns, ratings, temporal or missing data. A size/price inventory question is supported.
