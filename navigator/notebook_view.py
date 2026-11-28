@@ -136,10 +136,14 @@ def live_lab(assistant, config):
     .stMainBlockContainer{max-width:1280px;padding:1rem 1rem 2rem!important;}
     [data-testid="stHeader"]{display:none;}
     .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]{gap:1.4rem;}
-    .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child{position:sticky;top:1rem;align-self:flex-start;}
+    @media(min-width:801px){
+      .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child{position:sticky;top:1rem;align-self:flex-start;}
+    }
     /* Decorative device shell around the shopper only; notebook panels stay outside. */
     [data-testid="stLayoutWrapper"]:has(> .st-key-live-shopper){
         position:relative;box-sizing:border-box;width:100%;max-width:420px;margin:0 auto;
+        /* Size the device from its column width, including when the notebooks stack below it. */
+        flex:0 0 auto;min-height:0;aspect-ratio:1 / 2;
         border:7px solid #252a34;border-radius:42px;padding:24px 5px 15px;background:#fff;
         box-shadow:0 0 0 1px #596170,0 12px 28px rgba(28,36,52,.12);}
     [data-testid="stLayoutWrapper"]:has(> .st-key-live-shopper)::before{
@@ -148,7 +152,7 @@ def live_lab(assistant, config):
     [data-testid="stLayoutWrapper"]:has(> .st-key-live-shopper)::after{
         content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);
         width:88px;height:4px;border-radius:99px;background:#252a34;pointer-events:none;}
-    .st-key-live-shopper{background:#fff;border:0!important;border-radius:27px;}
+    .st-key-live-shopper{height:100%;min-height:0;overflow-y:auto;background:#fff;border:0!important;border-radius:27px;}
     .st-key-live-shopper > [data-testid="stLayoutWrapper"]:has(> .st-key-shopper-header){position:sticky;top:0;z-index:20;background:#fff;min-height:68px;}
     .st-key-live-shopper .st-key-shopper-header{position:sticky!important;top:0;left:auto;right:auto;
         width:100%;padding:.5rem 0!important;min-height:68px;z-index:10;}
@@ -173,7 +177,7 @@ def live_lab(assistant, config):
     with st.container(key='live-layout'):
         left, right = st.columns([.4, .6], gap='large')
         with left:
-            with st.container(border=True, height=850, key='live-shopper'):
+            with st.container(border=True, key='live-shopper'):
                 assistant()
         with right:
             notebook_views(config)
