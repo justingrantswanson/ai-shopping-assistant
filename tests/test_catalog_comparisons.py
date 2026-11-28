@@ -241,3 +241,13 @@ def test_embedded_chat_shows_cards_and_guide_while_rows_stay_in_notebook(config,
     assert any("Read the guide" in b.label for b in app.button)
     assert len(app.dataframe) == 1
     assert any("Replayed successfully" in s.value for s in app.success)
+
+
+def test_narration_accepts_grounded_currency_and_guide_citations():
+    from navigator.comparison_response import render_reply
+    refs = {"v1_1":"$60.50"}
+    assert "$60.50" in render_reply("The average is $60.50.", refs, scalar="v1_1")
+    with pytest.raises(ValueError):
+        render_reply("The average is $6.50.", refs, scalar="v1_1")
+    actual = render_reply("Check the waistband [A03].", {}, lead="There are 4 trousers.", guide_ids=["A03"])
+    assert actual == "There are 4 trousers. Check the waistband."
