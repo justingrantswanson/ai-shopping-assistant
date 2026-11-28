@@ -2,7 +2,7 @@ import sqlite3
 from types import SimpleNamespace
 import pytest
 from navigator.catalog import build_catalog
-from navigator.catalog_comparisons import CatalogPlan, budget_result, compare_request, run_select
+from navigator.catalog_comparisons import CatalogPlan, budget_result, compare_request, run_select, summarize_table
 from navigator.config import ROOT
 from navigator.schema import Filters
 
@@ -112,3 +112,11 @@ def test_compare_notebooks_render_and_replay(monkeypatch, config):
     assert any("Replayed successfully" in widget.value for widget in app.success)
     app.button(key="reset-chat").click().run()
     assert not app.exception and "last_result" not in app.session_state
+
+
+def test_plain_language_comparisons():
+    counts = {"columns":["category","products"],"rows":[["shirts",6],["trousers",4]]}
+    assert "6 shirts, 4 trousers" in summarize_table(counts,"Which has more?")
+    shares = {"columns":["category","percent","qualifying_products","total_products"],
+              "rows":[["tops",100.0,10,10],["shirts",70.0,7,10]]}
+    assert summarize_table(shares,"Highest share?") == "Tops: 100% (10 of 10 styles)."

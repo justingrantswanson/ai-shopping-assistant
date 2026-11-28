@@ -135,10 +135,25 @@ def budget_result(config, plan, previous):
               "first_count":len(before), "second_count":len(after), "added":sorted(added), "removed":sorted(removed)}
     return BUDGET_SQL, params, evidence, summary, products, counts, filters.model_copy(update={"max_price": new/100})
 
-def summarize_table(output):
+def summarize_table(output, question):
     rows, columns = output["rows"], output["columns"]
     if not rows:
         return "No catalog records matched those conditions."
+    if columns == ["category", "products"] and len(rows) <= 6:
+        counts = [f"{count} {category}" for category, count in rows]
+        return "Available choices: " + ", ".join(counts) + "."
+    rank_words = ("highest", "largest", "greatest", "biggest")
+    if "category" in columns and "percent" in columns and any(word in question.lower() for word in rank_words):
+        values = [dict(zip(columns, row)) for row in rows]
+        measured = [row for row in values if isinstance(row["percent"], (int, float))]
+        if measured:
+            best = max(row["percent"] for row in measured)
+            winners = [row for row in measured if row["percent"] == best]
+            names = ", ".join(row["category"].title() for row in winners)
+            first = winners[0]
+            if len(winners) == 1 and "qualifying_products" in first and "total_products" in first:
+                return f"{names}: {best:g}% ({first['qualifying_products']} of {first['total_products']} styles)."
+            return f"Highest share: {names} at {best:g}%."
     def field(label, value):
         pretty = label.replace("_", " ")
         if value is None:
@@ -149,7 +164,7 @@ def summarize_table(output):
             if "percent" in label:
                 return f"{pretty}: {value:g}%"
         return f"{pretty}: {value}"
-    if len(rows) <= 6 and len(columns) <= 5:
+    if len(rows) == 1 and len(columns) <= 5:
         return "\n".join(" · ".join(field(key, val) for key, val in zip(columns, row)) for row in rows)
     return f"The catalog returned {len(rows)} rows. See the results below."
 
@@ -176,7 +191,7 @@ def compare_request(query, previous, history, turns, config, model, version, mod
                 else:
                     sql, params, filters = plan.sql, plan.parameters, plan.filters
                     result = run_select(config.database, sql, params)
-                    message = summarize_table(result)
+                    message = summarize_table(result, query)
                 record.update(sql=sql, parameters=params, sql_result=result, response_message=message,
                               filters=filters.model_dump(), status="completed")
             except (ValueError, sqlite3.Error) as exc:

@@ -174,11 +174,6 @@ def article_details(article, excerpts):
 
 
 def show_result(record, *, latest=False):
-    if record.get('sql_result') and not record.get('budget_comparison'):
-        from navigator.compare_view import table_rows
-        rows = table_rows(record['sql_result'])
-        if len(rows) > 6 or len(record['sql_result']['columns']) > 5:
-            st.dataframe(rows, hide_index=True)
     with st.container(key='answer-copy-'+record['run_id'], gap='small'):
         if record.get('response_message'):
             st.write(record['response_message'])
@@ -204,6 +199,11 @@ def show_result(record, *, latest=False):
             st.write(result_overview(record['articles'], record['products'], record['mode']))
             if record['products'] and record['answer_status'] not in {'disabled','generated'}:
                 st.caption('The written answer is temporarily unavailable. You can still explore the checked matches.')
+    if record.get('sql_result') and not record.get('budget_comparison'):
+        from navigator.compare_view import table_rows
+        rows = table_rows(record['sql_result'])
+        if len(rows) > 1 or len(record['sql_result']['columns']) > 5:
+            st.dataframe(rows, hide_index=True)
     if record['products']:
         if record.get('budget_comparison'):
             st.subheader('Newly available' if record['budget_comparison']['added'] else 'Outside the new budget')
