@@ -99,6 +99,9 @@ def test_compare_notebooks_render_and_replay(monkeypatch, config):
     app.query_params["view"] = "compare-notebooks"
     app.run()
     assert not app.exception and app.button(key="starter-0").label.startswith("I wear medium")
+    assert any('record["sql_result"]["rows"]' in cell.value for cell in app.code)
+    assert any('replayed == record["sql_result"]' in cell.value for cell in app.code)
+    assert not app.success and "last_result" not in app.session_state
     sql = "SELECT COUNT(*) AS styles FROM styles"
     result = run_select(config.database, sql, [])
     record = {"run_id":"demo", "created_at":"demo", "query":"Count all styles", "resolved_request":"Count all styles",
@@ -120,3 +123,20 @@ def test_plain_language_comparisons():
     shares = {"columns":["category","percent","qualifying_products","total_products"],
               "rows":[["tops",100.0,10,10],["shirts",70.0,7,10]]}
     assert summarize_table(shares,"Highest share?") == "Tops: 100% (10 of 10 styles)."
+
+
+def test_compare_view_switches_to_discovery_notebooks_and_back(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    import json
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    app = AppTest.from_file(str(ROOT / "app.py"))
+    app.query_params["view"] = "compare-notebooks"
+    record = json.loads((ROOT / "results/portfolio/acceptance.json").read_text())["records"][0]
+    app.session_state["last_result"] = record
+    app.session_state["turns"] = [record]
+    app.run()
+    assert not app.exception and app.button(key="evaluate-response").disabled
+    assert any("candidate_rows(record)" in code.value for code in app.code)
+    app.button(key="reset-chat").click().run()
+    assert any('replayed == record["sql_result"]' in code.value for code in app.code)
+    assert not app.success

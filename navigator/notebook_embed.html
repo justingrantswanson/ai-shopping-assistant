@@ -1,0 +1,67 @@
+<style>
+[data-testid="stElementContainer"]:has(.shopper-height-bridge) { display: none; }
+</style>
+<span hidden class="shopper-height-bridge"></span>
+<script>
+(() => {
+  if (window.parent === window) return;
+  const view = "__NOTEBOOK_VIEW__";
+  const key = "__shoppingNotebookResize";
+  if (window[key]) window[key]();
+
+  const hosts = new Set(["https://jgrantswanson.com", "https://www.jgrantswanson.com",
+    "https://pocket-portfolio-preview.lovable.app",
+    "https://id-preview--b1f153e7-9003-4614-9081-68793089685f.lovable.app"]);
+  const origins = window.location.ancestorOrigins;
+  let target = window;
+  const recipients = [];
+  for (let level = 0; level < 5 && target !== target.parent; level++) {
+    target = target.parent;
+    if (origins && origins.length > level) {
+      if (hosts.has(origins[level])) recipients.push([target, origins[level]]);
+    } else {
+      for (const host of hosts) recipients.push([target, host]);
+    }
+  }
+  if (!recipients.length) return;
+
+  let layout, lastHeight, frame;
+  function measure() {
+    frame = 0;
+    if (!layout || !layout.isConnected) return;
+    // Measure the two content columns, not the iframe viewport or a sticky child's scroll offset.
+    const rect = layout.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const block = layout.closest(".stMainBlockContainer");
+    const padding = block ? getComputedStyle(block) : null;
+    const trim = padding ? parseFloat(padding.paddingTop) + parseFloat(padding.paddingBottom) : 32;
+    const height = Math.ceil(rect.height + trim + 40);
+    if (height === lastHeight) return;
+    lastHeight = height;
+    for (const [owner, origin] of recipients) owner.postMessage({type:"shopper-notebook-height", view, height}, origin);
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(measure);
+  }
+  const resize = new ResizeObserver(schedule);
+  function bind() {
+    const root = document.querySelector(".st-key-live-layout");
+    const next = root?.querySelector('[data-testid="stHorizontalBlock"]') || root;
+    if (next === layout) return;
+    resize.disconnect();
+    layout = next;
+    if (layout) resize.observe(layout);
+    schedule();
+  }
+  const changes = new MutationObserver(bind);
+  changes.observe(document.body, {childList:true, subtree:true});
+  bind();
+  window.addEventListener("resize", schedule);
+  // Retry the first measurement if portfolio hydration registers the listener late.
+  const retries = [500, 2000, 5000].map(ms => setTimeout(() => {lastHeight = null; schedule();}, ms));
+  window[key] = () => {
+    changes.disconnect(); resize.disconnect(); cancelAnimationFrame(frame);
+    retries.forEach(clearTimeout); window.removeEventListener("resize", schedule);
+  };
+})();
+</script>

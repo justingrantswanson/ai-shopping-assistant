@@ -1,6 +1,7 @@
 """Streamlit presentation of shared, executable notebook cells."""
 import json
 import os
+from pathlib import Path
 import streamlit as st
 from .live_notebooks import (METRICS, request_summary, candidate_rows, response_summary,
                              check_response, evaluate_once, previous_evaluation)
@@ -186,3 +187,7 @@ def live_lab(assistant, config, *, comparisons=False):
                 comparison_notebooks(config, record)
             else:
                 notebook_views(config)
+    # Trusted, static client code. No question, SQL or result enters this script.
+    view = "compare-notebooks" if comparisons else "live-notebooks"
+    bridge = Path(__file__).with_name("notebook_embed.html").read_text(encoding="utf-8")
+    st.html(bridge.replace("__NOTEBOOK_VIEW__", view), unsafe_allow_javascript=True)
