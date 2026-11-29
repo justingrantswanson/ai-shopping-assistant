@@ -100,7 +100,8 @@ class AppointmentItem(HamperItem):
 
 class Appointment(Record):
     id: str = Field(pattern=r"^a_[a-zA-Z0-9_-]{1,64}$")
-    items: list[AppointmentItem] = Field(min_length=1, max_length=50)
+    items: list[AppointmentItem] = Field(default_factory=list, max_length=50)
+    services: list[Service] = Field(default_factory=list, max_length=4)
     pickup_date: date
     pickup_window: Literal["Morning (8–12)", "Afternoon (12–4)", "Evening (4–8)"]
     location: str = Field(min_length=1, max_length=160)
@@ -108,6 +109,14 @@ class Appointment(Record):
     status: Literal["scheduled_demo", "cancelled_demo", "completed_demo"] = "scheduled_demo"
     demo: Literal[True] = True
     created_at: str = Field(default_factory=now_iso, max_length=50)
+
+    @model_validator(mode="after")
+    def booking_contents(self):
+        if not self.items and not self.services:
+            raise ValueError("Choose a cleaning service or a saved garment for this pickup.")
+        if len(set(self.services)) != len(self.services):
+            raise ValueError("Choose each cleaning service once.")
+        return self
 
 
 class Wardrobe(Record):
@@ -117,6 +126,7 @@ class Wardrobe(Record):
     reminders: list[Reminder] = Field(default_factory=list, max_length=100)
     guides: list[UploadedGuide] = Field(default_factory=list, max_length=8)
     hamper: list[HamperItem] = Field(default_factory=list, max_length=50)
+    hamper_services: list[Service] = Field(default_factory=list, max_length=4)
     appointments: list[Appointment] = Field(default_factory=list, max_length=100)
     applied_actions: list[str] = Field(default_factory=list, max_length=200)
 
@@ -132,6 +142,8 @@ class Wardrobe(Record):
             raise ValueError("History and reminders must reference an existing garment.")
         if len({x.garment_id for x in self.hamper}) != len(self.hamper):
             raise ValueError("A garment can appear only once in the hamper.")
+        if len(set(self.hamper_services)) != len(self.hamper_services):
+            raise ValueError("Choose each cleaning service once.")
         if any(x.garment_id not in ids for x in self.hamper):
             raise ValueError("Hamper items must reference an existing garment.")
         if any(x.garment_id and x.garment_id not in ids for x in self.guides):
@@ -247,6 +259,9 @@ def apply_action(state, action, *, today=None):
         garment_by_id(new, args.get("garment_id"))
         new["hamper"] = [x for x in new["hamper"] if x["garment_id"] != args["garment_id"]]
         message = "Removed from hamper."
+    elif kind == "set_hamper_services":
+        new["hamper_services"] = args.get("services", [])
+        message = "Cleaning services updated. Garment records are optional."
     elif kind == "create_appointment":
         # All booking paths, including model proposals, validate the same deterministic contract.
         items = []
@@ -254,13 +269,14 @@ def apply_action(state, action, *, today=None):
             item = HamperItem.model_validate(item)
             g = garment_by_id(new, item.garment_id)
             items.append({**item.model_dump(), "garment_name": g["name"]})
-        appointment = Appointment(id=identifier("a"), items=items, pickup_date=args.get("pickup_date"),
+        appointment = Appointment(id=identifier("a"), items=items, services=args.get("services", []), pickup_date=args.get("pickup_date"),
             pickup_window=args.get("pickup_window"), location=str(args.get("location", "")).strip(), notes=args.get("notes", ""))
         if appointment.pickup_date < today:
             raise ValueError("Choose today or a future pickup date.")
         new["appointments"].append(appointment.model_dump(mode="json"))
         booked = {x.garment_id for x in appointment.items}
         new["hamper"] = [x for x in new["hamper"] if x["garment_id"] not in booked]
+        new["hamper_services"] = [s for s in new["hamper_services"] if s not in appointment.services]
         message = "Demo pickup saved. No provider was contacted and no payment was made."
     elif kind in {"cancel_appointment", "complete_demo_appointment"}:
         appointment = next((a for a in new["appointments"] if a["id"] == args.get("appointment_id")), None)
@@ -298,7 +314,7 @@ def apply_action(state, action, *, today=None):
         new["guides"] = [x for x in new["guides"] if x.get("garment_id") != g["id"]]
         for appointment in new["appointments"]:
             appointment["items"] = [x for x in appointment["items"] if x["garment_id"] != g["id"]]
-        new["appointments"] = [x for x in new["appointments"] if x["items"]]
+        new["appointments"] = [x for x in new["appointments"] if x["items"] or x["services"]]
         message = "Garment and its local history, reminders and demo-order items removed."
     else:
         raise ValueError("That action is not supported.")

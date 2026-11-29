@@ -95,14 +95,15 @@ TOOLS = [
     tool("prepare_hamper", "Propose adding one existing garment to the hamper. This does not book a pickup. Use review when the cleaning service is uncertain. Nothing changes until confirmation.",
          {"garment_id": {"type": "string"}, "service": {"type": "string", "enum": ["review", "wash_fold", "dry_clean", "wash_press"]}},
          ["garment_id", "service"]),
-    tool("prepare_pickup", "Prepare a DEMO pickup only after the user supplies garment selection, date, preferred window and location. No provider connection, availability guarantee or payment. Ask for missing fields. The user reviews and confirms; nothing is booked by this call.",
+    tool("prepare_pickup", "Prepare a DEMO pickup after the user supplies cleaning services OR saved garments, date, preferred window and location. Garment records are optional. For standard service-only booking, items is empty and services contains the requested services. Use services for unlisted clothes; listed items retain their own service. No provider connection, availability guarantee or payment. Ask for missing fields. The user reviews and confirms; nothing is booked by this call.",
          {"items": {"type": "array", "items": {"type": "object", "properties": {
              "garment_id": {"type": "string"}, "service": {"type": "string", "enum": ["review", "wash_fold", "dry_clean", "wash_press"]}},
              "required": ["garment_id", "service"], "additionalProperties": False}},
+          "services": {"type": "array", "items": {"type": "string", "enum": ["review", "wash_fold", "dry_clean", "wash_press"]}},
           "pickup_date": {"type": "string", "description": "ISO YYYY-MM-DD"},
           "pickup_window": {"type": "string", "enum": ["Morning (8–12)", "Afternoon (12–4)", "Evening (4–8)"]},
           "location": {"type": "string"}, "notes": {"type": "string"}},
-         ["items", "pickup_date", "pickup_window", "location", "notes"]),
+         ["items", "services", "pickup_date", "pickup_window", "location", "notes"]),
 ]
 
 
@@ -130,6 +131,7 @@ class CradleAgent:
                   "Wear tracking is retired. Discuss care entries, last recorded cleaning, and days since that cleaning only. Do not infer cleaning from appointments or elapsed time. Missing values stay unknown. "
                   "There is no live cleaning partner, live support agent, shopping/checkout, automatic notification service or external assistant connector. The app has a hamper and DEMO appointments only. For human help, explain that support is not connected; do not fabricate a transfer. "
                   "Reminders are saved checks and can be exported to a calendar; calendar settings control alerts. "
+                  "Standard pickup booking does not require a wardrobe, photos or garment logging. Use prepare_pickup with services and empty items when clothes are unlisted. Do not fabricate garment records or require users to catalog clothes to book. "
                   "When an action is requested, prepare_action, prepare_hamper or prepare_pickup creates a proposal only. Say 'Review and confirm below', never 'saved/scheduled/booked'. "
                   "Use no more than one action proposal per answer. Never autonomously book services. For booking explain that available windows are preferences in a demo, not verified provider availability. A service marked review needs a cleaner to confirm suitability. "
                   "For care advice call retrieve_care_guides. Cite returned source IDs in square brackets. "
@@ -196,6 +198,7 @@ class CradleAgent:
                         "history": [e for e in state["events"] if e["kind"] != "wear" and (not gid or e["garment_id"] == gid)][-60:],
                         "reminders": [r for r in state["reminders"] if not gid or r["garment_id"] == gid],
                         "hamper": state.get("hamper", []),
+                        "hamper_services": state.get("hamper_services", []),
                         "appointments": [a for a in state.get("appointments", []) if not gid or any(i["garment_id"] == gid for i in a["items"])],
                         "metrics": {**snapshot(state, gid), "rows": [{k:v for k,v in r.items() if k not in {"recorded_wears", "cost_per_recorded_wear_cents", "days_owned"}} for r in snapshot(state, gid)["rows"]]}}
             if name == "retrieve_care_guides":

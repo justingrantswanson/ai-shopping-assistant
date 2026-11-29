@@ -286,6 +286,7 @@ def test_limits_on_uploaded_guides(state):
 # Wardrobe / hamper / demo pickup contracts, added November 29.
 def pickup_args(**overrides):
     return {"items": [{"garment_id": "g_shirt", "service": "wash_fold"}],
+            "services": [],
             "pickup_date": "2099-01-02", "pickup_window": "Evening (4–8)",
             "location": "Demo home", "notes": "", **overrides}
 
@@ -404,3 +405,59 @@ def test_garment_uploaded_guide_is_scoped(state):
     agent = CradleAgent(Spy())
     assert agent._execute("retrieve_care_guides", {"query": "care", "garment_id": "g_knit"}, state, [])["sources"] == []
     assert len(agent._execute("retrieve_care_guides", {"query": "care", "garment_id": "g_shirt"}, state, [])["sources"]) == 1
+
+
+def test_standard_booking_requires_no_garments_and_roundtrips():
+    empty = validate_wardrobe({})
+    selected, _ = apply_action(empty, action("set_hamper_services", services=["wash_fold", "dry_clean"]))
+    request = {"id": "standard_pickup", "kind": "create_appointment",
+               "arguments": pickup_args(items=[], services=["wash_fold", "dry_clean"])}
+    booked, _ = apply_action(selected, request)
+    assert booked["garments"] == booked["events"] == booked["hamper"] == []
+    assert booked["hamper_services"] == []
+    assert booked["appointments"][0]["services"] == ["wash_fold", "dry_clean"]
+    assert booked["appointments"][0]["items"] == []
+    assert validate_wardrobe(json.loads(json.dumps(booked))) == booked
+    assert apply_action(booked, request)[0] == booked
+
+
+@pytest.mark.parametrize("services", [["bleach"], ["dry_clean", "dry_clean"], "wash_fold", None])
+def test_invalid_standard_services_leave_state_unchanged(state, services):
+    before = copy.deepcopy(state)
+    with pytest.raises(ValueError):
+        apply_action(state, action("set_hamper_services", services=services))
+    with pytest.raises(ValueError):
+        apply_action(state, action("create_appointment", **pickup_args(items=[], services=services)))
+    assert state == before
+
+
+def test_standard_booking_preserves_unbooked_cart_and_cleaning_history(state):
+    state["hamper"] = [{"garment_id": "g_shirt", "service": "wash_fold"}]
+    state["hamper_services"] = ["dry_clean", "wash_press"]
+    booked, _ = apply_action(state, action("create_appointment", **pickup_args(items=[], services=["dry_clean"])))
+    assert booked["hamper"] == state["hamper"]
+    assert booked["hamper_services"] == ["wash_press"]
+    returned, _ = apply_action(booked, {"id": "standard_return", "kind": "complete_demo_appointment",
+                                      "arguments": {"appointment_id": booked["appointments"][0]["id"]}})
+    assert returned["events"] == state["events"]
+    deleted, _ = apply_action(returned, {"id": "standard_delete", "kind": "delete_garment", "arguments": {"garment_id": "g_shirt"}})
+    assert len(deleted["appointments"]) == 1
+
+
+def test_standard_booking_agent_proposal_needs_no_wardrobe():
+    empty, proposals = validate_wardrobe({}), []
+    before = copy.deepcopy(empty)
+    result = CradleAgent(ReferenceRetriever())._execute("prepare_pickup", pickup_args(items=[], services=["wash_fold"]), empty, proposals)
+    assert "Awaiting" in result["status"] and len(proposals) == 1
+    assert proposals[0]["arguments"]["items"] == []
+    assert proposals[0]["arguments"]["services"] == ["wash_fold"]
+    assert empty == before
+
+
+def test_existing_v2_booking_import_defaults_service_fields(state):
+    booked, _ = apply_action(state, action("create_appointment", **pickup_args()))
+    booked.pop("hamper_services")
+    booked["appointments"][0].pop("services")
+    imported = validate_wardrobe(booked)
+    assert imported["hamper_services"] == imported["appointments"][0]["services"] == []
+    assert imported["appointments"][0]["items"][0]["garment_id"] == "g_shirt"
