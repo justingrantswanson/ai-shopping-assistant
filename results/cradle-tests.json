@@ -1,0 +1,219 @@
+{
+  "recorded_at": "2026-11-29T21:49:57.089045+00:00",
+  "method": "pytest; actual SDK calls mocked at HTTP transport; no live model calls",
+  "command": "python -m pytest tests -q -m 'not integration' --junitxml=cradle-all-tests.xml",
+  "scope": "Cradle contract cases",
+  "source_sha256": {
+    "app.py": "99c8521c3bbea6bb9b6f51c2f286dbad97ac7fcab39b05a44fb34b223ca18055",
+    "cradle/__init__.py": "56519f9e5bdd0a838516ab2bdeaf2aefb5c78521fc0648a781bb8fe939383c35",
+    "cradle/agent.py": "376a38940fa0a63420ceb666f3eabdbf4a005175bd66291367dae1f0e3b8517f",
+    "cradle/domain.py": "c764ccba2a13258355554ecece92cb0f2e231bbcca01c869a96c7406f363e321",
+    "cradle/frontend/index.html": "dae16eca4bf4163787a8adbb8e6e9b2a93c93ea084251fa9218310bde04262e2",
+    "cradle/knowledge.py": "854d34ce5b79216cc85d038c29684275916ee045a1940c35275d2a100bce6882",
+    "cradle/view.py": "a217301e9f39797b18e6fa0a02b4c30e6a674aef9c242ca780e20670b61ea865",
+    "tests/test_cradle.py": "1942aff2e919d5080b57ac924b0d88694c55c94045b1236930b648b9ddf442f4"
+  },
+  "counts": {
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "test": "tests.test_cradle::test_metrics_have_independent_reference_values",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_no_logged_wears_does_not_divide_by_zero",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_missing_price_and_date_stay_unknown",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_metrics_filter_is_parameterized_and_unknown_id_rejected",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_actions_do_not_mutate_input_and_replays_are_idempotent",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_unknown_garment_never_changes_state[log_wear]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_unknown_garment_never_changes_state[log_care]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_unknown_garment_never_changes_state[update_condition]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_unknown_garment_never_changes_state[simulate_service]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_unknown_garment_never_changes_state[create_reminder]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_unknown_garment_never_changes_state[delete_garment]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_simulated_provider_does_not_inflate_actual_care_count",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_condition_change_has_a_dated_history_entry",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_missing_condition_is_rejected",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_future_wear_is_rejected",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_past_reminder_is_rejected",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_reminder_completion_and_calendar_export",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_calendar_escapes_newline_injection_and_folds_utf8",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_import_rejects_orphan_history",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_import_rejects_duplicate_ids",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_import_rejects_future_schema",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_export_roundtrip_preserves_records",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_delete_cascades_history_and_reminders",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_unknown_actions_are_rejected",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_prepare_action_validates_without_committing",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_one_proposal_per_turn",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_unknown_tool_and_unknown_garment_return_no_mutation",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_user_guide_is_labeled_and_label_is_preserved",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_valid_image_is_normalized",
+      "status": "passed",
+      "seconds": 0.183
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_images_are_rejected[data:image/svg+xml;base64,AAAA]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_images_are_rejected[not a photo]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_images_are_rejected[data:image/png;base64,broken!]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_images_are_rejected[value3]",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_image_extraction_uses_real_sdk_and_has_no_persistence",
+      "status": "passed",
+      "seconds": 0.007
+    },
+    {
+      "test": "tests.test_cradle::test_agent_tool_call_transcript_and_source_contract",
+      "status": "passed",
+      "seconds": 0.014
+    },
+    {
+      "test": "tests.test_cradle::test_source_text_cannot_execute_a_tool",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_lifespan_is_not_a_data_field",
+      "status": "passed",
+      "seconds": 0.001
+    },
+    {
+      "test": "tests.test_cradle::test_limits_on_uploaded_guides",
+      "status": "passed",
+      "seconds": 0.001
+    }
+  ],
+  "not_established": [
+    "Live model interpretation accuracy",
+    "Vision/label extraction accuracy",
+    "Care recommendation suitability",
+    "Production service reliability"
+  ]
+}
