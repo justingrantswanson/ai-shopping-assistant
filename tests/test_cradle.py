@@ -153,7 +153,7 @@ def test_import_rejects_duplicate_ids(state):
 
 
 def test_import_rejects_future_schema(state):
-    state["schema_version"] = 2
+    state["schema_version"] = 99
     with pytest.raises(ValueError):
         validate_wardrobe(state)
 
@@ -177,14 +177,14 @@ def test_prepare_action_validates_without_committing(state):
     agent = CradleAgent(ReferenceRetriever())
     proposals, old = [], fingerprint(state)
     result = agent._execute("prepare_action", {"kind": "create_reminder", "garment_id": "g_knit",
-        "date": "2099-01-01", "title": "Check cuffs", "note": "", "condition": None}, state, proposals)
+        "date": "2099-01-01", "title": "Check cuffs", "note": "", "condition": None, "care_type": "unspecified"}, state, proposals)
     assert len(proposals) == 1 and not state["reminders"]
     assert fingerprint(state) == old and "Awaiting" in result["status"]
 
 
 def test_one_proposal_per_turn(state):
     agent = CradleAgent(ReferenceRetriever())
-    args = {"kind": "log_wear", "garment_id": "g_knit", "date": TODAY.isoformat(), "title": "", "note": "", "condition": None}
+    args = {"kind": "log_care", "garment_id": "g_knit", "date": TODAY.isoformat(), "title": "", "note": "", "condition": None, "care_type": "unspecified"}
     proposals = []
     agent._execute("prepare_action", args, state, proposals)
     result = agent._execute("prepare_action", args, state, proposals)
@@ -269,7 +269,7 @@ def test_source_text_cannot_execute_a_tool(state):
     # The only executable actions are allowlisted calls, followed by explicit UI confirmation.
     agent = CradleAgent(ReferenceRetriever())
     proposals = []
-    result = agent._execute("prepare_action", {"kind": "delete_garment", "garment_id": "g_knit", "date": TODAY.isoformat(), "title": "", "note": "", "condition": None}, state, proposals)
+    result = agent._execute("prepare_action", {"kind": "delete_garment", "garment_id": "g_knit", "date": TODAY.isoformat(), "title": "", "note": "", "condition": None, "care_type": "unspecified"}, state, proposals)
     assert result == {"error": "Unsupported action."} and not proposals
 
 
@@ -281,3 +281,126 @@ def test_lifespan_is_not_a_data_field():
 def test_limits_on_uploaded_guides(state):
     with pytest.raises(ValueError):
         apply_action(state, action("save_guide", id="U_long", title="Guide", text="x"*18001))
+
+
+# Wardrobe / hamper / demo pickup contracts, added November 29.
+def pickup_args(**overrides):
+    return {"items": [{"garment_id": "g_shirt", "service": "wash_fold"}],
+            "pickup_date": "2099-01-02", "pickup_window": "Evening (4–8)",
+            "location": "Demo home", "notes": "", **overrides}
+
+
+def test_v1_import_migrates_without_inventing_cleaning_dates(state):
+    old = copy.deepcopy(state)
+    old["schema_version"] = 1
+    old.pop("hamper"); old.pop("appointments")
+    for e in old["events"]:
+        e.pop("care_type")
+    migrated = validate_wardrobe(old)
+    assert migrated["schema_version"] == 2 and migrated["hamper"] == []
+    assert len(migrated["events"]) == len(old["events"])
+    assert snapshot(migrated, "g_shirt")["rows"][0]["last_cleaned"] is None
+
+
+def test_cleaning_clock_has_independent_reference(state):
+    row = snapshot(state, "g_shirt", today=TODAY)["rows"][0]
+    assert row["last_cleaned"] == "2026-11-14" and row["days_since_cleaning"] == 15
+
+
+@pytest.mark.parametrize("care_type", ["repair", "spot_clean", "unspecified", "other"])
+def test_non_cleaning_care_does_not_reset_clock(state, care_type):
+    new, _ = apply_action(state, action("log_care", garment_id="g_shirt", date=TODAY.isoformat(), care_type=care_type))
+    row = snapshot(new, "g_shirt", today=TODAY)["rows"][0]
+    assert row["recorded_care_events"] == 2 and row["days_since_cleaning"] == 15
+
+
+def test_recorded_cleaning_updates_clock(state):
+    new, _ = apply_action(state, action("log_care", garment_id="g_shirt", date=TODAY.isoformat(), care_type="wash_fold"))
+    assert snapshot(new, "g_shirt", today=TODAY)["rows"][0]["days_since_cleaning"] == 0
+
+
+def test_hamper_deduplicates_and_preserves_service_choice(state):
+    new, _ = apply_action(state, action("add_to_hamper", garment_id="g_shirt", service="wash_fold"))
+    new, _ = apply_action(new, {"id": "hamper_again", "kind": "add_to_hamper", "arguments": {"garment_id": "g_shirt", "service": "review"}})
+    assert new["hamper"] == [{"garment_id": "g_shirt", "service": "review"}]
+    assert state["hamper"] == []
+
+
+@pytest.mark.parametrize("arguments", [{"garment_id": "g_missing", "service": "wash_fold"}, {"garment_id": "g_shirt", "service": "bleach_everything"}])
+def test_invalid_hamper_inputs_leave_state_unchanged(state, arguments):
+    before = fingerprint(state)
+    with pytest.raises(ValueError): apply_action(state, action("add_to_hamper", **arguments))
+    assert fingerprint(state) == before
+
+
+def test_pickup_is_demo_only_idempotent_and_clears_only_selected_hamper(state):
+    state["hamper"] = [{"garment_id": "g_shirt", "service": "wash_fold"}, {"garment_id": "g_knit", "service": "review"}]
+    a = action("create_appointment", **pickup_args())
+    new, _ = apply_action(state, a)
+    assert len(new["appointments"]) == 1 and new["appointments"][0]["demo"] is True
+    assert new["appointments"][0]["status"] == "scheduled_demo"
+    assert new["appointments"][0]["items"][0]["garment_name"] == "White cotton shirt"
+    assert new["hamper"] == [{"garment_id": "g_knit", "service": "review"}]
+    assert apply_action(new, a)[0] == new
+    assert new["events"] == state["events"]
+
+
+@pytest.mark.parametrize("overrides", [
+    {"items": []}, {"pickup_date": "2020-01-01"}, {"location": "   "},
+    {"pickup_window": "anytime"}, {"items": [{"garment_id": "g_no", "service": "review"}]},
+    {"items": [{"garment_id": "g_shirt", "service": "review"}]*2},
+    {"items": [{"garment_id": "g_shirt", "service": "invalid"}]},
+])
+def test_invalid_pickups_do_not_save_or_empty_hamper(state, overrides):
+    before = copy.deepcopy(state)
+    with pytest.raises(ValueError): apply_action(state, action("create_appointment", **pickup_args(**overrides)))
+    assert state == before
+
+
+def test_demo_return_and_cancellation_never_become_actual_cleaning(state):
+    new, _ = apply_action(state, action("create_appointment", **pickup_args()))
+    appointment_id = new["appointments"][0]["id"]
+    returned, _ = apply_action(new, {"id": "return_1", "kind": "complete_demo_appointment", "arguments": {"appointment_id": appointment_id}})
+    assert returned["appointments"][0]["status"] == "completed_demo"
+    assert returned["events"] == state["events"]
+    assert snapshot(returned, "g_shirt", today=TODAY)["rows"][0]["days_since_cleaning"] == 15
+    cancelled, _ = apply_action(new, {"id": "cancel_1", "kind": "cancel_appointment", "arguments": {"appointment_id": appointment_id}})
+    assert cancelled["appointments"][0]["status"] == "cancelled_demo"
+    with pytest.raises(ValueError): apply_action(cancelled, {"id": "return_2", "kind": "complete_demo_appointment", "arguments": {"appointment_id": appointment_id}})
+
+
+def test_booking_export_roundtrip_and_delete_cascade(state):
+    new, _ = apply_action(state, action("create_appointment", **pickup_args()))
+    assert validate_wardrobe(json.loads(json.dumps(new))) == new
+    deleted, _ = apply_action(new, {"id": "delete_2", "kind": "delete_garment", "arguments": {"garment_id": "g_shirt"}})
+    assert deleted["appointments"] == []
+
+
+def test_pickup_and_hamper_tools_only_propose(state):
+    agent = CradleAgent(ReferenceRetriever())
+    before = copy.deepcopy(state)
+    proposals = []
+    r = agent._execute("prepare_pickup", pickup_args(), state, proposals)
+    assert "Awaiting" in r["status"] and len(proposals) == 1 and state == before
+    assert proposals[0]["kind"] == "create_appointment"
+    assert proposals[0]["state_version"] == fingerprint(state)
+    assert "error" in agent._execute("prepare_hamper", {"garment_id": "g_knit", "service": "review"}, state, proposals)
+    proposals = []
+    r = agent._execute("prepare_hamper", {"garment_id": "g_knit", "service": "review"}, state, proposals)
+    assert "Awaiting" in r["status"] and state == before
+
+
+def test_agent_metrics_and_history_exclude_retired_wear_tracking(state):
+    result = CradleAgent(ReferenceRetriever())._execute("read_wardrobe", {"garment_id": None}, state, [])
+    assert not any(e["kind"] == "wear" for e in result["history"])
+    assert all("recorded_wears" not in r and "cost_per_recorded_wear_cents" not in r for r in result["metrics"]["rows"])
+    assert "appointments" in result and "hamper" in result
+
+
+def test_garment_uploaded_guide_is_scoped(state):
+    state["guides"] = [{"id": "U_private", "title": "Specific shirt", "text": "Only for this shirt", "garment_id": "g_shirt"}]
+    class Spy:
+        def retrieve(self, query, garment, uploaded): return {"sources": uploaded}
+    agent = CradleAgent(Spy())
+    assert agent._execute("retrieve_care_guides", {"query": "care", "garment_id": "g_knit"}, state, [])["sources"] == []
+    assert len(agent._execute("retrieve_care_guides", {"query": "care", "garment_id": "g_shirt"}, state, [])["sources"]) == 1

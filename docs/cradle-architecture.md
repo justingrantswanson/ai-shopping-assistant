@@ -4,25 +4,28 @@ Cradle extends the shopping assistants' inspectable Python application with imag
 
 ## Working experience
 
-1. Photograph or upload a garment or label, or enter its details manually.
-2. Review the model's visible observations, label transcription, and uncertainty. Confirm the label before using it as garment-specific guidance. A label photo can be attached to an existing garment.
-3. Ask a care question. The model can read the selected garment and history, retrieve care evidence, and prepare a requested action.
-4. Review a proposed reminder or history entry before committing it. Manual forms use the same validated mutation functions.
-5. Inspect condition photos and dated notes, recorded wears and care events, and optional cost per recorded wear. Download a calendar event or export the wardrobe to another device.
+1. Start in **Wardrobe**. The plus button adds a garment by camera, upload or manual entry. Review extracted facts and confirm the label before saving.
+2. Each garment has **Add to hamper**, **Care guide**, and **Ask Cradle**. Ask Cradle attaches that garment as conversation context; its visible Wardrobe selector otherwise defaults to All. The garment's edit menu holds label/photos, details, care entries, scoped care guides and reminders.
+3. **Hamper** collects distinct garments for the next pickup. Choose wash & fold, dry cleaning, wash & press, or let the cleaner advise for each item.
+4. **Appointments** collects a pickup date, preferred window and sample location. Review every item before **Confirm demo pickup**. This saves a local demo appointment, clears only its hamper items, and contacts no provider or payment service.
+5. **Book again** copies items, services, window, location and notes into an editable form; the date is blank and must be chosen again. Demo cancellation/return cannot add a real cleaning event.
+6. Keep care entries and the last explicitly recorded cleaning. Repairs, spot treatments, unspecified historical care and demo appointments do not reset that clock. Calendar reminders remain secondary under Appointments and garment details.
 
-The three starter garments and their histories are synthetic. Their clothing images are illustrations, not evidence that a vision model inspected those garments. The cleaning-provider action creates an explicitly simulated handoff. No service is booked or paid for.
+Ask Cradle is a distinct chat entry with action pills. It can retrieve care evidence and prepare care, hamper or demo-pickup proposals, each requiring explicit confirmation. Live human support is not connected; the care-expert option says so instead of fabricating a handoff.
+
+The starter garments and their histories are synthetic. Their images are illustrations. No real pickup, price, provider availability or payment is claimed.
 
 ## Components and responsibilities
 
 | Component | System | Responsibility |
 |---|---|---|
-| Interface | Streamlit custom component, HTML/CSS/JavaScript | Chat, camera/file upload, editable fields, wardrobe, timeline, care plan, trace panel |
+| Interface | Streamlit custom component, HTML/CSS/JavaScript | Chat, camera/file upload, editable fields, wardrobe, hamper, appointments, Ask Cradle, timeline, trace panel |
 | Image processing | Pillow; OpenAI Responses API | Validate actual image bytes, bound dimensions, normalize orientation, strip metadata before sending; structured visible observations and label transcription |
-| Typed records | Python / Pydantic | Validate garment, event, reminder and uploaded-guide schemas; enforce referential integrity and bounds |
+| Typed records | Python / Pydantic | Validate garment, typed care event, hamper, demo appointment, reminder and uploaded-guide schemas; enforce referential integrity and bounds |
 | Shared care retrieval | LlamaIndex; BAAI/bge-small-en-v1.5 | Sentence retrieval with two adjacent sentences of context, reused from the earlier assistants' pattern |
 | Uploaded-guide retrieval | Python lexical overlap | Search small user-supplied text/Markdown guides separately; identify these as unverified uploads; do not add private text to a shared persisted vector index |
 | Agent | OpenAI Responses API | At most four tool rounds plus a structured final response; allowlisted tools, strict argument schemas, source-ID checks |
-| Exact measures | Isolated in-memory SQLite + Python | Parameterized counts; recorded wears and care entries; time owned from supplied purchase date; price divided by recorded wears |
+| Exact measures | Isolated in-memory SQLite + Python | Parameterized care counts and last typed cleaning date; days since cleaning. Legacy wear/ownership fields remain import-compatible but are absent from the customer UI and agent metrics |
 | Actions | Python | Prepare on a copy; validate; require explicit confirmation; deduplicate repeated confirmation using action IDs |
 | Personal record storage | Browser IndexedDB | Save records and photos on this browser; JSON import/export enables manual portability |
 | Reminder delivery | Downloadable iCalendar file | All-day calendar event with alarm; delivery depends on the calendar's settings. No background notification service runs in Cradle |
@@ -34,7 +37,10 @@ The three starter garments and their histories are synthetic. Their clothing ima
 
 `retrieve_care_guides(query, garment_id)` explicitly includes the recorded label, plus retrieved guide evidence. Label provenance identifies synthetic examples, user-confirmed text, or an unconfirmed transcription. A material name alone never authorizes a washing method.
 
-`prepare_action(kind, garment_id, date, title, note, condition)` can propose a wear log, care log, condition update, or reminder. The proposal is validated against a copy of the state and tagged with its fingerprint. Confirmation rejects stale proposals. It cannot delete records, purchase supplies, book a cleaner, or send messages. The UI has a separate explicit delete flow.
+`prepare_action(kind, garment_id, date, title, note, condition, care_type)` proposes a care log, condition update or reminder. `prepare_hamper(garment_id, service)` proposes a hamper item. `prepare_pickup(items, pickup_date, pickup_window, location, notes)` proposes a demo appointment only after the required details are supplied. Each validates against a copy, carries a state fingerprint, and waits for confirmation; stale proposals are rejected. No tool books a real cleaner, charges a payment or sends a message.
+
+Uploaded guides can be scoped to one garment. Retrieval excludes another garment's attached guides. A version-1 browser/export record migrates to version 2 without fabricating cleaning types for historical care events. Existing photos, history and reminders are retained. Hamper and appointment references are validated and included in JSON portability.
+
 
 The API key is read only by the Python server from private host settings. Model calls use `store=false`. Requests and uploaded images still go to the model provider; this setting is not a claim of zero provider retention. The actual selected model ID appears in each trace. The same current private Streamlit host settings are used by the existing shopper application.
 
@@ -44,7 +50,7 @@ The API key is read only by the Python server from private host settings. Model 
 - The server receives the state needed for an interaction in a temporary Streamlit session. Photos are sent for analysis only after the visitor selects Analyze. Raw image data is omitted from trace exports; wardrobe exports include photos.
 - Care recommendations use supplied evidence. A citation validates its identity, not the truth or safety of every generated sentence. Human-reviewed image and care datasets and adversarial model runs remain necessary.
 - A reminder is a planned check, not a scientifically determined wash interval. No automatic cleaning is scheduled.
-- Days owned is calculated from a user-supplied purchase date. Recorded wear counts are incomplete unless the user logs all wears. Missing price/date values remain unknown. Sample provider events are excluded from actual cleaning counts.
+- Last cleaning requires a typed wash or dry-clean entry. Missing cleaning dates show Not recorded; elapsed days alone never establish that cleaning is due. Demo bookings, simulated returns and provider examples are excluded from actual cleaning counts.
 - The public prototype has per-request bounds but no durable global spend quota or production abuse protection. Production hosting needs identity, isolation, quotas and operational monitoring.
 
 ## Academic origin and independent extension

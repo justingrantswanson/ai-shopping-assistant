@@ -56,6 +56,7 @@ class Event(Record):
     garment_id: str = Field(max_length=70)
     kind: Literal["wear", "care", "condition", "service_demo"]
     occurred_on: date
+    care_type: Literal["unspecified", "wash_fold", "dry_clean", "wash_press", "hand_wash", "spot_clean", "repair", "other"] = "unspecified"
     note: str = Field(default="", max_length=1500)
     condition: Condition | None = None
     source: Literal["user", "synthetic_example", "simulated_provider"] = "user"
@@ -82,14 +83,41 @@ class UploadedGuide(Record):
     id: str = Field(pattern=r"^U_[a-zA-Z0-9_-]{1,64}$")
     title: str = Field(min_length=1, max_length=100)
     text: str = Field(min_length=1, max_length=18000)
+    garment_id: str | None = None
+
+
+Service = Literal["review", "wash_fold", "dry_clean", "wash_press"]
+
+
+class HamperItem(Record):
+    garment_id: str = Field(max_length=70)
+    service: Service = "review"
+
+
+class AppointmentItem(HamperItem):
+    garment_name: str = Field(min_length=1, max_length=100)
+
+
+class Appointment(Record):
+    id: str = Field(pattern=r"^a_[a-zA-Z0-9_-]{1,64}$")
+    items: list[AppointmentItem] = Field(min_length=1, max_length=50)
+    pickup_date: date
+    pickup_window: Literal["Morning (8–12)", "Afternoon (12–4)", "Evening (4–8)"]
+    location: str = Field(min_length=1, max_length=160)
+    notes: str = Field(default="", max_length=1000)
+    status: Literal["scheduled_demo", "cancelled_demo", "completed_demo"] = "scheduled_demo"
+    demo: Literal[True] = True
+    created_at: str = Field(default_factory=now_iso, max_length=50)
 
 
 class Wardrobe(Record):
-    schema_version: Literal[1] = 1
+    schema_version: Literal[2] = 2
     garments: list[Garment] = Field(default_factory=list, max_length=50)
     events: list[Event] = Field(default_factory=list, max_length=1000)
     reminders: list[Reminder] = Field(default_factory=list, max_length=100)
     guides: list[UploadedGuide] = Field(default_factory=list, max_length=8)
+    hamper: list[HamperItem] = Field(default_factory=list, max_length=50)
+    appointments: list[Appointment] = Field(default_factory=list, max_length=100)
     applied_actions: list[str] = Field(default_factory=list, max_length=200)
 
     @model_validator(mode="after")
@@ -97,15 +125,28 @@ class Wardrobe(Record):
         ids = {g.id for g in self.garments}
         if len(ids) != len(self.garments):
             raise ValueError("Garment IDs must be unique.")
-        for collection in (self.events, self.reminders, self.guides):
+        for collection in (self.events, self.reminders, self.guides, self.appointments):
             if len({x.id for x in collection}) != len(collection):
                 raise ValueError("Record IDs must be unique.")
         if any(x.garment_id not in ids for x in self.events + self.reminders):
             raise ValueError("History and reminders must reference an existing garment.")
+        if len({x.garment_id for x in self.hamper}) != len(self.hamper):
+            raise ValueError("A garment can appear only once in the hamper.")
+        if any(x.garment_id not in ids for x in self.hamper):
+            raise ValueError("Hamper items must reference an existing garment.")
+        if any(x.garment_id and x.garment_id not in ids for x in self.guides):
+            raise ValueError("A garment guide must reference an existing garment.")
+        for appointment in self.appointments:
+            item_ids = [x.garment_id for x in appointment.items]
+            if len(set(item_ids)) != len(item_ids) or any(gid not in ids for gid in item_ids):
+                raise ValueError("Appointment items must be unique existing garments.")
         return self
 
 
 def validate_wardrobe(value):
+    value = copy.deepcopy(value)
+    if isinstance(value, dict) and value.get("schema_version", 1) == 1:
+        value["schema_version"] = 2
     return Wardrobe.model_validate(value).model_dump(mode="json")
 
 
@@ -128,15 +169,18 @@ def snapshot(state, garment_id=None, *, today=None):
         garment_by_id(state, garment_id)
     with sqlite3.connect(":memory:") as db:
         db.executescript("""CREATE TABLE garments(id TEXT PRIMARY KEY, name TEXT, price_cents INTEGER, acquired_date TEXT);
-            CREATE TABLE events(id TEXT PRIMARY KEY, garment_id TEXT, kind TEXT, occurred_on TEXT, source TEXT);""")
+            CREATE TABLE events(id TEXT PRIMARY KEY, garment_id TEXT, kind TEXT, occurred_on TEXT, source TEXT, care_type TEXT);""")
         db.executemany("INSERT INTO garments VALUES (?, ?, ?, ?)",
                       [(g["id"], g["name"], g["price_cents"], g["acquired_date"]) for g in state["garments"]])
-        db.executemany("INSERT INTO events VALUES (?, ?, ?, ?, ?)",
-                      [(e["id"], e["garment_id"], e["kind"], e["occurred_on"], e["source"]) for e in state["events"]])
+        db.executemany("INSERT INTO events VALUES (?, ?, ?, ?, ?, ?)",
+                      [(e["id"], e["garment_id"], e["kind"], e["occurred_on"], e["source"], e["care_type"]) for e in state["events"]])
         sql = """SELECT g.id, g.name,
             SUM(CASE WHEN e.kind = 'wear' THEN 1 ELSE 0 END) AS recorded_wears,
-            SUM(CASE WHEN e.kind = 'care' THEN 1 ELSE 0 END) AS recorded_care_events,
-            MAX(CASE WHEN e.kind = 'care' THEN e.occurred_on END) AS last_recorded_care
+            SUM(CASE WHEN e.kind = 'care' AND e.source != 'simulated_provider' THEN 1 ELSE 0 END) AS recorded_care_events,
+            MAX(CASE WHEN e.kind = 'care' AND e.source != 'simulated_provider' THEN e.occurred_on END) AS last_recorded_care,
+            MAX(CASE WHEN e.kind = 'care' AND e.source != 'simulated_provider'
+                AND e.care_type IN ('wash_fold', 'dry_clean', 'wash_press', 'hand_wash')
+                THEN e.occurred_on END) AS last_cleaned
             FROM garments g LEFT JOIN events e ON e.garment_id = g.id
             WHERE (? IS NULL OR g.id = ?) GROUP BY g.id ORDER BY g.name"""
         db.row_factory = sqlite3.Row
@@ -145,10 +189,11 @@ def snapshot(state, garment_id=None, *, today=None):
         g = garment_by_id(state, row["id"])
         row["days_owned"] = (today - date.fromisoformat(g["acquired_date"])).days if g["acquired_date"] else None
         row["cost_per_recorded_wear_cents"] = round(g["price_cents"] / row["recorded_wears"]) if g["price_cents"] is not None and row["recorded_wears"] else None
+        row["days_since_cleaning"] = (today - date.fromisoformat(row["last_cleaned"])).days if row["last_cleaned"] else None
         row["condition"] = g["condition"]
         row["synthetic"] = g["synthetic"]
     return {"rows": rows, "sql": sql, "parameters": [garment_id, garment_id],
-            "scope": "Only recorded events; gaps in wear logs can inflate cost per recorded wear. No lifespan prediction."}
+            "scope": "Cleaning dates require an explicitly typed cleaning entry. Repairs, unspecified care, demo bookings and simulated provider events do not reset the cleaning clock. Legacy wear metrics are retained for old exports only; no lifespan prediction."}
 
 
 def apply_action(state, action, *, today=None):
@@ -181,13 +226,50 @@ def apply_action(state, action, *, today=None):
         event_kind = {"log_wear": "wear", "log_care": "care", "update_condition": "condition", "simulate_service": "service_demo"}[kind]
         event = Event(id=identifier("e"), garment_id=g["id"], kind=event_kind, occurred_on=occurred_on,
             note=args.get("note", ""), condition=args.get("condition"),
-            source="simulated_provider" if kind == "simulate_service" else "user")
+            source="simulated_provider" if kind == "simulate_service" else "user",
+            care_type=args.get("care_type", "unspecified") if kind == "log_care" else "unspecified")
         new["events"].append(event.model_dump(mode="json"))
         if kind == "update_condition":
             if event.condition is None:
                 raise ValueError("Select a condition to record.")
             g["condition"], g["observations"] = event.condition, event.note
         message = "Sample provider update added; no service was booked." if kind == "simulate_service" else "Entry saved to the garment’s history."
+    elif kind == "add_to_hamper":
+        g = garment_by_id(new, args.get("garment_id"))
+        item = HamperItem(garment_id=g["id"], service=args.get("service", "review")).model_dump()
+        existing = next((x for x in new["hamper"] if x["garment_id"] == g["id"]), None)
+        if existing:
+            existing["service"] = item["service"]
+        else:
+            new["hamper"].append(item)
+        message = "Added to your hamper. Review services and choose a pickup before confirming a demo booking."
+    elif kind == "remove_from_hamper":
+        garment_by_id(new, args.get("garment_id"))
+        new["hamper"] = [x for x in new["hamper"] if x["garment_id"] != args["garment_id"]]
+        message = "Removed from hamper."
+    elif kind == "create_appointment":
+        # All booking paths, including model proposals, validate the same deterministic contract.
+        items = []
+        for item in args.get("items", []):
+            item = HamperItem.model_validate(item)
+            g = garment_by_id(new, item.garment_id)
+            items.append({**item.model_dump(), "garment_name": g["name"]})
+        appointment = Appointment(id=identifier("a"), items=items, pickup_date=args.get("pickup_date"),
+            pickup_window=args.get("pickup_window"), location=str(args.get("location", "")).strip(), notes=args.get("notes", ""))
+        if appointment.pickup_date < today:
+            raise ValueError("Choose today or a future pickup date.")
+        new["appointments"].append(appointment.model_dump(mode="json"))
+        booked = {x.garment_id for x in appointment.items}
+        new["hamper"] = [x for x in new["hamper"] if x["garment_id"] not in booked]
+        message = "Demo pickup saved. No provider was contacted and no payment was made."
+    elif kind in {"cancel_appointment", "complete_demo_appointment"}:
+        appointment = next((a for a in new["appointments"] if a["id"] == args.get("appointment_id")), None)
+        if appointment is None:
+            raise ValueError("Appointment not found.")
+        if appointment["status"] != "scheduled_demo":
+            raise ValueError("Only a scheduled demo pickup can be changed.")
+        appointment["status"] = "cancelled_demo" if kind == "cancel_appointment" else "completed_demo"
+        message = "Demo pickup cancelled." if kind == "cancel_appointment" else "Demo return recorded. No actual cleaning entry was added."
     elif kind == "create_reminder":
         g = garment_by_id(new, args.get("garment_id"))
         reminder = Reminder(id=identifier("r"), garment_id=g["id"], title=args.get("title", ""), due_on=args.get("date"))
@@ -212,7 +294,12 @@ def apply_action(state, action, *, today=None):
         new["garments"] = [x for x in new["garments"] if x["id"] != g["id"]]
         new["events"] = [x for x in new["events"] if x["garment_id"] != g["id"]]
         new["reminders"] = [x for x in new["reminders"] if x["garment_id"] != g["id"]]
-        message = "Garment, history, and reminders removed."
+        new["hamper"] = [x for x in new["hamper"] if x["garment_id"] != g["id"]]
+        new["guides"] = [x for x in new["guides"] if x.get("garment_id") != g["id"]]
+        for appointment in new["appointments"]:
+            appointment["items"] = [x for x in appointment["items"] if x["garment_id"] != g["id"]]
+        new["appointments"] = [x for x in new["appointments"] if x["items"]]
+        message = "Garment and its local history, reminders and demo-order items removed."
     else:
         raise ValueError("That action is not supported.")
     new["applied_actions"] = (new["applied_actions"] + [action_id])[-200:]
@@ -257,5 +344,5 @@ def sample_wardrobe(today=None):
         for days in (12, 9, 6, 3):
             events.append(Event(id=identifier("e"), garment_id=gid, kind="wear", occurred_on=today-timedelta(days=days), source="synthetic_example").model_dump(mode="json"))
         events.append(Event(id=identifier("e"), garment_id=gid, kind="care", occurred_on=today-timedelta(days=15),
-            note="Example care entry following the recorded label.", source="synthetic_example").model_dump(mode="json"))
+            note="Example cleaning following the recorded label.", source="synthetic_example", care_type="dry_clean" if gid == "g_jacket" else "hand_wash" if gid == "g_knit" else "wash_fold").model_dump(mode="json"))
     return Wardrobe(garments=garments, events=events).model_dump(mode="json")

@@ -1,20 +1,20 @@
 {
-  "recorded_at": "2026-11-29T21:59:30.936621+00:00",
+  "recorded_at": "2026-11-29T23:20:29.285572+00:00",
   "method": "pytest; actual SDK calls mocked at HTTP transport; no live model calls",
   "command": "python -m pytest tests -q -m 'not integration' --junitxml=cradle-all-tests.xml",
   "scope": "Cradle contract cases",
   "source_sha256": {
     "app.py": "99c8521c3bbea6bb9b6f51c2f286dbad97ac7fcab39b05a44fb34b223ca18055",
     "cradle/__init__.py": "56519f9e5bdd0a838516ab2bdeaf2aefb5c78521fc0648a781bb8fe939383c35",
-    "cradle/agent.py": "376a38940fa0a63420ceb666f3eabdbf4a005175bd66291367dae1f0e3b8517f",
-    "cradle/domain.py": "c764ccba2a13258355554ecece92cb0f2e231bbcca01c869a96c7406f363e321",
-    "cradle/frontend/index.html": "a271ebec215af93d92093e4d9900870443a9833b00c3a58beb90e7748099d646",
-    "cradle/knowledge.py": "854d34ce5b79216cc85d038c29684275916ee045a1940c35275d2a100bce6882",
+    "cradle/agent.py": "fc29e8de02abd78f92dbaa62cca767adabcf7f712306c137360436661266cf79",
+    "cradle/domain.py": "db3d615890d2fe98aa763d34a5aaa6e16d2205a2084015f6f4fdf838deef2dc3",
+    "cradle/frontend/index.html": "98dfc18d4b3d2a2d72c98b3d7bd33f6ff909db3c0e28207de6e30848bc4cc468",
+    "cradle/knowledge.py": "bdb2b7c72bd50c47a20f257e739df25a6abb30062f842a5881ab0a8c628f34e8",
     "cradle/view.py": "4220ee3866da2e2c0b42816ef0ba4c4e487b241e4a1cf36cc22263dfff72dec0",
-    "tests/test_cradle.py": "9b7de1facb239ad4436b4d7030ea0402efb5afe79815809f4b48b28f4d6e7bef"
+    "tests/test_cradle.py": "745291878d380f3804e2d384529f003eb0e19cf36341458f3f836e0417890dce"
   },
   "counts": {
-    "passed": 40,
+    "passed": 63,
     "failed": 0,
     "skipped": 0
   },
@@ -22,7 +22,7 @@
     {
       "test": "tests.test_cradle::test_unconfigured_preview_keeps_records_and_skips_ai_initialization[chat]",
       "status": "passed",
-      "seconds": 0.069
+      "seconds": 0.063
     },
     {
       "test": "tests.test_cradle::test_unconfigured_preview_keeps_records_and_skips_ai_initialization[analyze]",
@@ -32,7 +32,7 @@
     {
       "test": "tests.test_cradle::test_metrics_have_independent_reference_values",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_no_logged_wears_does_not_divide_by_zero",
@@ -42,17 +42,17 @@
     {
       "test": "tests.test_cradle::test_missing_price_and_date_stay_unknown",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_metrics_filter_is_parameterized_and_unknown_id_rejected",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_actions_do_not_mutate_input_and_replays_are_idempotent",
       "status": "passed",
-      "seconds": 0.002
+      "seconds": 0.003
     },
     {
       "test": "tests.test_cradle::test_unknown_garment_never_changes_state[log_wear]",
@@ -62,17 +62,17 @@
     {
       "test": "tests.test_cradle::test_unknown_garment_never_changes_state[log_care]",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_unknown_garment_never_changes_state[update_condition]",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_unknown_garment_never_changes_state[simulate_service]",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_unknown_garment_never_changes_state[create_reminder]",
@@ -92,17 +92,17 @@
     {
       "test": "tests.test_cradle::test_condition_change_has_a_dated_history_entry",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_missing_condition_is_rejected",
       "status": "passed",
-      "seconds": 0.002
+      "seconds": 0.001
     },
     {
       "test": "tests.test_cradle::test_future_wear_is_rejected",
       "status": "passed",
-      "seconds": 0.002
+      "seconds": 0.001
     },
     {
       "test": "tests.test_cradle::test_past_reminder_is_rejected",
@@ -112,7 +112,7 @@
     {
       "test": "tests.test_cradle::test_reminder_completion_and_calendar_export",
       "status": "passed",
-      "seconds": 0.002
+      "seconds": 0.003
     },
     {
       "test": "tests.test_cradle::test_calendar_escapes_newline_injection_and_folds_utf8",
@@ -127,7 +127,7 @@
     {
       "test": "tests.test_cradle::test_import_rejects_duplicate_ids",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_import_rejects_future_schema",
@@ -137,7 +137,7 @@
     {
       "test": "tests.test_cradle::test_export_roundtrip_preserves_records",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_delete_cascades_history_and_reminders",
@@ -147,7 +147,7 @@
     {
       "test": "tests.test_cradle::test_unknown_actions_are_rejected",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_prepare_action_validates_without_committing",
@@ -172,12 +172,12 @@
     {
       "test": "tests.test_cradle::test_valid_image_is_normalized",
       "status": "passed",
-      "seconds": 0.104
+      "seconds": 0.183
     },
     {
       "test": "tests.test_cradle::test_invalid_images_are_rejected[data:image/svg+xml;base64,AAAA]",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.005
     },
     {
       "test": "tests.test_cradle::test_invalid_images_are_rejected[not a photo]",
@@ -202,12 +202,12 @@
     {
       "test": "tests.test_cradle::test_agent_tool_call_transcript_and_source_contract",
       "status": "passed",
-      "seconds": 0.012
+      "seconds": 0.017
     },
     {
       "test": "tests.test_cradle::test_source_text_cannot_execute_a_tool",
       "status": "passed",
-      "seconds": 0.001
+      "seconds": 0.002
     },
     {
       "test": "tests.test_cradle::test_lifespan_is_not_a_data_field",
@@ -216,6 +216,121 @@
     },
     {
       "test": "tests.test_cradle::test_limits_on_uploaded_guides",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_v1_import_migrates_without_inventing_cleaning_dates",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_cleaning_clock_has_independent_reference",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_non_cleaning_care_does_not_reset_clock[repair]",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_cradle::test_non_cleaning_care_does_not_reset_clock[spot_clean]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_non_cleaning_care_does_not_reset_clock[unspecified]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_non_cleaning_care_does_not_reset_clock[other]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_recorded_cleaning_updates_clock",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_hamper_deduplicates_and_preserves_service_choice",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_hamper_inputs_leave_state_unchanged[arguments0]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_hamper_inputs_leave_state_unchanged[arguments1]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_pickup_is_demo_only_idempotent_and_clears_only_selected_hamper",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_pickups_do_not_save_or_empty_hamper[overrides0]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_pickups_do_not_save_or_empty_hamper[overrides1]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_pickups_do_not_save_or_empty_hamper[overrides2]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_pickups_do_not_save_or_empty_hamper[overrides3]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_pickups_do_not_save_or_empty_hamper[overrides4]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_pickups_do_not_save_or_empty_hamper[overrides5]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_invalid_pickups_do_not_save_or_empty_hamper[overrides6]",
+      "status": "passed",
+      "seconds": 0.002
+    },
+    {
+      "test": "tests.test_cradle::test_demo_return_and_cancellation_never_become_actual_cleaning",
+      "status": "passed",
+      "seconds": 0.004
+    },
+    {
+      "test": "tests.test_cradle::test_booking_export_roundtrip_and_delete_cascade",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_cradle::test_pickup_and_hamper_tools_only_propose",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_cradle::test_agent_metrics_and_history_exclude_retired_wear_tracking",
+      "status": "passed",
+      "seconds": 0.003
+    },
+    {
+      "test": "tests.test_cradle::test_garment_uploaded_guide_is_scoped",
       "status": "passed",
       "seconds": 0.001
     }
