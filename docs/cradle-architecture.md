@@ -7,11 +7,11 @@ Cradle extends the shopping assistants' inspectable Python application with imag
 1. Start in **Wardrobe**. The plus button adds a garment by camera, upload or manual entry. Review extracted facts and confirm the label before saving.
 2. Each garment has **Add to hamper**, **Care guide**, and **Ask Cradle**. Ask Cradle attaches that garment as conversation context; its visible Wardrobe selector otherwise defaults to All. The garment's edit menu holds label/photos, details, care entries, scoped care guides and reminders.
 3. **Hamper** collects distinct garments for the next pickup. Choose wash & fold, dry cleaning, wash & press, or let the cleaner advise for each item.
-4. **Appointments** collects a pickup date, preferred window and sample location. Review every item before **Confirm demo pickup**. This saves a local demo appointment, clears only its hamper items, and contacts no provider or payment service.
-5. **Book again** copies items, services, window, location and notes into an editable form; the date is blank and must be chosen again. Demo cancellation/return cannot add a real cleaning event.
+4. **Checkout** combines pickup date, preferred window, sample location, notes and an editable order summary on one screen. The flow is just **Hamper → Checkout**; no extra review screen. **Confirm demo pickup** saves a local demo appointment, clears only its hamper items, and contacts no provider or payment service. Appointments remains the list of saved bookings.
+5. **Book again** opens Checkout with copied items, services, window, location and notes; the date is blank and must be chosen again. Edit hamper retains the entered pickup details when returning to Checkout. Demo cancellation/return cannot add a real cleaning event.
 6. Keep care entries and the last explicitly recorded cleaning. Repairs, spot treatments, unspecified historical care and demo appointments do not reset that clock. Calendar reminders remain secondary under Appointments and garment details.
 
-Ask Cradle is a distinct chat entry with action pills. It can retrieve care evidence and prepare care, hamper or demo-pickup proposals, each requiring explicit confirmation. Live human support is not connected; the care-expert option says so instead of fabricating a handoff.
+Ask Cradle uses a sparkle icon, violet accent and visible AI label. Its navigation button stays unfilled when inactive; only the active destination has a filled background. The chat includes action pills. It can retrieve care evidence and prepare care, hamper or demo-pickup proposals, each requiring explicit confirmation. Live human support is not connected; the care-expert option says so instead of fabricating a handoff.
 
 The starter garments and their histories are synthetic. Their images are illustrations. No real pickup, price, provider availability or payment is claimed.
 
