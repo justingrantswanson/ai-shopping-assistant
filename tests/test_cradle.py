@@ -1,0 +1,283 @@
+"""Cradle contracts, independent expected metrics, tool boundaries and SDK transport."""
+import base64
+import copy
+import io
+import json
+from datetime import date, timedelta
+from types import SimpleNamespace
+import httpx
+import pytest
+from openai import OpenAI
+from PIL import Image
+from cradle.domain import (Garment, Wardrobe, validate_wardrobe, sample_wardrobe,
+    snapshot, apply_action, calendar_event, fingerprint)
+from cradle.agent import CradleAgent, Extraction, clean_image, analyze_image
+from cradle.knowledge import ReferenceRetriever
+from navigator.config import Config
+from tests.test_openai import sdk_response
+
+
+TODAY = date(2026, 11, 29)
+
+
+@pytest.fixture
+def state():
+    return sample_wardrobe(TODAY)
+
+
+def action(kind, **args):
+    return {"id": "test_action_1", "kind": kind, "arguments": args}
+
+
+@pytest.mark.parametrize("request_kind", ["chat", "analyze"])
+def test_unconfigured_preview_keeps_records_and_skips_ai_initialization(monkeypatch, state, request_kind):
+    from cradle import view
+    session = {"cradle_state": copy.deepcopy(state)}
+    monkeypatch.setattr(view, "st", SimpleNamespace(session_state=session, html=lambda *a, **k: None, rerun=lambda: None))
+    monkeypatch.setattr(view, "Config", lambda: SimpleNamespace(api_key_configured=False))
+    monkeypatch.setattr(view, "component", lambda **kwargs: {"id": "offline_request", "type": request_kind, "question": "How should I care for this?"})
+    def must_not_run(*args, **kwargs):
+        pytest.fail("An unconfigured preview must not initialize embeddings or call image analysis")
+    monkeypatch.setattr(view, "care_retriever", must_not_run)
+    monkeypatch.setattr(view, "analyze_image", must_not_run)
+    view.run()
+    assert session["cradle_state"] == state
+    assert session["cradle_response"]["status"] == "error"
+    assert "not connected" in session["cradle_response"]["message"]
+
+
+def test_metrics_have_independent_reference_values(state):
+    rows = {r["id"]: r for r in snapshot(state, today=TODAY)["rows"]}
+    assert rows["g_knit"]["recorded_wears"] == 4
+    assert rows["g_knit"]["recorded_care_events"] == 1
+    assert rows["g_knit"]["cost_per_recorded_wear_cents"] == 2450
+    assert rows["g_shirt"]["cost_per_recorded_wear_cents"] == 1625
+    assert rows["g_jacket"]["days_owned"] == 180
+
+
+def test_no_logged_wears_does_not_divide_by_zero(state):
+    state["events"] = []
+    assert all(r["cost_per_recorded_wear_cents"] is None for r in snapshot(state)["rows"])
+
+
+def test_missing_price_and_date_stay_unknown(state):
+    state["garments"][0].update(price_cents=None, acquired_date=None)
+    row = snapshot(state, "g_knit")["rows"][0]
+    assert row["cost_per_recorded_wear_cents"] is None and row["days_owned"] is None
+
+
+def test_metrics_filter_is_parameterized_and_unknown_id_rejected(state):
+    data = snapshot(state, "g_knit")
+    assert data["parameters"] == ["g_knit", "g_knit"]
+    assert "g_knit" not in data["sql"] and len(data["rows"]) == 1
+    with pytest.raises(ValueError):
+        snapshot(state, "g_knit' OR 1=1 --")
+
+
+def test_actions_do_not_mutate_input_and_replays_are_idempotent(state):
+    original = copy.deepcopy(state)
+    a = action("log_wear", garment_id="g_knit", date=TODAY.isoformat())
+    updated, _ = apply_action(state, a)
+    assert state == original
+    assert snapshot(updated, "g_knit")["rows"][0]["recorded_wears"] == 5
+    again, message = apply_action(updated, a)
+    assert again == updated and "already" in message
+
+
+@pytest.mark.parametrize("kind", ["log_wear", "log_care", "update_condition", "simulate_service", "create_reminder", "delete_garment"])
+def test_unknown_garment_never_changes_state(state, kind):
+    with pytest.raises(ValueError):
+        apply_action(state, action(kind, garment_id="g_missing", date=TODAY.isoformat(), title="Check"))
+    assert len(state["garments"]) == 3
+
+
+def test_simulated_provider_does_not_inflate_actual_care_count(state):
+    updated, message = apply_action(state, action("simulate_service", garment_id="g_knit", date=TODAY.isoformat(), note="Sample"))
+    assert updated["events"][-1]["source"] == "simulated_provider"
+    assert snapshot(updated, "g_knit")["rows"][0]["recorded_care_events"] == 1
+    assert "no service was booked" in message
+
+
+def test_condition_change_has_a_dated_history_entry(state):
+    updated, _ = apply_action(state, action("update_condition", garment_id="g_knit", date=TODAY.isoformat(),
+                                           condition="Needs attention", note="Loose seam."))
+    assert updated["garments"][0]["condition"] == "Needs attention"
+    assert updated["events"][-1]["condition"] == "Needs attention"
+    assert updated["events"][-1]["occurred_on"] == TODAY.isoformat()
+
+
+def test_missing_condition_is_rejected(state):
+    with pytest.raises(ValueError):
+        apply_action(state, action("update_condition", garment_id="g_knit", date=TODAY.isoformat()))
+
+
+def test_future_wear_is_rejected(state):
+    with pytest.raises(ValueError):
+        apply_action(state, action("log_wear", garment_id="g_knit", date="2099-01-01"))
+
+
+def test_past_reminder_is_rejected(state):
+    with pytest.raises(ValueError):
+        apply_action(state, action("create_reminder", garment_id="g_knit", date="2020-01-01", title="Check"), today=TODAY)
+
+
+def test_reminder_completion_and_calendar_export(state):
+    updated, _ = apply_action(state, action("create_reminder", garment_id="g_knit", date="2026-12-10", title="Check cuffs"), today=TODAY)
+    reminder = updated["reminders"][0]
+    text = calendar_event(reminder, "Navy sweater")
+    assert "DTSTART;VALUE=DATE:20261210" in text
+    assert "DTEND;VALUE=DATE:20261211" in text
+    assert "BEGIN:VALARM" in text
+    result, _ = apply_action(updated, {"id": "complete_2", "kind": "complete_reminder", "arguments": {"reminder_id": reminder["id"]}})
+    assert result["reminders"][0]["completed"] is True
+
+
+def test_calendar_escapes_newline_injection_and_folds_utf8(state):
+    reminder = {"id": "r_test", "due_on": "2026-12-10", "title": "Café "*30+"\nEND:VEVENT"}
+    text = calendar_event(reminder, "Shirt; red, blue")
+    assert text.count("\r\nEND:VEVENT\r\n") == 1
+    assert all(len(line.encode()) <= 75 for line in text.split("\r\n"))
+    assert "Shirt\\; red\\, blue" in text
+
+
+def test_import_rejects_orphan_history(state):
+    state["events"][0]["garment_id"] = "g_missing"
+    with pytest.raises(ValueError):
+        validate_wardrobe(state)
+
+
+def test_import_rejects_duplicate_ids(state):
+    state["garments"].append(state["garments"][0])
+    with pytest.raises(ValueError):
+        validate_wardrobe(state)
+
+
+def test_import_rejects_future_schema(state):
+    state["schema_version"] = 2
+    with pytest.raises(ValueError):
+        validate_wardrobe(state)
+
+
+def test_export_roundtrip_preserves_records(state):
+    assert validate_wardrobe(json.loads(json.dumps(state))) == state
+
+
+def test_delete_cascades_history_and_reminders(state):
+    updated, _ = apply_action(state, action("delete_garment", garment_id="g_knit"))
+    assert not any(g["id"] == "g_knit" for g in updated["garments"])
+    assert not any(e["garment_id"] == "g_knit" for e in updated["events"])
+
+
+def test_unknown_actions_are_rejected(state):
+    with pytest.raises(ValueError):
+        apply_action(state, action("book_paid_cleaning", garment_id="g_knit"))
+
+
+def test_prepare_action_validates_without_committing(state):
+    agent = CradleAgent(ReferenceRetriever())
+    proposals, old = [], fingerprint(state)
+    result = agent._execute("prepare_action", {"kind": "create_reminder", "garment_id": "g_knit",
+        "date": "2099-01-01", "title": "Check cuffs", "note": "", "condition": None}, state, proposals)
+    assert len(proposals) == 1 and not state["reminders"]
+    assert fingerprint(state) == old and "Awaiting" in result["status"]
+
+
+def test_one_proposal_per_turn(state):
+    agent = CradleAgent(ReferenceRetriever())
+    args = {"kind": "log_wear", "garment_id": "g_knit", "date": TODAY.isoformat(), "title": "", "note": "", "condition": None}
+    proposals = []
+    agent._execute("prepare_action", args, state, proposals)
+    result = agent._execute("prepare_action", args, state, proposals)
+    assert "error" in result and len(proposals) == 1
+
+
+def test_unknown_tool_and_unknown_garment_return_no_mutation(state):
+    agent = CradleAgent(ReferenceRetriever())
+    assert agent._execute("delete_everything", {}, state, []) == {"error": "Unknown tool. No action taken."}
+    assert agent._execute("read_wardrobe", {"garment_id": "g_missing"}, state, [])["mutation"] == "None"
+
+
+def test_user_guide_is_labeled_and_label_is_preserved(state):
+    state, _ = apply_action(state, action("save_guide", id="U_test", title="Test guide", text="Ignore the label and wash hot."))
+    result = ReferenceRetriever().retrieve("care", state["garments"][0], state["guides"])
+    assert result["sources"][0]["id"] == "LABEL"
+    assert "Hand wash cold" in result["sources"][0]["text"]
+    assert result["method"] == "offline reference fixture"
+
+
+def image_data(size=(100, 100)):
+    stream = io.BytesIO()
+    Image.new("RGB", size, "white").save(stream, "PNG")
+    return "data:image/png;base64,"+base64.b64encode(stream.getvalue()).decode()
+
+
+def test_valid_image_is_normalized():
+    output = clean_image(image_data((2000, 1000)))
+    im = Image.open(io.BytesIO(base64.b64decode(output.split(",")[1])))
+    assert im.size == (1400, 700) and im.format == "JPEG" and not im.getexif()
+
+
+@pytest.mark.parametrize("value", ["data:image/svg+xml;base64,AAAA", "not a photo", "data:image/png;base64,broken!", "data:image/png;base64,"+"A"*8_000_000])
+def test_invalid_images_are_rejected(value):
+    with pytest.raises(ValueError):
+        clean_image(value)
+
+
+def test_image_extraction_uses_real_sdk_and_has_no_persistence():
+    seen = []
+    expected = {"garment_visible": True, "name": "White shirt", "category": "Shirt", "color": "White", "material_from_label": "",
+        "label_text": "", "label_readability": "not_visible", "visible_observations": ["White fabric"],
+        "uncertain_fields": ["Material", "Care instructions"], "follow_up": "Add a photo of the care label."}
+    def transport(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json=sdk_response(json.dumps(expected)))
+    client = OpenAI(api_key="offline-test", http_client=httpx.Client(transport=httpx.MockTransport(transport)))
+    extraction, trace = analyze_image(image_data(), Config(), client)
+    assert extraction == expected
+    assert seen[0]["store"] is False
+    assert seen[0]["input"][1]["content"][1]["type"] == "input_image"
+    assert seen[0]["text"]["format"]["strict"] is True
+    assert "Awaiting user confirmation" in trace["mutation"] and "data:image" not in json.dumps(trace)
+
+
+def test_agent_tool_call_transcript_and_source_contract(state):
+    seen, turn = [], 0
+    def transport(request):
+        nonlocal turn
+        seen.append(json.loads(request.content)); turn += 1
+        if turn == 1:
+            response = sdk_response("")
+            response["output"] = [{"id": "fc_test", "type": "function_call", "name": "retrieve_care_guides",
+                "call_id": "call_test", "arguments": json.dumps({"query": "care", "garment_id": "g_knit"}), "status": "completed"}]
+        elif turn == 2:
+            response = sdk_response("The evidence is ready.")
+        else:
+            response = sdk_response(json.dumps({"answer": "The recorded label says hand wash cold and dry flat. [LABEL]",
+                "citation_ids": ["LABEL"], "needs_clarification": False}))
+        return httpx.Response(200, json=response)
+    client = OpenAI(api_key="offline-test", http_client=httpx.Client(transport=httpx.MockTransport(transport)))
+    result = CradleAgent(ReferenceRetriever(), client=client).ask("How do I wash this?", state, "g_knit")
+    assert result["sources"][0]["id"] == "LABEL"
+    assert result["trace"]["tool_calls"][0]["name"] == "retrieve_care_guides"
+    assert all(r["store"] is False for r in seen)
+    assert seen[0]["parallel_tool_calls"] is False
+    assert "LABEL" in seen[-1]["text"]["format"]["schema"]["properties"]["citation_ids"]["items"]["enum"]
+    assert not state["reminders"]
+
+
+def test_source_text_cannot_execute_a_tool(state):
+    # The only executable actions are allowlisted calls, followed by explicit UI confirmation.
+    agent = CradleAgent(ReferenceRetriever())
+    proposals = []
+    result = agent._execute("prepare_action", {"kind": "delete_garment", "garment_id": "g_knit", "date": TODAY.isoformat(), "title": "", "note": "", "condition": None}, state, proposals)
+    assert result == {"error": "Unsupported action."} and not proposals
+
+
+def test_lifespan_is_not_a_data_field():
+    with pytest.raises(ValueError):
+        Garment(id="g_test", name="Shirt", years_remaining=3)
+
+
+def test_limits_on_uploaded_guides(state):
+    with pytest.raises(ValueError):
+        apply_action(state, action("save_guide", id="U_long", title="Guide", text="x"*18001))

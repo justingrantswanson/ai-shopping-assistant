@@ -13,8 +13,9 @@ from navigator.experience import (STARTERS, product_name, product_price, ordered
                                   guide_action_excerpts)
 
 COMPARE = st.query_params.get("view", "") in {"compare", "compare-notebooks"}
-VERSION_NAME = "Shopping Assistant 2.0" if COMPARE else "Shopping Assistant 1.0"
-FEATURE_NAME = "Find & Compare Products" if COMPARE else "Find Products & Get Style Advice"
+CRADLE = st.query_params.get("view", "") == "cradle"
+VERSION_NAME = "Cradle" if CRADLE else "Shopping Assistant 2.0" if COMPARE else "Shopping Assistant 1.0"
+FEATURE_NAME = "Garment Care & Condition History" if CRADLE else "Find & Compare Products" if COMPARE else "Find Products & Get Style Advice"
 
 st.set_page_config(page_title=VERSION_NAME+" — "+FEATURE_NAME, page_icon="✳", layout="wide")
 CONFIG = Config()
@@ -623,6 +624,9 @@ from navigator.notebook_view import live_lab
 views['live-notebooks'] = lambda: live_lab(assistant, CONFIG)
 views['compare'] = assistant
 views['compare-notebooks'] = lambda: live_lab(assistant, CONFIG, comparisons=True)
+if CRADLE:
+    from cradle.view import run as cradle_workspace
+    views['cradle'] = cradle_workspace
 requested = st.query_params.get("view", "")
 if requested in views:
     views[requested]()
