@@ -53,6 +53,8 @@ def run():
                 state = validate_wardrobe(incoming)
                 st.session_state["cradle_state"] = state
         elif kind == "chat":
+            if not Config().api_key_configured:
+                raise ValueError("AI is not connected in this preview. You can still add garments, record care, and create reminders manually.")
             question = str(event.get("question", ""))[:1501]
             history = [{"role": m["role"], "content": m["text"]} for m in st.session_state["cradle_messages"][-6:]]
             result = CradleAgent(care_retriever()).ask(question, state, event.get("garment_id"), history)
@@ -63,6 +65,8 @@ def run():
             st.session_state["cradle_trace"] = result["trace"]
             st.session_state["cradle_pending"] = {a["id"]: a for a in result["proposals"]}
         elif kind == "analyze":
+            if not Config().api_key_configured:
+                raise ValueError("Photo analysis is not connected in this preview. Choose Enter details manually to save the photo and garment details.")
             extracted, trace = analyze_image(event.get("image"))
             response["extraction"] = extracted
             response["photo_key"] = event.get("photo_key")

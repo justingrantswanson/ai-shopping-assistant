@@ -29,6 +29,23 @@ def action(kind, **args):
     return {"id": "test_action_1", "kind": kind, "arguments": args}
 
 
+@pytest.mark.parametrize("request_kind", ["chat", "analyze"])
+def test_unconfigured_preview_keeps_records_and_skips_ai_initialization(monkeypatch, state, request_kind):
+    from cradle import view
+    session = {"cradle_state": copy.deepcopy(state)}
+    monkeypatch.setattr(view, "st", SimpleNamespace(session_state=session, html=lambda *a, **k: None, rerun=lambda: None))
+    monkeypatch.setattr(view, "Config", lambda: SimpleNamespace(api_key_configured=False))
+    monkeypatch.setattr(view, "component", lambda **kwargs: {"id": "offline_request", "type": request_kind, "question": "How should I care for this?"})
+    def must_not_run(*args, **kwargs):
+        pytest.fail("An unconfigured preview must not initialize embeddings or call image analysis")
+    monkeypatch.setattr(view, "care_retriever", must_not_run)
+    monkeypatch.setattr(view, "analyze_image", must_not_run)
+    view.run()
+    assert session["cradle_state"] == state
+    assert session["cradle_response"]["status"] == "error"
+    assert "not connected" in session["cradle_response"]["message"]
+
+
 def test_metrics_have_independent_reference_values(state):
     rows = {r["id"]: r for r in snapshot(state, today=TODAY)["rows"]}
     assert rows["g_knit"]["recorded_wears"] == 4
