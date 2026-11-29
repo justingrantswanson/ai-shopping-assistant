@@ -45,3 +45,16 @@ Observed November 29, 2026 on the hosted Streamlit app in Chrome, using syntheti
 | Phone-width layout | At a 390 × 844 browser viewport, inspected Appointments, scrollable booking form and Ask Cradle. Controls and composer fit the phone, with Understand beneath. Form fields and prefilled values were readable. Keyboard activation dismissed the form; automated pointer targeting within nested mobile iframes was inconsistent, so physical-touch interaction is not established by this check. |
 
 Not covered: real-device touch/keyboard behavior, new live image extraction, the new model-generated pickup proposal path, real provider availability/payments, broad model accuracy, or repeated multi-turn reliability. The deterministic proposal and booking contracts have separate pytest coverage. One sourced care answer demonstrates integration, not universal care suitability.
+
+## Two-screen checkout and AI navigation refinement
+
+Observed November 29, 2026 against public implementation `e77377ceb4454404075f0ca2ed0a4b7fdbf81865` and hosted runtime `fd21591a838cf51daaa79e5d97b36bd4d718d5dd`. Frontend refinement only; the previous 63/192 software-test reports retain their original source revision. No new model call or AI-quality evaluation was made for these interface checks.
+
+- With Wardrobe selected, only Wardrobe had a filled background and `aria-current=page`; Ask Cradle was transparent with violet text, sparkle and AI label. With Ask Cradle selected, only that destination was filled, in violet. Its chat header explicitly said AI assistant.
+- Added the synthetic cotton shirt, opened Hamper, and changed its service. The cart reopened with the saved service and one garment.
+- Continued directly to Checkout, which combined pickup fields, order summary and confirmation. Entered December 6, afternoon window, sample location and notes; Edit hamper → change service → Checkout preserved all four pickup values.
+- Confirm demo pickup saved one appointment and cleared the booked hamper item. Understand recorded the deterministic action (`run_efb86279e010488e`). No provider or payment action occurred.
+- Book again opened Checkout directly with service, window, location and notes copied, and a blank pickup date. This draft was closed without another booking.
+- At 390 × 844, visually checked violet AI navigation, header, composer, and the checkout summary/confirmation controls within the scrolling phone. This remains a browser viewport check, not physical-device touch testing.
+
+JavaScript syntax and whitespace checks passed. A subsequent small presentation fix clears a stale success notice when changing navigation or opening garment chat; it does not change booking or agent contracts.
