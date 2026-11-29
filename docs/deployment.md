@@ -75,4 +75,4 @@ This source/documentation release adds no new package, model or runtime stage. S
 
 ## Live notebook views
 
-See [live-notebooks.md](live-notebooks.md) for the shared-session Understand/Evaluate views, sourced methodology, evaluation opt-in, notebook reproducibility, dependencies and limitations. Saved benchmark results remain distinct from visitor requests.
+See [live-notebooks.md](live-notebooks.md) for the shared-session Understand panel for traceability and debugging, sourced methodology, offline evaluation and notebook reproducibility. Saved benchmark results remain distinct from visitor requests.

@@ -1,8 +1,6 @@
 """Streamlit inspection for catalog answers."""
 import json
-import sqlite3
 import streamlit as st
-from .catalog_comparisons import run_select
 from .notebook_view import cell
 from .comparison_response import visible_output
 
@@ -13,7 +11,8 @@ def table_rows(result):
 
 def comparison_notebooks(config, record):
     with st.container(border=True, key="live-understand"):
-        st.subheader("01 · Understand")
+        st.subheader("Understand")
+        st.caption("Traceability & debugging · Inspect the request, filters, selected evidence and, for comparisons, the SQL, inputs and calculation results.")
         if not record:
             st.caption("Notebook preview · Ask a question to see which route runs.")
             st.markdown("**Inspect a catalog comparison**")
@@ -49,27 +48,3 @@ def comparison_notebooks(config, record):
                 st.write(record["query_error"])
             st.download_button("Download comparison record", json.dumps(record, indent=2),
                                file_name="catalog-comparison.json", mime="application/json")
-    with st.container(border=True, key="live-evaluate"):
-        st.subheader("02 · Evaluate")
-        if not record:
-            st.caption("Notebook preview · No checks have run.")
-            st.markdown("**Replay the catalog query**")
-            cell('from navigator.catalog_comparisons import run_select\nreplayed = run_select(config.database, record["sql"], record["parameters"])\nreplayed == record["sql_result"]',
-                 "After a comparison, SQLite runs the query again and checks whether the rows match.")
-            with st.expander("Product and styling checks"):
-                cell("from navigator.live_notebooks import check_response\ncheck_response(record, config.root)",
-                     "For discovery requests, the notebook checks catalog facts, filters and guide references.")
-        elif record.get("sql"):
-            try:
-                actual = run_select(config.database, record["sql"], record["parameters"])
-                if actual == record["sql_result"]:
-                    count = len(actual["rows"])
-                    match = "row matches" if count == 1 else "rows match"
-                    st.success(f"Replayed successfully · {count} {match} the recorded result.")
-                else:
-                    st.warning("The replay differs from the recorded result.")
-            except (ValueError, sqlite3.Error):
-                st.warning("The query could not be replayed.")
-            st.caption("Replay checks reproducibility. Read the query and scope to judge whether they answer the shopper's question.")
-        else:
-            st.caption("Waiting for a completed catalog query. Product and style requests use the discovery checks.")

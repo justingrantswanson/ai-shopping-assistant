@@ -1,12 +1,15 @@
-# Live request notebooks
+# Live traceability and debugging
 
-The portfolio embeds one Streamlit session at `?embed=true&view=live-notebooks`.
-On desktop, a compact shopper sits beside **Understand** and **Evaluate**; on narrow
-screens the shopper precedes both views. No separate Jupyter server, database,
-browser API key, cross-origin message bridge or Microsoft service is introduced.
-The shopper sits inside a decorative CSS phone frame to distinguish the customer
-interface from the notebook panels. It remains the same browser application;
-the frame adds no native-app runtime or system dependency.
+The portfolio embeds one Streamlit session at `?embed=true&view=live-notebooks`
+for Shopping Assistant 1.0 and `?embed=true&view=compare-notebooks` for 2.0.
+On desktop, a compact shopper sits beside **Understand**; on narrow screens the
+trace follows the shopper. The phone frame is decorative CSS, not a native app.
+Understand is a fixed reader of the completed request record, not a hosted Jupyter
+kernel or an editor for executing arbitrary code.
+
+The separate live **Evaluate** panel was removed on November 29, 2026 to distinguish
+inspection of one request from evaluation of the application. Testing, saved results,
+evaluation helpers and downloadable notebooks remain available separately.
 
 ## Source of the method
 
@@ -17,82 +20,45 @@ the frame adds no native-app runtime or system dependency.
 | Catalog, variant, ID and constraint validation | Project-specific shopping acceptance criteria | Deterministic Python checks plus human review. These are not claimed as part of the course. |
 | Notebook presentation beside the assistant | Project presentation design | Shared executable helper cells and live outputs from the same session. Not a prescribed production architecture. |
 
-## Exact runtime flow
+## What Understand shows
 
-```mermaid
-flowchart TD
-    A[Shopper request] --> P[Existing shopping pipeline]
-    P --> R[Completed session record]
-    R --> U[Understand cells]
-    R --> C[Catalog and reference checks]
-    R --> B[Evaluate button]
-    B --> G[Allowance and cached attempt check]
-    G --> J[TruLens through OpenAI]
-    J --> E[Scores, reasons and evaluation usage]
-```
+1. The existing shopping pipeline completes a request and stores it in
+   `st.session_state.last_result` with a unique `run_id`.
+2. For discovery, Understand reads interpretation, filters, candidates and recorded
+   relevance decisions, evidence IDs, stage durations, model calls and token usage.
+3. For catalog comparisons, it reads the resolved request, SQL, bound parameters,
+   budget differences, result rows and product/guide evidence identifiers. It does
+   not replay the query. Discovery questions in 2.0 use the same trace as 1.0.
+4. The download contains the current request record for local inspection and checks.
+   Reset clears the active record. Visitor sessions do not share their traces.
 
-The two views consume the same record; evaluation does not repeat retrieval or
-regenerate the shopper answer. The existing pipeline remains documented in
-[architecture.md](architecture.md).
+Before a request, example reader code explains what will appear. Reading the trace
+makes no additional model calls, reruns no search and displays no evaluation score.
+These are recorded application outputs, not hidden model reasoning. A trace supports
+debugging; it does not establish correctness or overall response quality.
 
-1. The shopper invokes the unchanged `Pipeline.run` flow: interpretation (or a
-   defined starter shortcut), eligible retrieval, model relevance selection,
-   validated answer and follow-ups. A record gets a unique `run_id`.
-2. `st.session_state.last_result` feeds both views after the request completes.
-   **Understand** reads request interpretation, candidates with recorded decisions,
-   evidence IDs, stage durations, calls and token usage. Reading cells makes no
-   additional model calls. Values are recorded outputs, not hidden model reasoning.
-3. **Evaluate** automatically checks IDs against the manifest/catalog, variant
-   values against source CSVs, applied filters, citations and service outcomes.
-   Empty product sets yield **Not applicable** for product constraints. Companion
-   items are checked under their recorded companion policy, not claimed as exact
-   category matches. These checks do not establish intent accuracy or usefulness.
-4. **Evaluate this response** explicitly calls the existing `OpenAIJudge` through
-   `evaluate_once`. It scores the resolved question and displayed answer, including
-   any application-authored missing-category prefix, against approved evidence.
-   The model-based scores are not the runtime keep/remove decisions. No response
-   regeneration or retrieval rerun occurs. Judge tokens/time are separate from
-   shopper measurements. Missing pricing yields unknown cost, not zero.
-5. Every attempt, including failure, is cached for the response fingerprint in
-   that session. New queries have new run IDs; opening a guide or changing filters
-   does not relabel old results. Reset removes the active record; hourly evaluation
-   counters survive reset. No results are shared between visitor sessions.
+## Evaluation and reproducibility
 
-Before any request, the views show waiting states and no scores. A request without
-a generated answer has no applicable triad evaluation. Failed metrics show
-unavailable; they are never replaced by fabricated values. The UI does not offer
-arbitrary code execution, file upload or access to other sessions.
+- `03_understand_request.ipynb` reproduces discovery inspection from a downloaded
+  `request.json` using `navigator/live_notebooks.py`.
+- `04_evaluate_response.ipynb` retains deterministic catalog/reference checks and
+  optional TruLens evaluation for a discovery record. Paid evaluation is off by
+  default. The underlying helpers and their tests remain intact.
+- For a downloaded `catalog-comparison.json`, use the same catalog snapshot and
+  `run_select(config.database, record["sql"], record["parameters"])` to compare the
+  replay with `record["sql_result"]`. Matching output proves reproducibility, not
+  that the query interpreted the question correctly.
+- The build notebook, saved evaluation notebook, benchmark exports and human review
+  remain separate from the live request. Inspect the portfolio's **Testing &
+  evaluation** section for the methods, measured results and incomplete coverage.
 
-## Cost and dependencies
+The public Understand view cannot launch paid evaluation. The retained evaluation
+helper uses the pinned TruLens provider and the existing private model configuration
+when explicitly invoked outside the live UI. Its cached attempts and best-effort
+session/process allowances remain covered by tests; they are not a durable spend
+cap. This presentation change adds no package, model or runtime stage.
 
-`trulens-providers-openai==2.16.0` moves from development-only to runtime requirements
-so hosted evaluations use the same pinned rubric implementation as the benchmark.
-The existing private API settings apply; `ENABLE_LIVE_EVALUATION=false` disables
-the new paid path. Importing a view and running deterministic cells are free of
-model requests. Triad evaluation may make multiple calls, including metric-specific
-work and SDK retries; do not promise exactly three API requests.
-
-The helper permits up to three attempts per session per rolling hour and ten per
-application process per rolling hour. These are memory-based safeguards; restarts,
-multiple workers and new sessions mean they are not a durable user quota, bot
-protection, or a hard spend cap. The existing shopping endpoint is not rate-limited
-by these evaluation-only allowances.
-
-## Notebook and evidence provenance
-
-- `03_understand_request.ipynb` and `04_evaluate_response.ipynb` call the same
-  functions in `navigator/live_notebooks.py`. Download the current request JSON
-  from the app to reproduce a run's inspection locally. Paid evaluation is off
-  by default in the downloadable evaluation notebook.
-- Live views execute fixed reader/evaluator functions in the Streamlit process,
-  not two browser-hosted Jupyter kernels. Code cells are actual callable cells;
-  the complete implementations are linked and available in public source.
-- The original build/evaluation notebooks and all historical benchmark outputs
-  remain separate. Visitors do not alter the saved benchmark or human-review files.
-- No Microsoft Foundry migration, business-ranking signals, new catalog products,
-  or claims of enterprise production readiness are part of this change.
-
-## Verification
+## Historical verification (before the live Evaluate panel was removed)
 
 On 2026-11-27, the offline suite passed 106 tests (one opt-in live integration
 test deselected). Both new notebook files validate and their code cells execute
@@ -111,12 +77,12 @@ passed catalog, variant, filter and reference checks; its 4.93-second pipeline
 time has the same startup exclusions. No additional judge run was requested.
 
 The full diagrams in [architecture.svg](architecture.svg) and
-[architecture-mobile.svg](architecture-mobile.svg) include the live notebook
-branches. Regenerate them with `python scripts/architecture_svg.py`.
+[architecture-mobile.svg](architecture-mobile.svg) show the current Understand trace and separate saved evaluation workflow. Regenerate them with `python scripts/architecture_svg.py`.
 
 Regression coverage includes catalog tampering, false IDs, invalid variants,
 empty results, companions, failures vs no matches, response fingerprints, repeat
 clicks, per-session isolation, opt-in gating and evaluation allowances. Streamlit
-AppTest verifies both views render the same request and reset clears the active
-display. Saved fixture records used by tests are not injected into the public
+AppTest now verifies that Understand reads the current record, comparison and discovery
+traces switch correctly, the public Evaluate panel is absent, and reset clears the
+active display. The comparison trace must not execute the SQL again. Saved fixture records used by tests are not injected into the public
 live experience.

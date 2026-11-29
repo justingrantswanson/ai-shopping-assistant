@@ -91,7 +91,7 @@ def test_sql_failure_and_unsupported_history_never_report_numeric_answer(config)
     assert run(plan("shop")) is None
 
 
-def test_compare_notebooks_render_and_replay(monkeypatch, config):
+def test_compare_trace_renders_record_without_replaying(monkeypatch, config):
     from streamlit.testing.v1 import AppTest
     from navigator.config import Config
     monkeypatch.setattr(Config, "database", property(lambda self: config.database))
@@ -100,7 +100,8 @@ def test_compare_notebooks_render_and_replay(monkeypatch, config):
     app.run()
     assert not app.exception and app.button(key="starter-0").label.startswith("I wear medium")
     assert any('record["sql_result"]["rows"]' in cell.value for cell in app.code)
-    assert any('replayed == record["sql_result"]' in cell.value for cell in app.code)
+    assert [s.value for s in app.subheader] == ['Understand']
+    assert any('Traceability & debugging' in c.value for c in app.caption)
     assert not app.success and "last_result" not in app.session_state
     sql = "SELECT COUNT(*) AS styles FROM styles"
     result = run_select(config.database, sql, [])
@@ -108,11 +109,16 @@ def test_compare_notebooks_render_and_replay(monkeypatch, config):
               "route":"catalog_query","filters":{}, "answer":None,"products":[],"articles":[],
               "catalog_comparison":True,"dataset_version":"demo","model_id":"test","status":"completed",
               "response_message":"60 styles","sql":sql,"parameters":[],"sql_result":result,"latency_ms":5}
+    def unexpected_replay(*args, **kwargs):
+        raise AssertionError("Reading the trace must not execute the catalog query again")
+    monkeypatch.setattr("navigator.catalog_comparisons.run_select", unexpected_replay)
     app.session_state["last_result"] = record
     app.session_state["turns"] = [record]
     app.run()
     assert not app.exception
-    assert any("Replayed successfully" in widget.value for widget in app.success)
+    assert any(sql == c.value for c in app.code)
+    assert app.dataframe[0].value.to_dict("records") == [{"styles": 60}]
+    assert not app.success
     app.button(key="reset-chat").click().run()
     assert not app.exception and "last_result" not in app.session_state
 
@@ -135,10 +141,14 @@ def test_compare_view_switches_to_discovery_notebooks_and_back(monkeypatch):
     app.session_state["last_result"] = record
     app.session_state["turns"] = [record]
     app.run()
-    assert not app.exception and app.button(key="evaluate-response").disabled
+    assert not app.exception
+    assert "Understand" in [s.value for s in app.subheader]
+    assert not any("Evaluate" in s.value for s in app.subheader)
+    assert not any(b.key == "evaluate-response" for b in app.button)
     assert any("candidate_rows(record)" in code.value for code in app.code)
     app.button(key="reset-chat").click().run()
-    assert any('replayed == record["sql_result"]' in code.value for code in app.code)
+    assert any('record["sql_result"]["rows"]' in code.value for code in app.code)
+    assert [s.value for s in app.subheader] == ['Understand']
     assert not app.success
 
 
@@ -240,7 +250,9 @@ def test_embedded_chat_shows_cards_and_guide_while_rows_stay_in_notebook(config,
     assert len([b for b in app.button if b.label == "View details"]) == 4
     assert any("Read the guide" in b.label for b in app.button)
     assert len(app.dataframe) == 1
-    assert any("Replayed successfully" in s.value for s in app.success)
+    assert "Understand" in [s.value for s in app.subheader]
+    assert not any("Evaluate" in s.value for s in app.subheader)
+    assert not app.success
 
 
 def test_narration_accepts_grounded_currency_and_guide_citations():

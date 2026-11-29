@@ -1,10 +1,8 @@
 """Streamlit presentation of shared, executable notebook cells."""
 import json
-import os
 from pathlib import Path
 import streamlit as st
-from .live_notebooks import (METRICS, request_summary, candidate_rows, response_summary,
-                             check_response, evaluate_once, previous_evaluation)
+from .live_notebooks import request_summary, candidate_rows, response_summary
 
 
 def cell(code, explanation):
@@ -15,8 +13,9 @@ def cell(code, explanation):
 def notebook_views(config):
     record = st.session_state.get('last_result')
     with st.container(border=True, key='live-understand'):
-        st.subheader('01 · Understand')
-        st.caption('Live notebook view · code cells read the completed request record. They do not rerun the search.')
+        st.subheader('Understand')
+        st.caption('Traceability & debugging · Inspect how the question was interpreted, filters were applied, and products and source guides were selected.')
+        st.caption('These cells read the completed request record without rerunning the search or making additional model calls.')
         if record:
             st.markdown('**Results for:** ' + record.get('display_query', record['query']))
             st.caption(f"Run {record['run_id'][:8]} · {record['created_at']}")
@@ -62,77 +61,11 @@ def notebook_views(config):
             st.download_button('Download this request record', json.dumps(record, indent=2),
                                file_name='request.json', mime='application/json')
 
-    with st.container(border=True, key='live-evaluate'):
-        st.subheader('02 · Evaluate')
-        st.caption('Same request · automated checks plus optional TruLens model judgments. Separate from the saved benchmark below.')
-        if record:
-            st.markdown('**Evaluating:** ' + record.get('display_query', record['query']))
-            st.caption('Run ' + record['run_id'][:8])
-        st.markdown('**Check catalog and response integrity**')
-        cell('from navigator.live_notebooks import check_response\ncheck_response(record, config.root)',
-             'Compares results with source catalog records and applied constraints. No extra model calls.')
-        if record:
-            for row in check_response(record, config.root):
-                st.markdown('**' + row['Result'] + ' · ' + row['Check'] + '**')
-                st.caption(row['Explanation'])
-        else:
-            st.write('Waiting for a request. No checks have run.')
-        st.caption('Intent correctness, usefulness and missing-result quality still require expected labels or human review. No overall accuracy score is inferred here.')
-
-        st.markdown('**Assess answer quality · TruLens RAG Triad**')
-        cell('from navigator.live_notebooks import evaluate_once\njudgment = evaluate_once(\n    record, config, session_state, enabled=True\n)',
-             'Runs only after the button click. The helper uses the existing TruLens evaluator and caches this attempt for the response.')
-        allowed = os.getenv('ENABLE_OPENAI', 'false').lower() == 'true' and config.api_key_configured and os.getenv('ENABLE_LIVE_EVALUATION', 'true').lower() == 'true'
-        generated = bool(record and record.get('answer'))
-        result = previous_evaluation(record, st.session_state) if record else None
-        st.caption('Uses additional OpenAI API calls. Up to 3 evaluations per session per hour and 10 per app process per hour; these are best-effort allowances, not a billing cap.')
-        if st.button('Evaluate this response', disabled=not generated or not allowed or result is not None,
-                     key='evaluate-response', type='primary'):
-            with st.spinner('Evaluating the completed response…'):
-                result = evaluate_once(record, config, st.session_state, enabled=allowed)
-            if result.get('run_id'):
-                st.rerun()
-        if not allowed:
-            st.caption('Model evaluation is disabled or the private API configuration is unavailable.')
-        if result and result.get('message'):
-            st.info(result['message'])
-        status = result.get('judge_status', 'not_run') if result else ('not_applicable' if record and not generated else 'not_run')
-        for key, label in METRICS.items():
-            value = result.get(key) if result else None
-            display = f'{value:.2f} / 1' if isinstance(value, (int, float)) else ('Not applicable' if status == 'not_applicable' else 'Unavailable' if result and status in {'failed', 'partial_failure'} else 'Not run')
-            st.markdown('**' + label + ': ' + display + '**')
-            reason = (result or {}).get('judge_reasons', {}).get(key)
-            if reason:
-                if isinstance(reason, dict):
-                    reason = reason.get('reasons') or reason.get('reason') or json.dumps(reason)
-                if isinstance(reason, list):
-                    for item in reason:
-                        if isinstance(item, dict):
-                            st.write(item.get('criteria', 'Evaluated claim'))
-                            evidence = item.get('supporting_evidence', '')
-                            if 'Supporting Evidence:' in evidence:
-                                evidence = evidence.split('Supporting Evidence:', 1)[1].strip()
-                            st.caption('Evidence: ' + evidence)
-                        else:
-                            st.write(str(item))
-                else:
-                    st.write(str(reason))
-        if result and result.get('judge_model_id'):
-            st.caption('Judge: ' + result['judge_model_id'] + ' · Status: ' + status +
-                       ' · Evaluation time: ' + str(round(result.get('judge_latency_ms', 0)/1000, 2)) + 's')
-            st.caption('Evaluation tokens: ' + json.dumps(result.get('judge_usage')) +
-                       ' · Estimated cost: ' + (f"${result['judge_cost_usd']:.4f}" if result.get('judge_cost_usd') is not None else 'Not calculated — rates not configured'))
-        if result and result.get('run_id'):
-            st.download_button('Download evaluation', json.dumps(result, indent=2),
-                               file_name='evaluation.json', mime='application/json')
-        st.caption('Model judgments can be wrong. They are not human approval, conversion lift, or a benchmark for the whole application.')
-
-    st.caption('Method: DeepLearning.AI · Building and Evaluating Advanced RAG, with LlamaIndex and TruEra. Shopping checks are a project-specific extension.')
-    st.markdown('[Course](https://www.deeplearning.ai/courses/building-evaluating-advanced-rag) · [TruLens RAG Triad](https://www.trulens.org/getting_started/core_concepts/rag_triad/) · [Cell implementations](https://github.com/justingrantswanson/ai-shopping-assistant/blob/main/navigator/live_notebooks.py)')
+    st.markdown('[Trace implementations](https://github.com/justingrantswanson/ai-shopping-assistant/blob/main/navigator/live_notebooks.py)')
 
 
 def live_lab(assistant, config, *, comparisons=False):
-    """One app session: shopper and both notebook views share last_result."""
+    """One app session: shopper and Understand share last_result."""
     st.html('''<style>
     .stMainBlockContainer{max-width:1280px;padding:1rem 1rem 2rem!important;}
     [data-testid="stHeader"]{display:none;}
@@ -163,11 +96,11 @@ def live_lab(assistant, config, *, comparisons=False):
     .st-key-live-shopper .shopper-welcome{font-size:.95rem;}
     .st-key-live-shopper .st-key-starters{flex-direction:column;}
     .st-key-live-shopper [data-testid="stChatInput"]{position:sticky;bottom:0;}
-    .st-key-live-understand,.st-key-live-evaluate{background:#fff;}
-    .st-key-live-understand h3,.st-key-live-evaluate h3{font-size:1.2rem;}
-    .st-key-live-understand table,.st-key-live-evaluate table{font-size:.8rem;table-layout:fixed;width:100%;}
-    .st-key-live-understand td,.st-key-live-evaluate td{overflow-wrap:anywhere;}
-    .st-key-live-understand pre,.st-key-live-evaluate pre{font-size:.77rem;}
+    .st-key-live-understand{background:#fff;}
+    .st-key-live-understand h3{font-size:1.2rem;}
+    .st-key-live-understand table{font-size:.8rem;table-layout:fixed;width:100%;}
+    .st-key-live-understand td{overflow-wrap:anywhere;}
+    .st-key-live-understand pre{font-size:.77rem;}
     @media(max-width:800px){
       .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"]{flex-direction:column;}
       .st-key-live-layout > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{position:static;width:100%!important;flex:1 1 100%!important;min-width:0;}

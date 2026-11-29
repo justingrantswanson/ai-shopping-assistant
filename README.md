@@ -80,6 +80,6 @@ The hosted UI was checked after deployment, but no additional paid response benc
 Future research can add independent relevance labels, more questions/repetitions, real sources and hosted performance measurements. Hybrid retrieval, reranking, auto-merging, business-performance ranking and persistent personalization are not implemented.
 
 
-## Live inspection and evaluation
+## Live traceability and debugging
 
-The `?view=live-notebooks` view pairs the shopper with Understand and Evaluate in one session. Request inspection and catalog checks run without additional model calls; TruLens judging is explicit and bounded. [Exact runtime flow, course sources, dependencies and limitations](docs/live-notebooks.md).
+The `?view=live-notebooks` (1.0) and `?view=compare-notebooks` (2.0) views pair the shopper with one **Understand** panel. It reads the completed request record without rerunning retrieval, SQL or model calls. Discovery traces show interpretation, filters, selected evidence, timing and tokens; comparison traces show SQL, parameters and results. Download the record to reproduce inspection or evaluation locally. The live Evaluate panel has been removed; evaluation helpers, notebooks, tests and saved evidence remain available separately. [Exact runtime flow, course sources, dependencies and limitations](docs/live-notebooks.md).
