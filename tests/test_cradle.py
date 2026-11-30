@@ -46,6 +46,43 @@ def test_unconfigured_preview_keeps_records_and_skips_ai_initialization(monkeypa
     assert "not connected" in session["cradle_response"]["message"]
 
 
+def test_chat_keeps_each_questions_garment_context_when_selection_changes(monkeypatch, state):
+    from cradle import view
+    session = {"cradle_state": copy.deepcopy(state)}
+    event, calls = {}, []
+    monkeypatch.setattr(view, "st", SimpleNamespace(session_state=session, html=lambda *a, **k: None, rerun=lambda: None))
+    monkeypatch.setattr(view, "Config", lambda: SimpleNamespace(api_key_configured=True))
+    monkeypatch.setattr(view, "component", lambda **kwargs: event)
+    monkeypatch.setattr(view, "care_retriever", lambda: None)
+
+    class FakeAgent:
+        def __init__(self, retriever):
+            pass
+
+        def ask(self, question, wardrobe, selected, history):
+            calls.append((selected, copy.deepcopy(history)))
+            return {"answer": "Care advice", "sources": [], "proposals": [], "trace": {}}
+
+    monkeypatch.setattr(view, "CradleAgent", FakeAgent)
+    for index, selected in enumerate(["g_knit", "g_shirt", None]):
+        event.clear()
+        event.update(id=f"question_{index}", type="chat", question="How should I clean this?", garment_id=selected)
+        view.run()
+        assert session["cradle_response"]["status"] == "ok"
+        if index == 0:
+            # A later edit must not rename the garment already attached to a question.
+            session["cradle_state"]["garments"][0]["name"] = "Renamed sweater"
+
+    questions = [m for m in session["cradle_messages"] if m["role"] == "user"]
+    assert questions[0]["garment_context"]["name"] == "Navy wool sweater"
+    assert questions[0]["garment_context"]["id"] == "g_knit"
+    assert questions[1]["garment_context"]["id"] == "g_shirt"
+    assert questions[2]["garment_context"] is None
+    assert [call[0] for call in calls] == ["g_knit", "g_shirt", None]
+    assert calls[1][1][0]["garment_context"]["id"] == "g_knit"
+    assert calls[2][1][2]["garment_context"]["id"] == "g_shirt"
+
+
 def test_metrics_have_independent_reference_values(state):
     rows = {r["id"]: r for r in snapshot(state, today=TODAY)["rows"]}
     assert rows["g_knit"]["recorded_wears"] == 4

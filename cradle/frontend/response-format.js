@@ -9,11 +9,7 @@
     try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; }
     catch { return ''; }
   }
-  function citation(source, sourceIndex, messageIndex) {
-    return `<button type="button" class="citation" data-source-message="${messageIndex}" data-source-index="${sourceIndex}" aria-label="Source ${sourceIndex + 1}: ${escape(source.title)}" aria-haspopup="dialog" title="${escape(source.title)}">${sourceIndex + 1}</button>`;
-  }
   function formatAnswer(text, sources = [], messageIndex = 0) {
-    const used = new Set();
     const inline = (value, depth = 0) => {
       if (depth > 4) return escape(value);
       // Tokenize the original text before adding markup, so source titles/attributes are never reparsed.
@@ -26,12 +22,11 @@
         else {
           const ids = match[4].split(/\s*[,;]\s*/);
           const indices = ids.map(id => sources.findIndex(s => s.id === id));
-          if (indices.every(i => i >= 0)) out += indices.map(i => { used.add(i); return citation(sources[i], i, messageIndex); }).join('');
-          else out += escape(match[0]);
+          if (!indices.every(i => i >= 0)) out += escape(match[0]);
         }
         offset = match.index + match[0].length;
       }
-      return out + escape(value.slice(offset));
+      return (out + escape(value.slice(offset))).replace(/ +([.,;!?])/g, '$1').replace(/ {2,}/g, ' ').trim();
     };
     let html = '', paragraph = [], list = [], listKind = '';
     const flushParagraph = () => { if (paragraph.length) { html += '<p>' + inline(paragraph.join(' ')) + '</p>'; paragraph = []; } };
@@ -44,8 +39,7 @@
       else { flushList(); paragraph.push(trimmed); }
     }
     flushParagraph(); flushList();
-    const remaining = sources.flatMap((s, i) => used.has(i) ? [] : [citation(s, i, messageIndex)]);
-    if (remaining.length) html += '<div class="reference-chips"><span>References</span> ' + remaining.join('') + '</div>';
+    if (sources.length) html += `<button type="button" class="sources-link" data-source-message="${messageIndex}" aria-haspopup="dialog">View sources</button>`;
     return html;
   }
   return {formatAnswer, safeSourceUrl};

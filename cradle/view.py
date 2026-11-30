@@ -56,10 +56,14 @@ def run():
             if not Config().api_key_configured:
                 raise ValueError("AI is not connected in this preview. You can still add garments, record care, and create reminders manually.")
             question = str(event.get("question", ""))[:1501]
-            history = [{"role": m["role"], "content": m["text"]} for m in st.session_state["cradle_messages"][-6:]]
-            result = CradleAgent(care_retriever()).ask(question, state, event.get("garment_id"), history)
+            history = [{"role": m["role"], "content": m["text"], "garment_context": m.get("garment_context")} for m in st.session_state["cradle_messages"][-6:]]
+            selected_id = event.get("garment_id")
+            selected_garment = garment_by_id(state, selected_id) if selected_id else None
+            garment_context = ({k: selected_garment.get(k) for k in
+                ("id", "name", "category", "condition", "photo_key", "synthetic")} if selected_garment else None)
+            result = CradleAgent(care_retriever()).ask(question, state, selected_id, history)
             st.session_state["cradle_messages"].extend([
-                {"role": "user", "text": question}, {"role": "assistant", "text": result["answer"],
+                {"role": "user", "text": question, "garment_context": garment_context}, {"role": "assistant", "text": result["answer"],
                     "sources": result["sources"], "proposals": result["proposals"]}])
             st.session_state["cradle_messages"] = st.session_state["cradle_messages"][-30:]
             st.session_state["cradle_trace"] = result["trace"]

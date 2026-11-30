@@ -7,15 +7,13 @@ test('formats a care response with bold labels, paragraphs and bullets', () => {
  assert.match(html, /<p><strong>Your sweater<\/strong><\/p>/);
  assert.match(html, /<ul><li>Hand wash cold\./);
  assert.match(html, /<li>Dry flat\.<\/li><\/ul>/);
- assert.match(html, /data-source-message="2" data-source-index="0"/);
+ assert.match(html, /data-source-message="2"/);
  assert.ok(!html.includes('[LABEL]'));
- assert.match(html, /References.*data-source-index="1"/);
+ assert.match(html, />View sources<\/button>/);
 });
-test('citation numbering is stable for repeated and grouped references', () => {
+test('repeated and grouped citations become one source link without interrupting the prose', () => {
  const html = formatAnswer('One [W02]. Two [LABEL, W02]. Three [LABEL].', sources, 0);
- assert.equal((html.match(/data-source-index="1"/g)||[]).length, 2);
- assert.equal((html.match(/data-source-index="0"/g)||[]).length, 2);
- assert.ok(!html.includes('References'));
+ assert.equal(html, '<p>One. Two. Three.</p><button type="button" class="sources-link" data-source-message="0" aria-haspopup="dialog">View sources</button>');
 });
 test('unknown source IDs stay plain text instead of creating fake citations', () => {
  const html = formatAnswer('An unsupported claim [W99].', sources, 0);
@@ -27,7 +25,6 @@ test('model HTML and source titles cannot create markup or event handlers', () =
  assert.ok(!html.includes('<img'));
  assert.ok(!html.includes('<script'));
  assert.match(html, /&lt;img/);
- assert.match(html, /&quot;&gt;&lt;img/);
  assert.ok(!html.includes('<strong>bad</strong>'));
 });
 test('code, headings and numbered steps remain bounded formatting', () => {
@@ -37,4 +34,8 @@ test('code, headings and numbered steps remain bounded formatting', () => {
 test('source links only allow valid HTTPS URLs without embedded credentials', () => {
  for (const value of ['javascript:alert(1)','data:text/html,test','http://example.com','https://user:password@example.com','not a URL']) assert.equal(safeSourceUrl(value), '');
  assert.equal(safeSourceUrl('https://example.com/care'), 'https://example.com/care');
+});
+
+test('answers without sources have no empty source control', () => {
+ assert.equal(formatAnswer('You can choose a pickup date in checkout.'), '<p>You can choose a pickup date in checkout.</p>');
 });
