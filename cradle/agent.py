@@ -92,7 +92,7 @@ TOOLS = [
           "care_type": {"type": "string", "enum": ["unspecified", "wash_fold", "dry_clean", "wash_press", "hand_wash", "spot_clean", "repair", "other"]},
           "condition": {"type": ["string", "null"], "enum": ["Unknown", "Like new", "Light wear", "Visible wear", "Needs attention", None]}},
          ["kind", "garment_id", "date", "title", "note", "condition", "care_type"]),
-    tool("prepare_hamper", "Propose adding one existing garment to the hamper. This does not book a pickup. Use review when the cleaning service is uncertain. Nothing changes until confirmation.",
+    tool("prepare_hamper", "Propose adding one existing garment to the cart. This does not book a pickup. Use review when the cleaning service is uncertain. Nothing changes until confirmation.",
          {"garment_id": {"type": "string"}, "service": {"type": "string", "enum": ["review", "wash_fold", "dry_clean", "wash_press"]}},
          ["garment_id", "service"]),
     tool("prepare_pickup", "Prepare a DEMO pickup after the user supplies cleaning services OR saved garments, date, preferred window and location. Garment records are optional. For standard service-only booking, items is empty and services contains the requested services. Use services for unlisted clothes; listed items retain their own service. No provider connection, availability guarantee or payment. Ask for missing fields. The user reviews and confirms; nothing is booked by this call.",
@@ -129,7 +129,7 @@ class CradleAgent:
                   "If a label is missing or unconfirmed, request it and give only non-specific guidance supported by sources. "
                   "Do not infer precise fibers, manufacturing age, remaining life, health scores, life-extension, monetary or environmental savings. "
                   "Wear tracking is retired. Discuss care entries, last recorded cleaning, and days since that cleaning only. Do not infer cleaning from appointments or elapsed time. Missing values stay unknown. "
-                  "There is no live cleaning partner, live support agent, shopping/checkout, automatic notification service or external assistant connector. The app has a hamper and DEMO appointments only. For human help, explain that support is not connected; do not fabricate a transfer. "
+                  "There is no live cleaning partner, live support agent, payment checkout, automatic notification service or external assistant connector. The app has a cart and DEMO checkout/appointments only. Call it a cart in customer-facing answers; never a hamper. For human help, explain that support is not connected; do not fabricate a transfer. "
                   "Reminders are saved checks and can be exported to a calendar; calendar settings control alerts. "
                   "Standard pickup booking does not require a wardrobe, photos or garment logging. Use prepare_pickup with services and empty items when clothes are unlisted. Do not fabricate garment records or require users to catalog clothes to book. "
                   "When an action is requested, prepare_action, prepare_hamper or prepare_pickup creates a proposal only. Say 'Review and confirm below', never 'saved/scheduled/booked'. "

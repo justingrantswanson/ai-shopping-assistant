@@ -141,11 +141,11 @@ class Wardrobe(Record):
         if any(x.garment_id not in ids for x in self.events + self.reminders):
             raise ValueError("History and reminders must reference an existing garment.")
         if len({x.garment_id for x in self.hamper}) != len(self.hamper):
-            raise ValueError("A garment can appear only once in the hamper.")
+            raise ValueError("A garment can appear only once in the cart.")
         if len(set(self.hamper_services)) != len(self.hamper_services):
             raise ValueError("Choose each cleaning service once.")
         if any(x.garment_id not in ids for x in self.hamper):
-            raise ValueError("Hamper items must reference an existing garment.")
+            raise ValueError("Cart items must reference an existing garment.")
         if any(x.garment_id and x.garment_id not in ids for x in self.guides):
             raise ValueError("A garment guide must reference an existing garment.")
         for appointment in self.appointments:
@@ -254,14 +254,24 @@ def apply_action(state, action, *, today=None):
             existing["service"] = item["service"]
         else:
             new["hamper"].append(item)
-        message = "Added to your hamper. Review services and choose a pickup before confirming a demo booking."
+        message = "Added to your cart. Review services and choose a pickup before confirming a demo booking."
     elif kind == "remove_from_hamper":
         garment_by_id(new, args.get("garment_id"))
         new["hamper"] = [x for x in new["hamper"] if x["garment_id"] != args["garment_id"]]
-        message = "Removed from hamper."
+        message = "Removed from cart."
     elif kind == "set_hamper_services":
         new["hamper_services"] = args.get("services", [])
         message = "Cleaning services updated. Garment records are optional."
+    elif kind == "reuse_appointment":
+        previous = next((a for a in new["appointments"] if a["id"] == args.get("appointment_id")), None)
+        if previous is None:
+            raise ValueError("Appointment not found.")
+        # Merge the saved order without duplicating garments or overwriting current choices.
+        selected = {item["garment_id"] for item in new["hamper"]}
+        new["hamper"].extend({"garment_id": item["garment_id"], "service": item["service"]}
+                             for item in previous["items"] if item["garment_id"] not in selected)
+        new["hamper_services"] = list(dict.fromkeys(new["hamper_services"] + previous["services"]))
+        message = "Previous booking added to your cart. Review your choices and select a new pickup date."
     elif kind == "create_appointment":
         # All booking paths, including model proposals, validate the same deterministic contract.
         items = []

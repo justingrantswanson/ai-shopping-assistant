@@ -461,3 +461,42 @@ def test_existing_v2_booking_import_defaults_service_fields(state):
     imported = validate_wardrobe(booked)
     assert imported["hamper_services"] == imported["appointments"][0]["services"] == []
     assert imported["appointments"][0]["items"][0]["garment_id"] == "g_shirt"
+
+
+def test_order_again_merges_without_replacing_current_choices_or_booking(state):
+    booked, _ = apply_action(state, action("create_appointment", **pickup_args(services=["dry_clean"])))
+    previous = copy.deepcopy(booked["appointments"])
+    booked["hamper"] = [{"garment_id": "g_shirt", "service": "review"}, {"garment_id": "g_knit", "service": "review"}]
+    booked["hamper_services"] = ["wash_fold", "dry_clean"]
+    request = {"id": "reuse_order", "kind": "reuse_appointment", "arguments": {"appointment_id": previous[0]["id"]}}
+    updated, _ = apply_action(booked, request)
+    assert updated["hamper"] == booked["hamper"]
+    assert updated["hamper_services"] == ["wash_fold", "dry_clean"]
+    assert updated["appointments"] == previous
+    assert updated["events"] == state["events"]
+    assert apply_action(updated, request)[0] == updated
+
+
+def test_order_again_restores_saved_garment_service_and_roundtrips(state):
+    booked, _ = apply_action(state, action("create_appointment", **pickup_args(services=["wash_press"])))
+    updated, _ = apply_action(booked, {"id": "reuse_garment_order", "kind": "reuse_appointment",
+                                     "arguments": {"appointment_id": booked["appointments"][0]["id"]}})
+    assert updated["hamper"] == [{"garment_id": "g_shirt", "service": pickup_args()["items"][0]["service"]}]
+    assert updated["hamper_services"] == ["wash_press"]
+    assert validate_wardrobe(json.loads(json.dumps(updated))) == updated
+
+
+def test_order_again_without_garments_needs_no_wardrobe():
+    booked, _ = apply_action(validate_wardrobe({}), action("create_appointment", **pickup_args(items=[], services=["wash_fold"])))
+    updated, _ = apply_action(booked, {"id": "reuse_standard_order", "kind": "reuse_appointment",
+                                     "arguments": {"appointment_id": booked["appointments"][0]["id"]}})
+    assert updated["hamper_services"] == ["wash_fold"]
+    assert updated["hamper"] == updated["garments"] == updated["events"] == []
+    assert len(updated["appointments"]) == 1
+
+
+def test_order_again_rejects_unknown_booking_without_mutation(state):
+    before = copy.deepcopy(state)
+    with pytest.raises(ValueError, match="Appointment not found"):
+        apply_action(state, action("reuse_appointment", appointment_id="a_missing"))
+    assert state == before
