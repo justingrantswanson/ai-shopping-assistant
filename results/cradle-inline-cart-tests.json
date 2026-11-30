@@ -1,0 +1,20 @@
+{
+  "scope": "Cradle deterministic software tests; not a model-quality benchmark",
+  "source_revision": "74e02780389e2ae17e3897469fb9cff68f0edeca",
+  "command": "python -m pytest tests/test_cradle.py -q",
+  "tests": 75,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "new_coverage": [
+    "Order again merges without duplicates or overriding existing garment service choices",
+    "Service-only order reuse works without a wardrobe",
+    "Saved garment services and cart round-trip through validated records",
+    "Unknown booking IDs are rejected without mutation"
+  ],
+  "limitations": [
+    "No new model quality evaluation",
+    "Full cross-prototype regression was not rerun for this release"
+  ],
+  "browser_smoke": "docs/cradle-browser-smoke.md#inline-cart-in-appointments"
+}

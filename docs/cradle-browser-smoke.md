@@ -58,3 +58,17 @@ Observed November 29, 2026 against public implementation `e77377ceb4454404075f0c
 - At 390 × 844, visually checked violet AI navigation, header, composer, and the checkout summary/confirmation controls within the scrolling phone. This remains a browser viewport check, not physical-device touch testing.
 
 JavaScript syntax and whitespace checks passed. A subsequent small presentation fix clears a stale success notice when changing navigation or opening garment chat; it does not change booking or agent contracts.
+
+
+## Inline Cart in Appointments
+
+Observed November 29, 2026 in hosted Chrome. Public source `74e02780389e2ae17e3897469fb9cff68f0edeca`; runtime `c553b062152814349138c89a0514fd7046c40aee`. These checks used saved synthetic examples and a sample location; no provider, payment or new model request was involved.
+
+- **Navigation:** Wardrobe Book a pickup opened Your cart inside Appointments. Appointments had `aria-current=page`, bottom navigation stayed visible, and no booking dialog opened. Cart and Checkout were the only booking steps.
+- **Standard booking:** Selected Wash & fold without any garments. Checkout combined date/window/location/notes and the editable summary. Edit cart → Checkout retained entered details. Confirm demo pickup saved an appointment with `items=[]` and `services=["wash_fold"]`, then returned to the appointments list. Trace `run_da0b7ddd322e4264` recorded the deterministic action.
+- **Order again:** Expanded Order again inside Cart. The saved December 10 demo booking appeared with Add to cart. Selecting it restored its service, location, window and notes, with a blank required date; no appointment was automatically created. Trace `run_1691348a67c746cc` recorded `reuse_appointment`.
+- **Saved garments:** Expanded Add saved garments and added White cotton shirt. The checkout summary separated the general Wash & fold service from the selected garment’s Let the cleaner advise service.
+- **Draft recovery:** Changed pickup notes and fully reloaded the app. Book a pickup → Checkout retained the service, optional garment, location and edited notes. The unconfirmed date remained blank.
+- **Responsive check:** Inspected the inline cart at desktop and 390 × 844 viewport sizes. Content scrolled within the phone; Appointments remained visibly selected with bottom navigation available. This is not physical-device testing.
+
+The accompanying `results/cradle-inline-cart-tests.json` records 75 passing Cradle software tests, including four new order-reuse cases. Earlier suite totals and model checks above remain historical. UI automation reported a transient checkbox mismatch during the server rerender; the subsequent DOM state confirmed the saved checked value and enabled Checkout button. No repeat click was needed.
