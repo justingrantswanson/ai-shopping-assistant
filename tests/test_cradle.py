@@ -240,7 +240,8 @@ def test_image_extraction_uses_real_sdk_and_has_no_persistence():
     assert "Awaiting user confirmation" in trace["mutation"] and "data:image" not in json.dumps(trace)
 
 
-def test_agent_tool_call_transcript_and_source_contract(state):
+@pytest.mark.parametrize("citation_ids", [["LABEL"], []])
+def test_agent_tool_call_transcript_and_source_contract(state, citation_ids):
     seen, turn = [], 0
     def transport(request):
         nonlocal turn
@@ -253,7 +254,7 @@ def test_agent_tool_call_transcript_and_source_contract(state):
             response = sdk_response("The evidence is ready.")
         else:
             response = sdk_response(json.dumps({"answer": "The recorded label says hand wash cold and dry flat. [LABEL]",
-                "citation_ids": ["LABEL"], "needs_clarification": False}))
+                "citation_ids": citation_ids, "needs_clarification": False}))
         return httpx.Response(200, json=response)
     client = OpenAI(api_key="offline-test", http_client=httpx.Client(transport=httpx.MockTransport(transport)))
     result = CradleAgent(ReferenceRetriever(), client=client).ask("How do I wash this?", state, "g_knit")

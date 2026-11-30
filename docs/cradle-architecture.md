@@ -81,3 +81,5 @@ The production path would replace browser-only storage with authenticated record
 The care-evidence manifest lives in [knowledge.py](../cradle/knowledge.py). It distinguishes original application guides, short attributed Woolmark paraphrases, and user-supplied material. A general guide never substitutes for the specific garment label.
 
 Customer wording uses **Cart**. Existing `hamper` schema keys and `prepare_hamper` tool identifiers remain stable for compatibility with saved records. The UI-only pickup draft is local to the current browser; JSON wardrobe export contains validated cart contents, not the unconfirmed pickup fields.
+
+Assistant replies render a restricted, escaped Markdown subset (bold, paragraphs, lists, headings and inline code). Numbered citation buttons resolve only to that response’s recorded source objects and open an accessible source popover; original URLs must be valid HTTPS without embedded credentials. Unsupported HTML and citation IDs cannot create executable markup or fabricated source controls. User messages remain plain escaped text. The full evidence and tool records remain available in Understand.
