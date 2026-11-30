@@ -1,8 +1,8 @@
-# Shopping Assistant 2.0 — Find & Compare Products
+# Catalog comparisons in the AI Shopping Assistant
 
-[Open the assistant](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare) · [Inspect the live trace](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare-notebooks) · [Version 1.0](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=live-notebooks)
+[Open the assistant](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare) · [Inspect the live trace](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare-notebooks) · [Original product discovery](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=live-notebooks)
 
-Both versions share the product and guide discovery pipeline. Version 2 adds a model-planned route for questions about all 60 fictional apparel styles and their 300 size variants. The examples below use the bundled catalog, in-stock options, and USD.
+I added catalog comparisons to the assistant’s original product and guide discovery experience. The feature keeps the shopper’s size and category when a budget changes and checks what becomes available across 60 fictional apparel styles and 300 size variants. The examples below use the bundled catalog, in-stock options, and USD.
 
 | Shopper question | Catalog result |
 | --- | --- |

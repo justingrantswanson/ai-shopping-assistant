@@ -14,8 +14,8 @@ from navigator.experience import (STARTERS, product_name, product_price, ordered
 
 COMPARE = st.query_params.get("view", "") in {"compare", "compare-notebooks"}
 CRADLE = st.query_params.get("view", "") == "cradle"
-VERSION_NAME = "Cradle" if CRADLE else "Shopping Assistant 2.0" if COMPARE else "Shopping Assistant 1.0"
-FEATURE_NAME = "Garment Care & Condition History" if CRADLE else "Find & Compare Products" if COMPARE else "Find Products & Get Style Advice"
+VERSION_NAME = "Cradle" if CRADLE else "AI Shopping Assistant"
+FEATURE_NAME = "Garment Care & Condition History" if CRADLE else "Catalog comparisons" if COMPARE else "Product discovery and style advice"
 
 st.set_page_config(page_title=VERSION_NAME+" — "+FEATURE_NAME, page_icon="✳", layout="wide")
 CONFIG = Config()

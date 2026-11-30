@@ -1,12 +1,14 @@
-# Shopping Assistant 1.0 & 2.0
+# AI Shopping Assistant
 
-[Shopping Assistant 2.0 — Find & Compare Products](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare-notebooks) · [Catalog comparisons and checks](docs/catalog-comparisons.md)
+[Try catalog comparisons](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=compare-notebooks) · [Catalog comparisons and checks](docs/catalog-comparisons.md)
 
-[Shopping Assistant 1.0 — Find Products & Get Style Advice](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=assistant) · [Read the business perspective](docs/building-a-shopping-assistant-in-a-day.md)
+[Try original product discovery](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=assistant) · [Read the business perspective](docs/building-a-shopping-assistant-in-a-day.md)
 
-Built by Justin Swanson with AI coding assistance. The initial working prototype was built and deployed within one day on November 27, 2026. The one-day build refers to version 1.0; presentation refinements and public-source preparation continued afterward. The original Personal Shopper prototype is now Shopping Assistant 1.0.
+Built by Justin Swanson with AI coding assistance. The initial working prototype was built and deployed within one day on November 27, 2026. The one-day build refers to version 1.0; presentation refinements and public-source preparation continued afterward. Version 2 adds catalog comparisons to the original discovery experience.
 
-A conversational shopping prototype combining **product recommendations, product details, and source-backed styling/care guidance**. Shoppers can refine preferences, explore a product tray and open cited guides from the answer.
+The assistant helps shoppers find clothing and get source-backed style and care advice. I added **catalog comparisons** after testing how retail shopping assistants handled a change in budget. In one storefront test, the assistant treated a higher budget as a request for a cart add-on.
+
+In the demo, raising the limit for medium shirts from under $70 to under $85 brings the shopper from four eligible styles to seven. OpenAI interprets the follow-up, SQLite checks prices and availability, and Python identifies the three newly eligible styles. The **Understand** panel shows the filters, SQL and rows behind the answer.
 
 Built with **Python, Streamlit, LlamaIndex, BGE embeddings, SQLite, OpenAI and TruLens**. The dataset has **20 original AI-assisted guides, 60 fictional products and 300 size variants**. Category illustrations are shared, not exact variant photographs. No employer content, checkout or live retailer inventory is included.
 
@@ -73,7 +75,7 @@ References: [evaluation plan](docs/evaluation-plan.md), [relevance contract](doc
 
 ## Publication status
 
-The assistant is publicly hosted on Streamlit Community Cloud. This repository is a clean public source snapshot; it does not include the private development history or credentials. The separate Pocket portfolio integration and companion article remain an unpublished draft for review. See [release provenance](docs/public-source-release.md).
+The assistant is publicly hosted on Streamlit Community Cloud. This repository is a clean public source snapshot; it does not include the private development history or credentials. The portfolio includes [original product discovery](https://jgrantswanson.com/work/personal-shopper) and [catalog comparisons](https://jgrantswanson.com/work/shopping-assistant-2) for this assistant. See [release provenance](docs/public-source-release.md).
 
 The hosted UI was checked after deployment, but no additional paid response benchmark was run as part of source publication. This prototype has no application-level daily quota, durable spend cap or bot protection. Operator API usage is billable; do not treat prepaid credit or budget alerts as an application-enforced limit.
 

@@ -4,7 +4,7 @@
 
 The development container and saved tests use **Python 3.12**. The observed Streamlit Community Cloud deployment uses **Python 3.14**. The hosted interface was checked after deployment; no new paid response benchmark was run for this public source release.
 
-The public app is [Personal Shopper](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=assistant). It is deployed from the original private development repository. This public repository is a separately reviewed snapshot, not an automatic deployment source.
+The public app is the [AI Shopping Assistant](https://knowledge-navigator-zka6lg8b384rwspaxhsa5y.streamlit.app/?view=assistant). It is deployed from the original private development repository. This public repository is a separately reviewed snapshot, not an automatic deployment source.
 
 ## Local development or Codespaces
 

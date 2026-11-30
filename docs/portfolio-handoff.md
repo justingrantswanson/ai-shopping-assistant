@@ -1,4 +1,9 @@
-# AI Shopping Assistant — Built in 24 Hours · portfolio handoff
+# AI Shopping Assistant · original product discovery handoff
+
+This handoff records the initial discovery prototype and its release planning. The same assistant now includes [catalog comparisons](catalog-comparisons.md). The two live walkthroughs are [original product discovery](https://jgrantswanson.com/work/personal-shopper) and [catalog comparisons](https://jgrantswanson.com/work/shopping-assistant-2).
+
+### Original release notes
+
 
 **Status: public Streamlit prototype and public source snapshot; Pocket portfolio draft awaiting review.** The public-source title describes the initial one-day prototype. The shopper-facing name remains Personal Shopper. Portfolio publication is separate from the already-public assistant.
 

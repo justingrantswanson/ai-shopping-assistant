@@ -1,7 +1,7 @@
 # Live traceability and debugging
 
 The portfolio embeds one Streamlit session at `?embed=true&view=live-notebooks`
-for Shopping Assistant 1.0 and `?embed=true&view=compare-notebooks` for 2.0.
+for original product discovery and `?embed=true&view=compare-notebooks` for the same assistant’s catalog comparison feature.
 On desktop, a compact shopper sits beside **Understand**; on narrow screens the
 trace follows the shopper. The phone frame is decorative CSS, not a native app.
 Understand is a fixed reader of the completed request record, not a hosted Jupyter
